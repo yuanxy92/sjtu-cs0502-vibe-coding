@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图论探索 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>图论探索</span></div>
+<div class="wrap">
+<h1>图论探索</h1>
+<p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 50 条 · 公式 5 处 · 配图 12 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 50 条 · 公式 5 处 · 配图 12 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>定义层：图是顶点集与边集的二元组；度、子图、树、森林、生成树层层递进，判据只有「顶点留不留、边由谁定」。</li><li>算法层：DFS 用栈深入回溯，BFS 用队列按层推进，两者都生成一棵生成树，差别在结果性质不在快慢。</li></ul>
+<h2 id="sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：图是二元组 G=(V,E)，V 是非空有限顶点集，E 是 V 中元素的无序对所组成的集合。</p><ul class="subs"><li>无向图的边记作无序对 {vᵢ,vⱼ}，故不分方向；有向图的边改由有序对组成，(u,v) 与 (v,u) 是两条不同的边。</li><li>有向图的边有起点与终点：u 是 e 的起点（尾），v 是 e 的终点（头）。</li><li>关联与端点：称 e 与 vᵢ、vⱼ 关联，e 连接 vᵢ 和 vⱼ，vᵢ、vⱼ 是 e 的端点。</li><li>相邻：vᵢ 和 vⱼ 互称相邻（adjacent 或 neighbors），彼此的边称邻边。</li></ul></li></ul>
+<figure><img src="images/03/08-alt.jpg" alt="现实中的图：地铁、社会网络与师承树" loading="lazy"><figcaption>图：现实中的图——地铁线路图、社会网络与学者师承树（课件 P8）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：度是与顶点关联的边数；无向图直接数，有向图须分开数出度与入度。</p><ul class="subs"><li>无向图：d(v) 就是与 v 关联的边数，一条边对其两个端点各计一次。</li><li>握手定理：全体顶点的度数之和等于边数的两倍——Σ d(v) = 2|E|。</li><li>有向图：出度 d⁺(v) 是 v 的出边数，入度 d⁻(v) 是 v 的入边数；d(v)=d⁺(v)+d⁻(v)。</li><li>两者关系：无向图中每条边给两个端点各记一次，故 d⁺(v)=d⁻(v)=d(v)/2；问度先问方向。</li><li>完全图是极端情形：任意两顶点间都有边的简单图，n 个顶点的完全图记作 Kₙ，边数为 n(n−1)/2。</li><li>两种存储：邻接表按顶点列出其邻接边，省空间、宜稀疏图；邻接矩阵用矩阵记顶点间是否相邻，判边 O(1)、宜稠密图。同一张图两种存法都成立（课件 P19–P20）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：子图要求顶点集与边集两方面的包含同时成立。</p><ul class="subs"><li>若 V(H)⊆V(G) 且 E(H)⊆E(G)，则 H 是 G 的子图；若 H≠G 则称真子图。</li><li>两条包含缺一不可，只保留其中一条就不成立。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：生成子图保留全部顶点、边可自选；导出子图的边则由顶点集强制决定。</p><ul class="subs"><li>生成子图：H⊆G 且 V(H)=V(G)，边集可任意删减，只要仍满足 E(H)⊆E(G)。</li><li>导出子图：H 包含 G 在 V(H) 中的所有边，两端点都在 V(H) 内的边一条都不能少。</li><li>判据只有两条——顶点是否全留、边是自选还是被强制。</li></ul></li></ul>
+<figure><img src="images/03/15-alt.jpg" alt="树的定义：树叶、分枝点与两种根" loading="lazy"><figcaption>图：树的定义——树叶、分枝点，以及以不同顶点为根得到的两棵有根树（课件 P15）</figcaption></figure>
+<figure><img src="images/03/14-alt.jpg" alt="子图、生成子图与导出子图" loading="lazy"><figcaption>图：子图的三种身份——G′ 是导出子图，G″ 是生成子图（课件 P14）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：树是无回路的连通无向图；森林则是每个连通分支都是树的图——图、树、森林是层层收紧的关系。</p><ul class="subs"><li>图：顶点集与边集的任意结构，边可以随意连、可以不连通、可以有回路。</li><li>树 = 无回路 + 连通：在图的基础上加这两个限制；常记作 T；树中最长路的长度称树的高，度为 1 的顶点称树叶，其余称分枝点，树的边称树枝。</li><li>森林 = 把「连通」这一条放宽，但要求每个连通分支（最大可达的连通子图）都无回路；若只有一个分支，它就是一棵树。</li><li>包含关系：树 ⊂ 森林 ⊂ 图——树是只有一个连通分支的森林，森林是每个分支都无回路的图。</li><li>根可任选：任意指定一个顶点为根，就把无根树转成有根树；选择不同的根会产生不同的有根树，同一顶点在不同根下可能在树叶与分枝点之间变化。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：G 的树与 G 的生成树只差「顶点是否全留」。</p><ul class="subs"><li>T 是 G 的子图并且为树，则称 T 为 G 的树；T 既是 G 的树又是 G 的生成子图，则称 T 为 G 的生成树。</li><li>生成树必覆盖 G 的全部顶点，恰含 n−1 条边；连通图的生成树不唯一。</li><li>原因：只要还能加进一条不成环的边，就存在另一棵生成树。</li></ul></li></ul>
+<figure><img src="images/03/16-alt.jpg" alt="同一图的生成树与其余树" loading="lazy"><figcaption>图：红色边为生成树，蓝色边为其余树（课件 P16）</figcaption></figure>
+<p class="warn">⚠ 注意：生成子图 ≠ 导出子图——前者顶点全留而边可自选，后者边被顶点集强制。</p>
+<p class="warn">⚠ 注意：生成树 ≠ 一般子树——子树可丢顶点，生成树必须覆盖全部顶点且边数恰为 n−1。</p>
+<blockquote class="formula"><span class="fl">公式</span><code>G = (V, E)</code> —— V 为非空有限顶点集，E 为 V 中元素的无序对所组成的集合（课件 P12）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>d(v) = d⁺(v) + d⁻(v)</code> —— 有向图中顶点 v 的关联边数等于其出度加入度（课件 P13）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>Σ d(v) = 2|E|</code> —— 握手定理，全体顶点度数之和为边数的两倍（无向图）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>H ⊆ G ⟺ V(H) ⊆ V(G) 且 E(H) ⊆ E(G)</code> —— 子图判定式；再取 <code>V(H) = V(G)</code> 即得生成子图（课件 P14）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>T 为 G 的生成树 ⟺ T 是 G 的树且为 G 的生成子图</code> —— 生成树定义式（课件 P16）</blockquote>
+<h2 id="sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：DFS 是不断深入、走不通就回溯的搜索。</p><ul class="subs"><li>推进：从当前顶点出发，持续寻找与之相邻且未被访问过的顶点。</li><li>回溯：找不到未访问的相邻顶点时，退回前一个顶点重复该步骤。</li><li>课件形容为「不断深入，搜索回溯」「不撞南墙不回头」。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：DFS 用递归实现，先标记再遍历邻边。</p><ul class="subs"><li>首步：visited(v) = true，把节点 v 标记为「已访问」。</li><li>循环：对每条边 (u,v)∈E 考虑与 v 相邻的所有节点；若 visited(u)=false 则递归调用 DFS(G,u)。</li><li>输出：visited(u)=true for all u∈V，每点只被访问一次。</li><li>递归即栈：每次调用压一层栈，返回时弹一层；「调用—返回」与「入栈—出栈」是同一件事。</li></ul></li></ul>
+<figure><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：访问序列与栈变换同步，回溯就是出栈后再从栈顶找新邻居。</p><ul class="subs"><li>访问序列（A 起点）：A B D E D F D B A C A，共 11 次记录（课件 P25）。</li><li>栈变换：第 1 步压入 A，第 2 步 A 上叠 B，第 3 步再叠 D，随后 D 两次出栈。</li><li>观察：D、F 各出现两次，说明它们被回溯后又被重新展开——同一顶点可以多次进栈，但 visited 标记只让它被真正访问一次。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：DFS 的结果是一棵深度优先生成树，形态由起点与访问顺序共同决定。</p><ul class="subs"><li>生成树：算法结束时遍历全图，得到以起点为根的深度优先生成树（图中红线）。</li><li>以 A 为起点按字母序（P26）：访问序列 A-B-D-C-F-G-J-G-F-C-D-E-H-E-D-B-K-B-A，红线即生成树。</li><li>同一张图换成 K 为起点（P27）：访问序列 K, A, D, B, E, H, E, B, D, G, F, C, F, J, F, G, D, A, K，红线形态完全不同。</li><li>性质：DFS 只保证找到一条通路，找到的路径通常最长；与 BFS 遍历同一张图的工作量同级，差别在结果性质与访问次序，不在快慢。</li></ul></li></ul>
+<figure><img src="images/03/26-alt.jpg" alt="以 A 为起点的 DFS 生成树" loading="lazy"><figcaption>图：以 A 为起点按字母序访问的 DFS 结果与深度优先生成树（课件 P26）</figcaption></figure>
+<figure><img src="images/03/27-alt.jpg" alt="以 K 为起点的 DFS 生成树" loading="lazy"><figcaption>图：同一张图改以 K 为起点，访问序列与生成树随之改变（课件 P27）</figcaption></figure>
+<figure><img src="images/03/24-fig.jpg" alt="DFS 搜索过程与栈变化" loading="lazy"><figcaption>图：算法探索实验室里的 DFS——访问路径、递归栈变化与执行记录（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/algorithm-exploration-lab/index.html">点击打开在线实验室</a>，课件 P24）</figcaption></figure>
+<h2 id="sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：BFS 按层波状推进，标记并访问未标记的邻点。</p><ul class="subs"><li>思路：标记初始节点，并访问与之相邻且未被标记的节点，一旦找到就被标记。</li><li>终止：迭代持续到所有节点都被访问和标记。</li><li>形态：课件形容为「波状推进、不断扩大半径」——以 A 为起点，第 1 层是 B、D，第 2 层是 C、E，第 3 层是 F、G；每层都是上一层顶点的未访问邻点。</li></ul></li></ul>
+<figure><img src="images/03/30-alt.jpg" alt="BFS 的波状推进" loading="lazy"><figcaption>图：BFS 的层——从 A 出发，第 1 层 B 与 D、第 2 层 C 与 E、第 3 层 F 与 G（课件 P30）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：BFS 用队列实现，靠 dist=∞ 判定未访问。</p><ul class="subs"><li>初始化：全体 dist(u) 置 ∞，dist(s)=0，队列 Q=[s]。</li><li>循环：u = eject(Q)，对每条边 (u,v)，若 dist(v)=∞ 则 inject(Q,v)。</li><li>赋值：入队时立即令 dist(v)=dist(u)+1，不可延后到出队时才算。</li><li>与 DFS 对照：DFS 压栈深入、用 visited 布尔标记；BFS 出队推进、用 dist=∞ 标记。</li></ul></li></ul>
+<figure><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
+<figure><img src="images/03/33-alt.jpg" alt="BFS 伪代码、访问点与队列变换" loading="lazy"><figcaption>图：BFS 伪代码的后六行、访问点与队列变换（课件 P33）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：dist 的层数在等权图上就是最短距离，这是 BFS 与 DFS 的本质差别。</p><ul class="subs"><li>语义：dist 记录顶点到起点的边数距离，即 BFS 的层号。</li><li>理由：按层推进，每层顶点都经上一层首次到达，故层号即最少边数。</li><li>边界：边权不等时层数不等于最优代价，带权图不适用此结论。</li><li>例：以 K 为起点，B=1、D=2、E=3、G=4（课件 P34）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：邻接顺序不定，BFS 生成树就不唯一。</p><ul class="subs"><li>课件原话：未说明顺序（如字母序）时，有些地方边可任意选取。</li><li>后果：不同的选择导致不同的生成树——以 K 为起点，顺序不同会得到两棵不同的 BFS 生成树。</li></ul></li></ul>
+<figure><img src="images/03/34-alt.jpg" alt="不同访问顺序生成不同的 BFS 树" loading="lazy"><figcaption>图：同一图两种访问顺序得到两棵不同的 BFS 生成树，节点旁标出访问层级（课件 P34）</figcaption></figure>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>有向图中 (u,v) 与 (v,u) 是两条不同的边</li><li>有向图问度先问方向，d(v)=d⁺(v)+d⁻(v)</li><li>Kₙ 的边数是 n(n−1)/2，不是 n²</li><li>生成子图边可自选，导出子图边被强制</li><li>生成树须覆盖全部顶点，边数恰为 n−1</li><li>DFS 只找到通路，BFS 才给无权图最短距离</li><li>BFS 顶点入队前必须先赋值 dist(v)=dist(u)+1</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>贪心算法 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>贪心算法</span></div>
+<div class="wrap">
+<h1>贪心算法</h1>
+<p class="meta">Slide06-GreedyAlgorithm-2026.pdf（61 页） | 重点 19 条 · 细节 42 条 · 公式 1 处 · 配图 9 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-贪心三段式与正确性判据">01 贪心三段式与正确性判据</a></li><li><a href="#sec-02-贪心的失败边界-背包与找零">02 贪心的失败边界：背包与找零</a></li><li><a href="#sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</a></li><li><a href="#sec-04-贪心的应用谱系与-A-搜索">04 贪心的应用谱系与 A* 搜索</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide06-GreedyAlgorithm-2026.pdf（61 页） | 重点 19 条 · 细节 42 条 · 公式 1 处 · 配图 9 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>策略层：贪心固定三步——拆阶段、按策略逐个考察、合并结果；能否最优全看策略选得对不对。</li><li>判据层：正确性靠交换论证给出（替换后仍是最优解）；失败边界由背包 175/191 与 140 美分找零给出。</li><li>应用层：最短路是主战场——Dijkstra 用 S/Q 双集合与优先级队列逐点锁定，前提是边权非负；课件后半把贪心落到 MST、哈夫曼与 A*。</li></ul>
+<h2 id="sec-01-贪心三段式与正确性判据">01 贪心三段式与正确性判据</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：贪心算法的一般形式固定为三步，缺一不可。</p><ul class="subs"><li>第一步：把目标对象拆解，分为阶段性求解。</li><li>第二步：设计合理策略，逐一考虑每个对象的可行性再进行选择。</li><li>第三步：把每步得到的结果合并为最终结果。</li><li>判据：缺了「设计策略」这一步就不是贪心，只是分步求解。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：策略设计最终要落到「用哪个量排序」上，课件给出四种候选。</p><ul class="subs"><li>最早开始时间、最短执行时间（结束−开始）、最少冲突优先（冲突数量）、最早结束时间。</li><li>共同形式都是升序排列后逐一考察，差别只在排序键。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：四种策略在同一实例上结果差别明显——只有按最早结束时间排序能拿到最优。</p><ul class="subs"><li>按最早开始时间只选出 A+G 两件，而 B+E+H 更优；按最短执行时间同样不行。</li><li>按最少冲突优先在本例可得最优，课件随即追问「能否处理所有情况」。</li><li>换一组时间分布，最少冲突优先立刻失效，只选出三件而最优有四件——策略必须对所有实例成立。</li></ul></li></ul>
+<figure><img src="images/04/16-alt.jpg" alt="四种贪心策略的对比与甘特图" loading="lazy"><figcaption>图：几种贪心策略的对比与调度甘特图（课件 P16）</figcaption></figure>
+<p class="warn">⚠ 注意：某实例成功 ≠ 策略对所有实例成立；局部最优 ≠ 全局最优，除非每步选择可被交换论证保序。</p>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：正确性用交换论证给出：找出最优解与贪心结果的第一个分歧点并替换。</p><ul class="subs"><li>设定：设贪心结果 A = {i₁,…,iₙ}，最优解 A* = {j₁,…,jₘ}；在所有最优解中取「前 r 个与贪心一致且 r 最大」的那个 A*。</li><li>情形一 r = |A|：两个集合完全一致，贪心结果即最优解。</li><li>情形二 r ≠ |A|：取 A* 中第一个不符合贪心的 j_{r+1}，由贪心策略知 i_{r+1} 是其后结束时间最早者，把 j_{r+1} 换成 i_{r+1} 后仍是最优解——这与「r 最大」矛盾，故 r = |A|。</li></ul></li></ul>
+<figure><img src="images/04/19-20-exchange.jpg" alt="交换论证的替换前后对照" loading="lazy"><figcaption>图：交换论证——上为替换前（最优解的第 r+1 个是 j_{r+1}），下为替换后（换成贪心选的 i_{r+1} 后仍是最优解）（课件 P19、P20）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：最优解可以不唯一，正确性只要求存在一个最优解与贪心一致。</p><ul class="subs"><li>课件给出的最优解有三个：{B,E,H}、{B,I,H}、{C,I,H}，贪心解落在前两个之中。</li><li>解不唯一不能反推策略有错；但论证必须写出「替换后仍是最优解」这一步，否则只是启发式描述。</li></ul></li></ul>
+<h2 id="sec-02-贪心的失败边界-背包与找零">02 贪心的失败边界：背包与找零</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：背包问题的抽象与目标——n 件物品、容量 W 的背包，选出总价值最大的一组。</p><ul class="subs"><li>每件物品有重量 wᵢ 与价值 vᵢ；课件还列出完全背包、多重背包、混合背包、多维背包等变体。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：背包贪心恰好是四步：算性价比 → 按性价比降序 → 取性价比最高的装入 → 重复至装满。</p><ul class="subs"><li>排序键是性价比 vᵢ/wᵢ，即单位重量价值。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：课件实例上贪心得 175，最优是 191——差在排序键与目标不一致。</p><ul class="subs"><li>贪心取国王古董、皇后妆盒、公主项链，总价值 40+100+35 = 175，剩余容量 1。</li><li>机理：性价比只比单位重量价值，会挤掉绝对价值更高但性价比略低的物品。</li></ul></li></ul>
+<figure><img src="images/04/26-alt.jpg" alt="背包实例的四件宝物属性" loading="lazy"><figcaption>图：背包实例中四件宝物的重量、价值与性价比（课件 P26）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/knapsack-lab/index.html">打开背包问题实验室</a></figcaption></figure>
+<p class="warn">⚠ 注意：性价比最高 ≠ 价值总和最大（175 vs 191）；贪心不精确 ≠ 贪心无用。</p>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：不精确不等于没用——课件的工程口径是近似与替代方案。</p><ul class="subs"><li>在背包问题中贪心不一定对，但它是快速算法，可优化为 (1+ε)-近似算法。</li><li>求精确最优解用动态规划；总结页归纳为「贪心快速但不一定正确」。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：硬币找零的贪心规则只有一条：按面额倒序，每次取最大面额，直到余额不足再降档。</p><ul class="subs"><li>生活直觉：找零 73 元要求纸币数量最少，即每张数额尽量大。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：美国邮票系统给出反例——140 美分，贪心要 8 张，最优只要 2 张。</p><ul class="subs"><li>9 种面值：1、10、21、34、70、100、350、1225、1500 美分。</li><li>贪心 140 = 100+34+1×6（8 张）；最优 140 = 70+70（2 张）。</li><li>结论：贪心正确性取决于问题设定——美元面值成倍数关系时贪心可最优，含 21、34、350、1225 等不规则值时失效。</li></ul></li></ul>
+<figure><img src="images/04/30-fig.jpg" alt="美国邮票系统的九种面值" loading="lazy"><figcaption>图：9 种面值的美国邮票系统（课件 P30）</figcaption></figure>
+<p class="warn">⚠ 注意：贪心的正确性取决于问题设定，不是来自贪心形式本身。</p>
+<h2 id="sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li></ul></li></ul>
+<figure><img src="images/04/34-alt.jpg" alt="最短路径问题的建模与加权图" loading="lazy"><figcaption>图：最短路径建模——顶点集、权值、路径与长度，以及 v₁–v₆ 的加权图（课件 P34）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：最短路径长度是所有路径中边权和的最小值。</p><ul class="subs"><li>课件示例：d(v₁,v₅)=12、d(v₁,v₂)=5、d(v₁,v₃)=6、d(v₁,v₄)=7、d(v₁,v₆)=9；图上另有一条 w(P)=17 的路径，说明它不是最短的。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：穷举所有路径不可行，理由有两条。</p><ul class="subs"><li>顶点出发的路径数量庞大，计算开销过大——共享前缀被反复展开。</li><li>存在无效计算：算出的距离随后又被更短路径取代。</li></ul></li></ul>
+<figure><img src="images/04/37-alt.jpg" alt="穷举所有路径的代价" loading="lazy"><figcaption>图：穷举所有路径——路径千万条，共享前缀被反复展开，既计算开销过大又存在无效计算（课件 P37）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：Dijkstra 用 S/Q 双集合逐点锁定，配合优先级队列与松弛操作。</p><ul class="subs"><li>双集合：S 为已求得最短路径的顶点集合，Q = V − S 为优先级队列。</li><li>初始化：d[s]=0 并把 s 插入 Q，其余顶点 d=∞ 也插入 Q。</li><li>循环：EXTRACT-MIN 取出 Q 中距 s 最近的 u 加入 S，再更新其邻点距离——若 d[v] &gt; d[u]+w(u,v) 则改小 d[v] 并 DECREASE-KEY。</li></ul></li></ul>
+<figure><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
+<figure><img src="images/04/50-alt.jpg" alt="Dijkstra 的逐次迭代" loading="lazy"><figcaption>图：Dijkstra 算法练习——左边是带权有向图，右边是第 1~5 次迭代的距离与集合变化，绿色为已确定的最短路径（课件 P50）——可到<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/algorithm-exploration-lab/index.html">算法探索仿真平台</a>上动手练</figcaption></figure>
+<p class="warn">⚠ 注意：取出即锁定 ≠ 永不必反悔——S 中顶点距离只在边权非负时成立，负权下须换用能处理负权的算法。</p>
+<blockquote class="formula"><span class="fl">公式</span><code>d(u, v) = min{w(P) : P 是从 u 到 v 的路径}</code> —— 最短路径长度的定义式</blockquote>
+<h2 id="sec-04-贪心的应用谱系与-A-搜索">04 贪心的应用谱系与 A* 搜索</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：课件把贪心应用归为三类，各有对应的图模型与优化目标。</p><ul class="subs"><li>寻路算法：单源最短路径，带权图，目标是路径长度最小（地图寻址、最优路线）。</li><li>图探索算法：最小生成树，带权图，目标是连接全部顶点的总代价最小（管道铺设）。</li><li>哈夫曼编码：把字母转成不等长二进制串，高频字符用短码，压低总编码长度。</li><li>共同点：每步只做当前看起来最优的扩展。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：最小生成树与单源最短路是两类不同问题，答题先分清优化目标。</p><ul class="subs"><li>最小生成树最小化连接全部顶点的总边权；单源最短路最小化源点到其他各顶点的路径长度。</li><li>前者对应「图探索算法」，后者对应「寻路算法」。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：A* 是启发式搜索，用先验知识设计扩展策略，与 Dijkstra 的无信息搜索相对。</p><ul class="subs"><li>课件用图示对比 A* 与 Dijkstra 在最短路径上的差异，并有地图路径搜索的可视化。</li><li>具体扩展规则与代价函数课件未展开，答题宜按图示与思考题定位表述。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：思考题落在三处——哪些领域用 Dijkstra 而不用 A*；图在数据结构中怎么表示；本讲三条结论。</p><ul class="subs"><li>课件总结：背包问题贪心快速但不一定正确；工厂生产问题正确性取决于贪心策略；硬币找零正确性取决于问题设定。</li><li>本讲主线落点：贪心能解什么，取决于问题是否具备可交换的最优子结构。</li></ul></li></ul>
+<figure><img src="images/04/53-alt.jpg" alt="贪心算法的三类应用" loading="lazy"><figcaption>图：贪心的三类应用——寻路（单源最短路径）、图探索（最小生成树）、哈夫曼编码（不等长二进制串）（课件 P53）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/greedy-set-cover/index.html">打开路由器覆盖（集合覆盖）实验</a></figcaption></figure>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>贪心三段式：拆阶段、按策略选、合并结果，缺策略不算贪心</li><li>某实例成功不代表策略对所有实例成立</li><li>交换论证要写出「替换后仍是最优解」这一步</li><li>背包按性价比得 175，最优 191，性价比 ≠ 价值总和</li><li>140 美分邮票找零：贪心 8 张，最优 70+70 仅 2 张</li><li>负权图禁用 Dijkstra，负权下已定顶点可能被改小</li><li>最小生成树与单源最短路是两类不同问题</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

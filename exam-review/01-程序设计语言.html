@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程序设计语言 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>程序设计语言</span></div>
+<div class="wrap">
+<h1>程序设计语言</h1>
+<p class="meta">Slide03-ProgrammingLanguage-2026.pdf（42 页） | 重点 20 条 · 细节 22 条 · 公式 0 处 · 配图 6 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-程序设计语言-人与计算机之间的符号系统">01 程序设计语言：人与计算机之间的符号系统</a></li><li><a href="#sec-02-语言的四大基本成分-数据-运算-控制-传输">02 语言的四大基本成分：数据、运算、控制、传输</a></li><li><a href="#sec-03-类型系统-何时定类型-何时暴露错误">03 类型系统：何时定类型、何时暴露错误</a></li><li><a href="#sec-04-从源程序到运行-编译-解释与字节码">04 从源程序到运行：编译、解释与字节码</a></li><li><a href="#sec-05-发展脉络-编程范式与语言选型">05 发展脉络、编程范式与语言选型</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide03-ProgrammingLanguage-2026.pdf（42 页） | 重点 20 条 · 细节 22 条 · 公式 0 处 · 配图 6 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>一门语言由四层要素（字符集—词法—语法—语义）与四大成分（数据/运算/控制/传输）拼成，层次高低决定表达力与约束力。</li><li>类型系统决定错误在哪一阶段暴露、由谁来兜底；编译与解释、字节码与虚拟机决定程序究竟怎样跑起来。</li><li>三条线索贯穿全讲：抽象层次、翻译方式、范式与演进，最后落到语言选型的五个权衡维度与典型生态代表。</li></ul>
+<h2 id="sec-01-程序设计语言-人与计算机之间的符号系统">01 程序设计语言：人与计算机之间的符号系统</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：程序设计语言是人与计算机沟通的符号系统，用记号和规则（语法、语义）定义数据与行为方式。</p></li><li class="point"><p class="pt"><span class="badge">2</span>：语言的本质是「不同抽象程度的程序表达」，层次自上而下为自然语言/数学公式 → 高级语言 → 汇编（符号指令）→ 计算机指令，共四层。</p></li><li class="point"><p class="pt"><span class="badge">3</span>：计算机硬件只认识 0 和 1，程序设计语言正是填补人机交流鸿沟的桥梁；向上要能被自然语言描述，向下要能落到指令。</p></li><li class="point"><p class="pt"><span class="badge">4</span>：计算思维是蓝图、程序语言是工具：前者负责拆解抽象与算法设计，后者把方案翻译为指令；会一门语言 ≠ 具备计算思维。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：语言不分「绝对高低级」，须匹配任务与生态：脚本语言做快速原型，系统语言换性能与可靠性。</p></li></ul>
+<figure><img src="images/01/40-page.jpg" alt="程序设计语言：定义、人机鸿沟与四层抽象谱系" loading="lazy"><figcaption>图：程序设计语言的定义、人机鸿沟桥梁图与四层抽象谱系（课件 P40）</figcaption></figure>
+<h2 id="sec-02-语言的四大基本成分-数据-运算-控制-传输">02 语言的四大基本成分：数据、运算、控制、传输</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：语言要素分四层——字符集 → 词法记号 → 语法 → 语义；四大基本成分则是数据、运算、控制、传输。</p></li><li class="point"><p class="pt"><span class="badge">2</span>：数据成分：程序处理的基本对象是数据，由值、类型、存储三者构成。</p><ul class="subs"><li>值是数据的内容，类型决定它能做什么运算、占多大空间，存储是它在内存中的位置。</li><li>数据成分是另外三种成分的接口：运算作用在数据上，控制安排运算的先后，传输负责搬运数据。</li><li>缺任一要素都不成立：没有类型就无法决定运算规则，没有存储就无法定位数据。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：运算成分：对数据施加算术、逻辑、字符串等运算，是程序「算」的部分（运算符清单见 P16）。</p><ul class="subs"><li>算术运算处理数值（+ − × ÷ 等），逻辑运算处理真假与条件判断，字符串运算处理文本拼接与比较。</li><li>判据：凡是能写成一个表达式右边的东西，都归运算成分管。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：控制成分：提供基本框架，把数据与运算组合成程序，含顺序、选择、循环三种基本控制结构。</p><ul class="subs"><li>顺序：一组计算操作依次执行；选择：由条件 P 与两个供选操作 A、B 组成，P 真走 A、假走 B。</li><li>循环：由条件 P 与一个供重复执行的操作 A 组成，P 真则重复 A；课件 P17 的三张流程图即这三种结构。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：传输成分：负责数据在程序内与程序间的传递，含赋值（=）与输入输出（scanf(…)、printf(…)、read(…)、write(…)，P11）。</p><ul class="subs"><li>赋值把右侧的值送进左侧的存储，是程序内最基本的数据传输。</li><li>输入把外部数据送进程序，输出把程序结果送回外部，二者是程序与用户之间的通道。</li></ul></li></ul>
+<figure><img src="images/01/17-page.jpg" alt="顺序、选择、循环三种基本控制结构" loading="lazy"><figcaption>图：顺序、选择、循环三种基本控制结构（课件 P17）</figcaption></figure>
+<h2 id="sec-03-类型系统-何时定类型-何时暴露错误">03 类型系统：何时定类型、何时暴露错误</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：静态语言在编译时确定类型，动态语言在运行时确定类型；这是两套分类的第一维。</p><ul class="subs"><li>静态语言：类型检查在代码运行前完成，必须先声明变量类型再使用；代表 C/C++、Java、C#、Rust。</li><li>动态语言：类型检查在代码执行时进行，无需预先声明变量类型；代表 Python、JavaScript、Ruby、PHP。</li><li>取舍：静态越早发现错误越省钱，编译期报错不会带到线上；动态写错类型也能通过编译，可能跑到那一行才失败。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：强类型禁止或严格限制隐式类型转换，弱类型允许较多隐式转换；这是两套分类的第二维，与静态动态无关。</p><ul class="subs"><li>强类型示例：Python 中 <code>"2" + 1</code> 报错，需显式 <code>int("2") + 1</code>；弱类型示例：JavaScript 中 <code>"2" + 1</code> 得 <code>"21"</code>。</li><li>两套分类各管各的：Python 属动态语言却属强类型，不冲突。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：四类错误按阶段暴露：语法错在解析期、静态语义错在编译期、运行错在执行期、逻辑错拦不住。</p></li></ul>
+<table><tr><th>错误类型</th><th>暴露阶段</th><th>典型例子</th></tr><tr><td>语法错误</td><td>编辑 / 解析期</td><td>漏标点、括号不匹配</td></tr><tr><td>静态语义（类型）错误</td><td>编译 / 静态检查期</td><td>类型不匹配、变量未声明</td></tr><tr><td>运行时错误</td><td>执行期</td><td>除零、空指针、下标越界、断言失败</td></tr><tr><td>逻辑错误</td><td>编译期与运行期都无法自动拦截</td><td>能跑但结果不对，只能靠测试与使用发现</td></tr></table>
+<figure><img src="images/01/13-page.jpg" alt="静态语言与动态语言对照" loading="lazy"><figcaption>图：静态语言与动态语言对照及各自的代码示例（课件 P13）</figcaption></figure>
+<p class="warn">⚠ 注意：静态/动态 ≠ 强/弱 —— 前者问类型何时确定，后者问是否允许隐式类型转换。</p>
+<h2 id="sec-04-从源程序到运行-编译-解释与字节码">04 从源程序到运行：编译、解释与字节码</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：翻译程序把甲语言程序译为等价的乙语言程序，甲称源程序、乙称目标程序；「等价」是关键，翻译前后语义一致。</p><ul class="subs"><li>命名规则：甲侧叫源程序，乙侧叫目标程序，翻译器居中（P20 三元图）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：汇编程序译汇编源程序，编译程序译高级语言源程序，解释程序边解释边执行、不产生目标程序。</p><ul class="subs"><li>课件 P20 三行对照：汇编语言 → 汇编程序 → 机器语言；高级语言 → 编译程序 → 机器语言或汇编语言。</li><li>课件 P21 比喻：编译程序相当于「笔译」，解释程序相当于「口译」。</li><li>结构差异：编译是「源程序 → 编译器 → 目标程序 → 计算机」，解释是「源程序 → 解释器 → 计算机」；举例，编译侧为 C/C++、Java，解释侧为 BASIC、Python、JavaScript（P21）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：字节码是跨平台中间代码（.class/.dll/.pyc），虚拟机是抽象计算机，提供统一运行环境与沙箱。</p><ul class="subs"><li>课件 P24 流程：源代码 → 编译器 → 字节码（.class/.dll/.pyc） → 虚拟机 → 解释/JIT/AOT 三种运行方式。</li><li>VM 的两类价值：抽象计算机 + 沙箱，需要安全/管理时选 VM（P24 场景权衡）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：JIT 运行期把热点代码转为本地码，换峰值性能；AOT 部署前就编译为本地码，换启动速度。</p><ul class="subs"><li>课件 P24 定义：JIT（Just-In-Time）运行时将热点代码转为本地码；AOT 部署前编译为本地机器码。</li><li>权衡句（P24）：追求峰值性能 → JIT 是王牌，适合服务器应用；设备资源受限时 AOT 更轻量，适合移动应用。</li></ul></li></ul>
+<figure><img src="images/01/21-page.jpg" alt="编译方式与解释方式流程对比" loading="lazy"><figcaption>图：编译方式与解释方式流程对比（课件 P21）</figcaption></figure>
+<figure><img src="images/01/40-fig.jpg" alt="高级语言经编译、汇编到机器码" loading="lazy"><figcaption>图：高级语言经编译、汇编两步落到机器码（课件 P40）</figcaption></figure>
+<p class="warn">⚠ 注意：编译/解释谈「从源到可执行」，字节码/VM/JIT/AOT 谈「运行期怎样执行与优化」。</p>
+<h2 id="sec-05-发展脉络-编程范式与语言选型">05 发展脉络、编程范式与语言选型</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：三代语言各定位不同——机器语言可直接执行但记不住、不跨机；汇编用助记符但依赖具体机器；高级语言规范严格、跨平台通用（P29–P31）。</p></li><li class="point"><p class="pt"><span class="badge">2</span>：高级语言按五类范式组织——命令式/过程式、面向对象、函数式、声明式（如 SQL）、逻辑（如 Prolog），代表语言见课件 P35。</p></li><li class="point"><p class="pt"><span class="badge">3</span>：两个范式转折——结构化用子程序、区块、分支、循环取代 goto；面向对象把事物建模为类、实例封装为对象（P32）。语言选型看生态、工具、学习曲线、性能与安全五个维度（P39）。</p></li></ul>
+<figure><img src="images/01/35-page.jpg" alt="编程范式分类法与范式谱系" loading="lazy"><figcaption>图：五类编程范式、各自代表语言与范式谱系（课件 P35）</figcaption></figure>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>静态/动态看何时确定类型，强/弱看能否隐式转换，两套标准不可混用</li><li>动态类型不等于没有类型检查，只是类型检查被推迟到运行期进行</li><li>语法错、静态语义错在编译期暴露，运行错只在实际执行时才暴露</li><li>逻辑错误编译器拦不住，只能靠测试、验证与实际使用去发现</li><li>编译产生目标程序后再执行，解释边执行边解释、根本不产生目标程序</li><li>机器码绑定具体指令集，跨平台只能靠字节码加虚拟机来实现</li><li>JIT 换峰值性能，AOT 换启动速度，虚拟机还提供沙箱与工具链支持</li><li>范式五类：命令式、面向对象、函数式、声明式、逻辑式，各有代表语言</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

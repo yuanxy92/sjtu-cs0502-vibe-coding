@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器学习 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
+<div class="wrap">
+<h1>机器学习</h1>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 19 条 · 细节 40 条 · 公式 4 处 · 配图 8 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与三类学习">01 基本概念与三类学习</a></li><li><a href="#sec-02-从感知器到多层感知机">02 从感知器到多层感知机</a></li><li><a href="#sec-03-训练-激活-损失与梯度下降">03 训练：激活、损失与梯度下降</a></li><li><a href="#sec-04-泛化-过拟合-正则化与评估">04 泛化：过拟合、正则化与评估</a></li><li><a href="#sec-05-深度学习-CNN-与序列建模">05 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 19 条 · 细节 40 条 · 公式 4 处 · 配图 8 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
+<h2 id="sec-01-基本概念与三类学习">01 基本概念与三类学习</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：机器学习让计算机从数据中自动改进任务表现，无需被显式编程。</p><ul class="subs"><li>工作链条：从以往经验中得到数据 → 学习构建模型 → 预测新数据或对问题做决策（课件 P3）。</li><li>三要素 T/E/P：T 定做什么，E 定从哪学，P 定怎么算好坏，缺 P 就无法判断是否改进（课件 P3）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：监督学习的数据带标签，按输出分分类与回归。</p><ul class="subs"><li>分类输出离散值、目标是找决策边界；回归输出连续值、目标是找最优拟合（课件 P6）。</li><li>半监督＝海量未标记数据＋少量标记数据；迁移＝把任务 A 的模型复用到任务 B（课件 P11）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：无监督学习没有标签，只能从类别未知的样本中找结构。</p><ul class="subs"><li>两条路线：数据降维表示与恢复（传统用 PCA、深度用 AutoEncoder）、聚类（K-means）（课件 P10）。</li><li>典型应用：异常检测、推荐系统、用户细分、无监督预训练，都没有标签可用（课件 P10）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：强化学习也没有标签，奖励来自智能体与环境交互后的回报。</p><ul class="subs"><li>智能体学策略以最大化回报；三要素是状态、动作、回报，如棋局胜负（课件 P11）。</li><li>判据：监督靠标签纠错，无监督只找结构，强化靠延迟回报试错（课件 P5、P11）。</li></ul></li></ul>
+<h2 id="sec-02-从感知器到多层感知机">02 从感知器到多层感知机</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：发展分四阶段：推理期、知识期、归纳学习、深度学习。</p><ul class="subs"><li>推理期以“逻辑理论家”为代表；知识期把专家知识写成专家系统，并发展模式识别（课件 P14、P15）。</li><li>八九十年代从样例中学习，分符号主义与联结主义；九十年代中期统计学习（SVM）成主流（课件 P17、P20）。</li></ul></li></ul>
+<figure><img src="images/14/13-alt.jpg" alt="机器学习发展阶段" loading="lazy"><figcaption>图：机器学习发展的四个阶段：推理期、知识期、归纳学习与统计学习、深度学习（课件 P13）</figcaption></figure>
+<p class="warn">⚠ 注意：统计学习在九十年代中期取代的是归纳学习，深度学习要到二十一世纪才成主流（课件 P20、P21）。</p>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：感知器用阈值激活，只能划线性分类面，XOR 线性不可分。</p><ul class="subs"><li>加权和超过阈值 T 即输出 1；与、或、非都可用一个感知器表示（课件 P26、P27）。</li><li>单层只得线性分类面，Papert 与 Minsky 1969 年证明它不能表示 XOR，故不具普遍性（课件 P28）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：两层感知机用两个与门加一个或门解出 XOR，多层即可逼近任意边界。</p><ul class="subs"><li>隐藏单元取 −x₁+x₂−1、−x₂+x₁−1，两个与门再送入一个或门即得 XOR（课件 P29–P31）。</li><li>实数感知器仍是线性分类器；三层网络中第三层做 OR、输出层做 AND，才拼出复杂边界（课件 P34、P39）。</li></ul></li></ul>
+<figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：前向传播逐神经元算 z = w·a + b，再取 a = g(z)，可整层向量化。</p><ul class="subs"><li>MLP 含输入层、若干隐藏层、激活函数 g 与输出层，逐层写成 Z = W·A + b（课件 P32、P42）。</li><li>偏置 b 是可学习参数，是该网络在该数据集上的偏置，与单条输入无关（课件 P42）。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>z = w·a + b，a = g(z)</code> —— 前向传播的逐神经元计算式，向量化后为 Z = W·A + b（课件 P42）</blockquote>
+<figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
+<h2 id="sec-03-训练-激活-损失与梯度下降">03 训练：激活、损失与梯度下降</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：激活函数引入非线性，是深层网络能拟合复杂数据的前提。</p><ul class="subs"><li>若网络中全是线性部件，线性组合仍是线性，网络再大也只等价于一个线性分类器（课件 P43）。</li><li>此时输出只是一级多项式，无法模拟图像、语音等复杂数据，加深也没用（课件 P43）。</li></ul></li></ul>
+<figure><img src="images/14/43-alt.jpg" alt="激活函数" loading="lazy"><figcaption>图：Sigmoid、Tanh、ReLU 的原函数 g(z) 与导数 g′(z)，右侧为线性与复杂决策边界对照（课件 P43）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：损失函数是“模型好不好”的度量，分类用交叉熵，回归用 MSE。</p><ul class="subs"><li>输出层配套：二分类用单神经元 Sigmoid，大于 0.5 判真；K 类用 Softmax 转成概率（课件 P45、P50）。</li><li>交叉熵惩罚“给真标签低概率”，标签为真时把预测概率推向 1（课件 P45）。</li><li>MSE 惩罚预测值与真值的平方差；回归用 MSE、分类用交叉熵，不可互换（课件 P52）。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>J(θ) = (1/m) Σ −[ y log ŷ + (1 − y) log(1 − ŷ) ]</code> —— 二分类交叉熵损失（课件 P45）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>J(θ) = (1/m) Σ − Σ_{k=1}^{K} y_k log ŷ_k</code> —— 多分类交叉熵损失，配 Softmax 输出（课件 P51）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>MSE = (1/m) Σ ( y − ŷ )²</code> —— 回归任务的均方误差（课件 P52）</blockquote>
+<figure><img src="images/14/45-alt.jpg" alt="交叉熵损失" loading="lazy"><figcaption>图：二分类输出层的 Sigmoid 及其导数，下方为交叉熵损失式与两项的含义（课件 P45）</figcaption></figure>
+<p class="warn">⚠ 注意：多分类的输出层要有 K 个神经元，Softmax 对这 K 个输出归一化；单神经元 Sigmoid 只能做二分类。</p>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：梯度下降沿使损失下降的方向迭代改参数，梯度由反向传播逐层算出。</p><ul class="subs"><li>损失是参数的函数，训练就是反复调参数把这个函数值压小，直到收敛（课件 P42、P52）。</li><li>BP（反向传播）把输出层误差逐层回传，得到每层参数的梯度，再交给梯度下降（课件 P46）。</li></ul></li></ul>
+<h2 id="sec-04-泛化-过拟合-正则化与评估">04 泛化：过拟合、正则化与评估</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：假设空间越复杂训练误差越低，泛化误差却可能先降后升。</p><ul class="subs"><li>参数越多越能拟合训练数据，过于复杂则对未知数据变差（奥卡姆剃刀）（课件 P7）。</li><li>一次式欠拟合、三次式兼顾、六次式过拟合，泛化差是两端共同的症状（课件 P7）。</li></ul></li></ul>
+<figure><img src="images/14/07-alt.jpg" alt="欠拟合与过拟合" loading="lazy"><figcaption>图：欠拟合、适度拟合、过拟合三种假设空间，右侧为训练误差与泛化误差随容量变化的曲线（课件 P7）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：正则化的思路是压住模型复杂度，课件给的两条对策是调参与加数据。</p><ul class="subs"><li>对策一：取一部分数据作验证集调超参数，确定合适的参数规模（课件 P7）。</li><li>对策二：数据增广（Data augmentation），增加训练数据量，提升大模型的泛化能力（课件 P7）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：评估看泛化误差，靠训练集、验证集、测试集三分来估。</p><ul class="subs"><li>训练集学参数，验证集调超参数，测试集只做最终评价，三者不可混用（课件 P9）。</li><li>流程四步：建问题选模型 → 分数据 → 训练得参数 → 对新样本预测（课件 P9）。</li></ul></li></ul>
+<p class="warn">⚠ 注意：测试集一旦参与调参，它报出的泛化误差就偏乐观，不能再当评估依据。</p>
+<h2 id="sec-05-深度学习-CNN-与序列建模">05 深度学习：CNN 与序列建模</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CNN 的动机是全连接参数爆炸，且加深比加宽更省神经元。</p><ul class="subs"><li>32×32×3 输入接 256 隐藏层再到 10 类，第一层权重即 3073×256＝786,688，而 5×5×3 卷积核仅 76 个参数（课件 P63、P71）。</li><li>分类面复杂时加隐藏层比加每层神经元更有效，深层即级联特征检测器（课件 P47）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：局部连接加参数共享，把 CNN 的参数压到远少于 MLP。</p><ul class="subs"><li>局部连接：每个神经元只连输入的局部区域，范围由感受野这个超参数控制（课件 P65）。</li><li>参数共享：同一卷积核全图滑动，各位置复用同一组权重，核与局部块做点积（课件 P66、P67）。</li></ul></li></ul>
+<figure><img src="images/14/71-alt.jpg" alt="卷积核维度与感受野" loading="lazy"><figcaption>图：5×5×3 卷积核在感受野上与局部图像块做点积，右侧为核维度 [k, k, c_in, c_out] 的含义（课件 P71）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：卷积输出尺寸由输入宽 W、核 F、步长 S、填充 P 四个量决定，一条通式通吃。</p><ul class="subs"><li>通式：输出边长 = ⌊(W − F + 2P) / S⌋ + 1，通道数等于卷积核个数。</li><li>例：32×32×3 输入、4×4 核、S=2、P=2 → ⌊(32−4+4)/2⌋+1 = 17，输出 17×17×16。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：LeNet 由卷积层、池化层、全连接层堆叠，用于手写数字识别。</p><ul class="subs"><li>尺寸链 32×32×1→28×28×6→14×14×6→10×10×16→5×5×16→120→84→10，卷积用 W−K+1、池化用 W/2（课件 P81–P87）。</li><li>池化只减宽高不减深度、参数为 0；平均池化留背景，最大池化留纹理，用于抑噪降算量（课件 P78）。</li><li>参数按 (k×k×c_in+1)×c_out：卷积 156、2416，池化 0，全连接 48120、10164、850（课件 P81–P87）。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：序列建模用 RNN 与 Transformer：RNN 按输入输出分五种。</p><ul class="subs"><li>一到一、一到多（图像命名）、多到一（情感分类）、多到多（翻译、帧级视频分类）（课件 P90）。</li><li>Transformer 三机制：自注意力直接关注各位置、多头学多个子空间、位置编码补次序（课件 P91）。</li></ul></li></ul>
+<figure><img src="images/14/90-alt.jpg" alt="RNN五种结构" loading="lazy"><figcaption>图：RNN 按输入输出类型的五种划分，并标注图像命名、情感分类、机器翻译等场景（课件 P90）</figcaption></figure>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

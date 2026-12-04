@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据可视化 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据可视化</span></div>
+<div class="wrap">
+<h1>数据可视化</h1>
+<p class="meta">Slide14-DataVisualization-2026.pdf（41 页） | 重点 19 条 · 细节 36 条 · 公式 2 处 · 配图 18 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-可视化-定义-价值与两套分类">01 可视化：定义、价值与两套分类</a></li><li><a href="#sec-02-趋势-排序-构成">02 趋势 · 排序 · 构成</a></li><li><a href="#sec-03-分布与关系">03 分布与关系</a></li><li><a href="#sec-04-地理-流与网络">04 地理、流与网络</a></li><li><a href="#sec-05-透视-作用与选型">05 透视、作用与选型</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide14-DataVisualization-2026.pdf（41 页） | 重点 19 条 · 细节 36 条 · 公式 2 处 · 配图 18 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>概念层：可视化借图形化手段清晰有效地传达信息，让数据的结构可见，而不是装饰。</li><li>判据层：先定问题类型（趋势、排序、构成、分布、关系、地理流），再定图型，每种图都有硬前提。</li><li>实践层：疫情数据贯穿全章，从折线、饼图走到地图、桑基、网络与透视表。</li></ul>
+<h2 id="sec-01-可视化-定义-价值与两套分类">01 可视化：定义、价值与两套分类</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：可视化是借助图形化手段，清晰有效地传达与沟通信息（课件 P6）。</p><ul class="subs"><li>判据：一张图回答一个明确问题；只求好看是反例。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：需要可视化，因为三条价值——直观、生动、有效（课件 P6）。</p><ul class="subs"><li>直观：重要见解往往隐藏在数据中，单纯查看数据无法获知。</li><li>生动：让数据生动起来，快速得到关键性见解。</li><li>有效：是分享交流的工具，展示模型结果、传达趋势、了解政策影响、显示关系。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：没有通用图型，同一批数据按问题换图（课件 P5）。</p><ul class="subs"><li>年龄分布用直方图，总数排名用柱状图，治愈率—死亡率分布用气泡图。</li><li>每日新增用折线图，患病类型比例用饼图，疫情分布用地图。</li></ul></li></ul>
+<figure><img src="images/12/05-alt.jpg" alt="疫情数据的多种图形表达" loading="lazy"><figcaption>图：同一批疫情数据的六种表达——年龄分布、总数排名、治愈率-死亡率、每日新增、类型比例与疫情地图（课件 P5）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：按数据类型把图表分五族，族看的是数据形态（课件 P7）。</p></li></ul>
+<table><tr><th>族</th><th>代表图</th></tr><tr><td>数据对比图</td><td>折线、柱状、杆图、堆叠</td></tr><tr><td>数据统计图</td><td>饼图、环图、雷达、南丁格尔玫瑰、旭日</td></tr><tr><td>数据分布图</td><td>箱型、直方、小提琴、蜜蜂</td></tr><tr><td>离散数据图</td><td>散点、气泡、热力、矩阵视图</td></tr><tr><td>文本可视化</td><td>词云、文档卡片、新闻地图</td></tr></table>
+<figure><img src="images/12/07-alt.jpg" alt="可视化图表类型分类总览" loading="lazy"><figcaption>图：五族图表总览——每族列出图型名，并各配两张实例（课件 P7）</figcaption></figure>
+<figure><img src="images/12/31-alt.jpg" alt="词云" loading="lazy"><figcaption>图：词云——高频词「曹操」「孔明」「将军」被放大突出，低频词缩小，一眼看出文本主旨（课件 P31）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：另一维度按分析目的分五类，与五族交叉使用（课件 P8）。</p><ul class="subs"><li>地理可视化：散点、区域、热力、气泡、统计地图。</li><li>信息关联图：桑基、主题河流、弦图、弧图、圆装箱图。</li><li>层次、函数与示意：树图、网络图、金字塔；极坐标、三维曲线；流程图、思维导图。</li></ul></li></ul>
+<h2 id="sec-02-趋势-排序-构成">02 趋势 · 排序 · 构成</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：折线图看趋势：显示随时间变化的连续数据，适用于相等时间间隔下的趋势（课件 P10）。</p><ul class="subs"><li>类别数据沿水平轴均匀分布，数值沿垂直轴均匀分布。</li><li>时间间隔不等时必须按比例设置，否则斜率不可比。</li></ul></li></ul>
+<figure><img src="images/12/10-alt.jpg" alt="折线图看趋势" loading="lazy"><figcaption>图：折线图看趋势——左为疫情随时间变化的连续曲线，中为不同交通方式的调度变化，右为不同地区的走势对比；横轴按等间隔时间排列（课件 P10）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：条形图看排序：用宽度相同的条形高度或长短表示数据多少，可横置竖置（课件 P11）。</p><ul class="subs"><li>统计图资料分析里最常用：一眼看出大小，易于比较差别。</li><li>柱状图另可做正反对比；类目名长时宜横置，否则标签挤在一起（课件 P12）。</li></ul></li></ul>
+<figure><img src="images/12/12-alt.jpg" alt="柱状图的正反对比" loading="lazy"><figcaption>图：柱状图的正反对比——左为男女卫生习惯的正负条形，右为各行业板块指数涨跌幅，零轴以上为正、以下为负（课件 P12）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：堆叠图看多系列构成，普通堆叠与百分比堆叠的区别在堆叠依据（课件 P13）。</p><ul class="subs"><li>普通堆叠按数值大小依次堆叠，段高即绝对量；百分比堆叠按占比堆叠。</li><li>默认自上而下，可设堆叠反转改为自下而上。</li><li>判据：读总量用普通堆叠，读结构比用百分比堆叠；后者掩盖绝对量。</li></ul></li></ul>
+<figure><img src="images/12/13-alt.jpg" alt="堆叠图的两种形式" loading="lazy"><figcaption>图：堆叠图的两种形式——上为按数值堆叠的感染 / 死亡 / 康复数，下为 App Store 评分随版本变化的堆叠柱状（课件 P13）</figcaption></figure>
+<blockquote class="formula"><span class="fl">公式</span><code>普通堆叠各段之和 = 各系列数值之和；百分比堆叠各段合计 = 100%</code>（课件 P13）</blockquote>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：饼图看单系列构成：只绘一个数据系列，各扇区代表整体的一部分（课件 P15）。</p><ul class="subs"><li>使用要求：单系列、无负值、几乎没有零值、类别数目不限；各扇区代表整体一部分并标百分比。</li><li>变种有环形图与多层环形图；前提不满足时改用堆叠图。</li></ul></li></ul>
+<figure><img src="images/12/15-alt.jpg" alt="饼图使用要求与环形、多层环形变种" loading="lazy"><figcaption>图：左侧上海、北京留城过年比例的两个饼图，右侧使用要求六条，下方环形图与多层环形图（课件 P15）</figcaption></figure>
+<p class="warn">⚠ 注意：饼图只读单系列比例，堆叠图能读多系列总量——百分比大可能只是基数小。</p>
+<h2 id="sec-03-分布与关系">03 分布与关系</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：直方图看分布：每个条形表示一个间隔内的频率，总面积等于数据总量（课件 P14）。</p><ul class="subs"><li>可估计集中位置与上下限，判断有无差距或异常值，也粗略显示概率分布。</li></ul></li></ul>
+<figure><img src="images/12/14-alt.jpg" alt="直方图的定义与停留时间分布示例" loading="lazy"><figcaption>图：患者停留时间频数分布直方图，柱上标出停留 1 天、27 天、42 天的个案（课件 P14）</figcaption></figure>
+<blockquote class="formula"><span class="fl">公式</span><code>直方图总面积 = 数据总量</code>（课件 P14）</blockquote>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：箱线图看分散：显示一组数据的最大值、最小值、中位数与上下四分位数（课件 P20）。</p><ul class="subs"><li>箱体高度是四分位距 IQR，不是标准差。</li><li>小提琴图＝箱线图＋密度图：上下短线为置信区间，中间为中位数，两侧轮廓为概率密度（课件 P21）。</li></ul></li></ul>
+<figure><img src="images/12/22-alt.jpg" alt="箱线图与小提琴图" loading="lazy"><figcaption>图：箱线图与小提琴图并排——箱线图标出中位数、上下四分位与异常值；小提琴图在箱体两侧加概率密度轮廓，上下短线为置信区间（课件 P22）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：散点图看关系：表示因变量随自变量变化的大致趋势，据此选函数拟合（课件 P19）。</p><ul class="subs"><li>气泡图在其上再加一个变量，用圆面积表示第三个变量。</li><li>边界：只显示相关，不能推出因果。</li></ul></li></ul>
+<figure><img src="images/12/19-alt.jpg" alt="散点图表示两变量趋势" loading="lazy"><figcaption>图：两张散点图——缺工规模对招工规模、缺工率对复工率，各附一条红色趋势线（课件 P19）</figcaption></figure>
+<figure><img src="images/12/23-alt.jpg" alt="气泡图" loading="lazy"><figcaption>图：气泡图——左为 2 月返城客流（城市与日期为轴、圆面积为客流），右为收入与经济乐观度；第三个变量用圆面积编码（课件 P23）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：热力图用颜色编码矩阵，每个位置的颜色代表该元素的数值大小（课件 P24）。</p><ul class="subs"><li>行列各代表一个维度或属性时称相关图；矩阵视图再叠数字，表示参与评价的人数。</li><li>边界：颜色只给相对大小，精确读数须查表。</li></ul></li></ul>
+<figure><img src="images/12/24-alt.jpg" alt="热力图（相关图）" loading="lazy"><figcaption>图：热力图（相关图）——两个矩阵都用颜色深浅表示数值，格内标注具体数值，行列各代表一个维度（课件 P24）</figcaption></figure>
+<p class="warn">⚠ 注意：直方图的柱高是频数，面积才是总量——估概率要看面积，不看柱高。</p>
+<h2 id="sec-04-地理-流与网络">04 地理、流与网络</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：地图按数据的组织形式分三类，看点、线还是面（课件 P32–P35）。</p><ul class="subs"><li>点数据用点示地图：在地理区域上放圆点，看空间布局与分布。</li><li>线数据用流向地图：粗幼度表示迁移规模，常用于人口、动物、产品数据。</li><li>面数据用区域地图：确诊数量分布、蝙蝠—人类共患病毒全球分布。</li></ul></li></ul>
+<figure><img src="images/12/33-alt.jpg" alt="点示地图" loading="lazy"><figcaption>图：点示地图——在世界地图与中国地图上放置圆点，只表现点的空间布局，不表示区域深浅（课件 P33）</figcaption></figure>
+<figure><img src="images/12/34-alt.jpg" alt="流向地图" loading="lazy"><figcaption>图：流向地图——以武汉为中心向各地辐射的迁移线，线越粗表示迁出人数越多（课件 P34）</figcaption></figure>
+<figure><img src="images/12/35-alt.jpg" alt="区域地图" loading="lazy"><figcaption>图：区域地图——左图整片区域填色，右图在世界地图上叠加饼图，用「面」表达各地区的数值（课件 P35）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：桑基图看流向与流量：箭头或线的宽度表示大小，越宽流量越大（课件 P36）。</p><ul class="subs"><li>非常适合描述数据流，可用不同颜色区分类别；它不贴地理底图，流向地图才贴。</li></ul></li></ul>
+<figure><img src="images/12/36-alt.jpg" alt="桑基图" loading="lazy"><figcaption>图：桑基图——节点之间用宽窄不同的流带连接，流带越宽表示流量越大（课件 P36）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：网络图看连接：由作业（箭线）、事件（节点）与路线三因素组成（课件 P37）。</p><ul class="subs"><li>硬约束：不能出现循环路线；选好基本网络图后可快捷改数据。</li></ul></li></ul>
+<figure><img src="images/12/37-alt.jpg" alt="网络图表达词共现与传染路径" loading="lazy"><figcaption>图：网络图三例——微博搜索词共现、临沂家属与邻里传播链、离开武汉后确诊患者的城市去向（课件 P37）</figcaption></figure>
+<p class="warn">⚠ 注意：点示地图只管点的布局；要看各地区的深浅，得换成区域地图。</p>
+<h2 id="sec-05-透视-作用与选型">05 透视、作用与选型</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：数据透视表是交互式表，可求和计数，计算与数据跟排列方式有关（课件 P25）。</p><ul class="subs"><li>创建后可改布局、改格式、深化以看更细的数据。</li><li>表格透镜不列各维度值，用水平横条或点表示，省空间、可显示大量属性。</li></ul></li></ul>
+<figure><img src="images/12/28-alt.jpg" alt="矩阵视图（混淆矩阵）" loading="lazy"><figcaption>图：矩阵视图（混淆矩阵）——行是真实标签、列是预测标签，格内数字是样本数、颜色深浅表示多少（课件 P28）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：“可视化，为有精度地观察疫情而设计”，疫情可视化包含 95% 以上的图表类型（课件 P40）。</p><ul class="subs"><li>基本图形之外还有网络关系图、日历图、南丁格尔玫瑰图，覆盖病例、人口流动、措施与影响。</li><li>作用：辨出更广阔的疫情背景与情景，辅助检验政策是否合理，跟踪进度、发现趋势、给出战略决定。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：选型没有普适最优，须按问题与读者倒推：先定问题类型，再定图型，最后才谈工具（课件 P39）。</p><ul class="subs"><li>判据：图能让人一眼看出该问题的答案，才算选对。</li></ul></li></ul>
+<blockquote>实验：同一份数据可以怎么变——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-visualization-lab/index.html">第 1 页：8 句话、8 张图</a> · <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-visualization-lab/dashboard.html">第 2 页：变成一个能钻取的界面</a></blockquote>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>饼图只显示一个数据系列，且要求无负值、几乎无零值。</li><li>百分比堆叠掩盖绝对量，占比大可能只是基数小。</li><li>折线图横轴须等间隔且均匀，否则斜率不可比。</li><li>箱体高度是四分位距，不是标准差。</li><li>散点图显示相关，不能推出因果。</li><li>网络图不能出现循环路线。</li><li>直方图面积是总量，柱高只是频数。</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

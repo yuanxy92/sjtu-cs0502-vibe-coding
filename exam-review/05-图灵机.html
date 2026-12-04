@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图灵机 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>图灵机</span></div>
+<div class="wrap">
+<h1>图灵机</h1>
+<p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 16 条 · 细节 40 条 · 公式 2 处 · 配图 8 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#sec-02-基础图灵机">02 基础图灵机</a></li><li><a href="#sec-03-扩展图灵机">03 扩展图灵机</a></li><li><a href="#sec-04-可计算极限与邱奇-图灵论题">04 可计算极限与邱奇-图灵论题</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 16 条 · 细节 40 条 · 公式 2 处 · 配图 8 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>概念层：图灵机是统一解释计算过程的抽象模型——设计理念模拟纸笔运算，五部件把「算」拆成改写一格与挪一步。</li><li>判据层：指令只看「当前状态 + 当前格符号」，单步次序固定；一元加法实例展示状态如何兼任程序计数器与进位标志。</li><li>应用层：多符号、多带、单向三类变体都可归约到单带单向 {0,1} 图灵机，能力不变只差步数；可计算范围与模型选择无关。</li></ul>
+<h2 id="sec-01-图灵机概念">01 图灵机概念</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：图灵机要回答的问题是「这些计算机本质是一样的吗」——判据是等价计算能力。</p><ul class="subs"><li>所有计算机（无论硬件规模如何）能解决的「可计算问题」范围完全相同。</li><li>关键区分：差异只在「算得快不快」，不在「能算什么、不能算什么」。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：设计理念是「用机器模拟人们用纸笔进行数学运算的过程」，只需两个动作。</p><ul class="subs"><li>在纸上写上或擦除某个符号。</li><li>把注意力从纸的一个位置移动到另一个位置。</li><li>这两步正对应图灵机的改写与移动，是全讲模型的思想源头。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：理论意义两条主线——描述了可计算的极限，也奠定了现代数字计算机的基础。</p><ul class="subs"><li>极限：计算机从原则上讲是有限制的，即用程序可以解决什么问题。</li><li>奠基：图灵机模型成为现代数字计算机的理论原型。</li></ul></li></ul>
+<p class="warn">⚠ 注意：计算能力 ≠ 计算效率；等价性判断只看「能算什么」。</p>
+<h2 id="sec-02-基础图灵机">02 基础图灵机</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：一台完整的图灵机由五个部件组成。</p><ul class="subs"><li>分工：状态只记「程序走到哪一步」，算出来的数据一律写在纸带上。</li><li>关系：五部件是硬件、指令集是程序，同一台机换一套指令表就完成不同任务。</li></ul></li></ul>
+<table><tr><th>部件</th><th>是什么</th><th>记号</th></tr><tr><td>符号集</td><td>机器能读写的一组有限符号</td><td>{s₁,…,sₙ}</td></tr><tr><td>纸带</td><td>一条无限长的纸带，被划分成一个个小格子</td><td>—</td></tr><tr><td>读写头</td><td>在纸带上左右移动，读写当前所指的那一格</td><td>—</td></tr><tr><td>状态寄存器</td><td>保存机器当前所处的状态，含初态与停机态</td><td>{qₛ,q₁,…,qₘ,qₕ}</td></tr><tr><td>控制规则</td><td>由当前状态与当前格符号决定下一步：改写该格、移动读写头、换到新状态</td><td>指令集</td></tr></table>
+<figure><img src="images/05/15-alt.jpg" alt="图灵机的五个组成部分" loading="lazy"><figcaption>图：五个部件的课件原文——有限符号、无限长纸带、读写头、状态寄存器与控制规则（课件 P15）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：指令格式固定为「当前状态 + 当前格符号 → 新状态、改写符号、移动方向」，三个动作同时完成。</p><ul class="subs"><li>格式：<code>&lt;q, s&gt; → &lt;q*, s*, L/R/S&gt;</code>；如 <code>&lt;q1, s4&gt; → &lt;q3, s1, R&gt;</code> 表示读 q1 与 s4，把该格改写为 s1、右移、进入 q3。</li><li>规则集有限：状态 m 个、符号 n 个，指令最多 m×n 条，每条只依赖当前局部信息。</li><li>机制：五部件是硬件、指令集是程序，同一台机换一套指令表就完成不同任务。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>&lt;q, s&gt; → &lt;q*, s*, L/R/S&gt;</code> —— 指令（控制规则）的格式</blockquote>
+<figure><img src="images/05/17-alt.jpg" alt="指令格式与一次具体改写" loading="lazy"><figcaption>图：指令格式 <code>&lt;q, s&gt; → &lt;q*, s*, L/R/S&gt;</code> 与一次具体改写示例（课件 P17）</figcaption></figure>
+<figure><img src="images/05/16-alt.jpg" alt="纸带、读写头与状态窗口" loading="lazy"><figcaption>图：读写头所指的格子与状态窗口中当前状态 q₁（课件 P16）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：单步执行次序固定为读 → 改写 → 移动 → 换状态。</p><ul class="subs"><li>依据：读写头只能读写「当前所指的格子」，先写后移才不会写错格。</li><li>改写落在移动前所处的那一格；改成「先移动再改写」会写到隔壁格，结果全错。</li><li>后果：给定配置后下一步唯一，结果要么停机、要么进入循环，不会无限不确定。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：指令里的 S 只是原地不动，停机必须靠进入停机态 qh。</p><ul class="subs"><li>反例：写一条 S 指令不能让机器停机，它还会继续查下一条指令。</li><li>正例：<code>&lt;q3,1&gt; → &lt;q4,0,R&gt;</code> 进入 q4 停机；此后没有可用指令，机器定义上停止计算。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：一元加法实例——输入 x、y，输出 x+y 个 1。</p><ul class="subs"><li>一元表示（unary）：基数取 1，数值 n 就写成 n 个 1。x=3 写成 111、y=4 写成 1111，和就是 7 个 1。</li><li>之所以选一元做加法：加法退化成「数 1 的个数」，机器只要改写与移动，不必处理进位与字长。</li><li>初始纸带形如 <code>0 1 1 1 0 1 1 1 1 0</code>：首尾两个 0 是左右边界，中间那个 0 是 x 段与 y 段的分隔符。</li><li>同一个 0 的含义由当前状态决定：q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束、右边界在此」。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：五条指令把每一步定死，状态兼作程序计数器与进位标志。</p><ul class="subs"><li>前三条：<code>&lt;q1,1&gt;→&lt;q1,1,R&gt;</code>（读 1 前移）、<code>&lt;q1,0&gt;→&lt;q2,1,R&gt;</code>（读到分隔 0 则交棒）、<code>&lt;q2,1&gt;→&lt;q2,1,R&gt;</code>（继续扫 y 段）。</li><li>后两条：<code>&lt;q2,0&gt;→&lt;q3,0,L&gt;</code>（y 段结束，右退一位准备擦除）、<code>&lt;q3,1&gt;→&lt;q4,0,R&gt;</code>（擦除完成，停机）。</li><li>分工：q1 扫 x 段、q2 扫 y 段、q3 回退擦除、q4 停机；符号集只有 {0,1}，无法另设进位符，只能把进位编进状态。</li><li>关键一步与终态：q1 读到分隔 0 时把它改写成 1 并右移交 q2——这一改写补出 x+y 中的第一个 1，是「加法」真正发生的地方；q3 再把 y 段最右一位擦成 0、右移、停机，纸带成为 7 个连续的 1。</li></ul></li></ul>
+<figure><img src="images/05/26-alt.jpg" alt="五条指令集与首步配置" loading="lazy"><figcaption>图：五条指令集与初始纸带 0 1 1 1 0 1 1 1 1 0（课件 P26）</figcaption></figure>
+<figure><img src="images/05/34-alt.jpg" alt="终态纸带上的 7 个连续的 1" loading="lazy"><figcaption>图：终态纸带上的 7 个连续的 1（课件 P34）</figcaption></figure>
+<p class="warn">⚠ 注意：同一个 0 的含义由当前状态决定——q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束」，机器不能只看符号。</p>
+<h2 id="sec-03-扩展图灵机">03 扩展图灵机</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：多符号模型与 {0,1} 模型能力等价，编码只是换写法。</p><ul class="subs"><li>复杂语言图灵机把符号集换成英文字符、中文字符等任意有限字符集。</li><li>做法：把复杂符号逐个替换成 0/1 串，例 ASCII 编码 A=0100 0001(65)、Z=0101 1010(90)。</li><li>边界：编码会拉长纸带，故步数变多而能力不变。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：多带图灵机是另一套部件配置——输入纸带、工作纸带、输出纸带各有读写头。</p><ul class="subs"><li>多条纸带共用单个寄存器，但有多个读写头。</li><li>记号：<code>#</code> 代表分隔不同纸带，不同读写头位置也分别标出。</li></ul></li></ul>
+<figure><img src="images/05/43-alt.jpg" alt="多带图灵机的三条纸带与多个读写头" loading="lazy"><figcaption>图：输入/工作/输出三条纸带各配读写头，共用单个寄存器（课件 P43）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：k 条纸带可归约为 1 条纸带，方法是把各带内容交错写入同一带。</p><ul class="subs"><li>做法：把多条带的内容交错写入同一条带，用 1 2 3 1 2 3… 标出来源。</li><li>例：completely / replaced / machines 三段交错写进一条带。</li></ul></li></ul>
+<figure><img src="images/05/46-alt.jpg" alt="三条纸带内容交错写入一条纸带" loading="lazy"><figcaption>图：三带内容按 1 2 3 交错编码到单条纸带（课件 P46）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：单向纸带同样等价——走到尽头即折返，反复回扫来模拟双向移动。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：等价性只看「能算什么」，「算得多快」属效率，不进入等价性判断。</p><ul class="subs"><li>三条结论共用同一模板：原模型能算 f ⇒ 存在一台单带单向 {0,1} 机也能算同一个 f。</li><li>三个方向分别改变符号集、纸带条数、移动方向，能力都不变。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>f 可由 M 用 Γ / k 条纸带 / 双向纸带计算 ⇒ f 可由 M 用 {0,1} 单条单向纸带计算</code> —— 多符号、多带、单向三种等价结论的共同模板</blockquote>
+<figure><img src="images/05/55-alt.jpg" alt="多带、复杂语言、双向三种模型收敛为单带单向 01 机" loading="lazy"><figcaption>图：多带 / 复杂语言 / 双向三种模型收敛为单带单向 01 图灵机（课件 P55）</figcaption></figure>
+<p class="warn">⚠ 注意：多符号、多带、单向 ≠ 更强或更弱：与原模型可计算的问题集完全相同，差别只在步数多少。</p>
+<h2 id="sec-04-可计算极限与邱奇-图灵论题">04 可计算极限与邱奇-图灵论题</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：可计算范围与计算模型的选择无关——邱奇-图灵论题。</p><ul class="subs"><li>表述：各类计算模型均可由图灵机来表示。</li><li>含义：选图灵机作基准，不同模型之间互为可归约。</li><li>推论：可计算问题的范围不随计算模型选择而改变。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：图灵机至今仍是现代计算机的理论模型。</p><ul class="subs"><li>应用：在可计算理论、形式化方法中广泛应用。</li><li>标准：分析新计算机器、编程语言能力的重要标准。</li><li>复习框架：概念与理念 — 建模（五部件、工作原理、一元加法与指令集）— 变种（多带、复杂语言、单向）— 结论（可计算极限与等价性）。</li></ul></li></ul>
+<p class="warn">⚠ 注意：图灵机 ≠ 现代计算机——前者是抽象形式化模型（无限纸带、无时钟约束），后者是工程实现（有限存储、有时钟周期）。</p>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>状态记进度，数据写在纸带上</li><li>指令里的 S 是原地不动，停机靠进入 qh</li><li>单步次序是读→改写→移动→换状态，改写落在移动前那格</li><li>读写头只看当前格，不能扫视整条纸带</li><li>同一个 0 的含义由当前状态决定</li><li>一元加法数的是 1 的个数，不是按位相加</li><li>扩展模型只改步数，不改可计算范围</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

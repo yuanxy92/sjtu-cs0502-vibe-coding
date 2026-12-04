@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>软件工程 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>软件工程</span></div>
+<div class="wrap">
+<h1>软件工程</h1>
+<p class="meta">Slide09-SoftwareEngineering-2026.pdf（54 页） | 重点 14 条 · 细节 32 条 · 公式 0 处 · 配图 7 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-软件危机与软件工程">01 软件危机与软件工程</a></li><li><a href="#sec-02-软件特征-生存周期与瀑布模型">02 软件特征、生存周期与瀑布模型</a></li><li><a href="#sec-03-需求工程">03 需求工程</a></li><li><a href="#sec-04-结构设计-体系结构与构件级设计">04 结构设计：体系结构与构件级设计</a></li><li><a href="#sec-05-测试策略-白盒与黑盒">05 测试策略：白盒与黑盒</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide09-SoftwareEngineering-2026.pdf（54 页） | 重点 14 条 · 细节 32 条 · 配图 7 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>问题层：软件危机——生产方式落后于需求规模，靠堆算力补不上。</li><li>方法层：软件工程用系统化、规范化、可度量的过程管开发；生存周期给时间跨度，瀑布模型给阶段框架。</li><li>实践层：需求（可验证）→ 结构设计（说清构成与接口）→ 测试（暴露缺陷），全课用 Safe Home 门锁贯穿。</li></ul>
+<h2 id="sec-01-软件危机与软件工程">01 软件危机与软件工程</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：软件危机指落后的软件生产方式无法满足迅速增长的软件需求，导致开发与维护出现一系列严重问题。</p><ul class="subs"><li>三个关键词缺一不可：生产方式落后、需求迅速增长、一系列严重问题。</li><li>缺陷多由变更引起，改一处动全局，规模越大风险越大；靠堆硬件解决不了。</li></ul></li></ul>
+<figure><img src="images/07/07-alt.jpg" alt="软件定义与失效率曲线" loading="lazy"><figcaption>图：软件定义、实际与理想的失效率曲线——实际曲线每次变更都陡升呈锯齿形，理想曲线单调下降（课件 P7）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：软件工程把系统化、规范化、可度量的方法用于软件开发、运行与维护，并研究这些方法本身。</p><ul class="subs"><li>两层内涵：方法应用于开发运行维护全过程；并研究方法本身，把经时间考验的管理技术与当前最好的技术结合。</li><li>判据：方法必须「可度量」，所以要配生存周期与开发模型落地。</li></ul></li></ul>
+<h2 id="sec-02-软件特征-生存周期与瀑布模型">02 软件特征、生存周期与瀑布模型</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：软件是逻辑产品而非有形产品，四条特征都与硬件相反。</p><ul class="subs"><li>是逻辑元件不是物理元件；是被开发设计而非被制造（无制造与出厂检验）；不会磨损；虽走向构件组装，大多数仍定制。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：生存周期是时间跨度，开发模型是活动框架，瀑布模型把各阶段竖向串成台阶。</p><ul class="subs"><li>生存周期：从考虑概念开始，到交付使用，直到最终退役。</li><li>瀑布六阶段：制定计划 → 需求分析 → 软件设计 → 程序编码 → 软件测试 → 运行维护。</li><li>逐级衔接：上一阶段的交付物是下一阶段的输入，回退代价随阶段推进迅速放大。</li></ul></li></ul>
+<figure><img src="images/07/17-alt.jpg" alt="软件工程定义、生存周期与瀑布阶段" loading="lazy"><figcaption>图：左侧是软件工程的两层定义、生存周期定义与开发模型定义，右侧把开发过程画成六级竖排台阶——制定计划、需求分析、软件设计、程序编码、软件测试、运行维护（课件 P17）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：软件文档分三类，工程化趋势都在减少人为失误。</p><ul class="subs"><li>三类：用户文档、系统文档（让非原开发者也能维护修改，记分析/设计/实现/测试四阶段）、技术文档。</li><li>趋势：重用户体验、重安全与可靠、低代码/无代码、AI 辅助开发。</li></ul></li></ul>
+<h2 id="sec-03-需求工程">03 需求工程</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：客户需求说明 ≠ 软件需求，中间隔着分析、规范化、开发三步。</p><ul class="subs"><li>客户需求说明表达业务愿望；软件需求必须可验证、能判定真假。</li><li>课件类比：像和 AI 沟通，意图要翻译成可执行的规约。</li></ul></li></ul>
+<figure><img src="images/07/19-alt.jpg" alt="需求分析七任务与两类需求的关系" loading="lazy"><figcaption>图：需求与程序的交叠关系，以及软件需求说明书在需求分析七任务中的位置（课件 P19）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：需求分析共七个任务，起点、核心、收尾各一个。</p><ul class="subs"><li>七任务：起始、获取、细化、协商、规格说明、确认、需求管理。</li><li>起始＝与利益相关者初步交流；细化＝由用户场景建模、提取业务实体；需求管理＝全程控制与跟踪需求变更。</li><li>协商＝解决资源与要求的冲突并定优先级；确认＝检查规格说明无歧义。</li></ul></li></ul>
+<h2 id="sec-04-结构设计-体系结构与构件级设计">04 结构设计：体系结构与构件级设计</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：结构设计分两级——体系结构设计说「系统怎么构成」，构件级设计说「每个模块怎么做」。</p><ul class="subs"><li>体系结构设计：描述构件如何组织、如何协同工作。</li><li>构件级设计：细化到每个模块，定义模块的控制对象。</li><li>层次链：产品线 → 系统/产品 → 子系统/模块 → 包 → 类/对象 → 方法。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：系统结构只描述三样东西：构件、构件的外部可见属性、构件间的相互关系。</p><ul class="subs"><li>外部可见属性就是接口的来源，所以结构设计天然是接口设计；内部实现不进结构描述。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：两种经典体系结构模式——管道过滤器（数据流）与主程序/子程序（调用返回）。</p><ul class="subs"><li>管道过滤器：输入数据经一串计算/操作构件变换成输出；应用是编译器和媒体播放器，编译器链路为源码 → 词法 → 语法 → 语义 → 中间代码 → 优化 → 目标代码。</li><li>主程序/子程序：主程序调用一组构件，这些构件再调用下层；Safe Home 的用户交互层下挂认证与传感器控制，再下挂密钥管理、警报、光源控制。</li></ul></li></ul>
+<figure><img src="images/07/30-alt.jpg" alt="管道过滤器体系结构：编译器与视频播放器" loading="lazy"><figcaption>图：左为管道过滤器抽象模式，右为两个实例——编译器的逐级分析与视频播放器的分离、解码（课件 P30）</figcaption></figure>
+<figure><img src="images/07/31-alt.jpg" alt="主程序/子程序的控制层次与安全门锁结构" loading="lazy"><figcaption>图：主程序/子程序的控制层次，以及 Safe Home Access 的三层结构（课件 P31）</figcaption></figure>
+<h2 id="sec-05-测试策略-白盒与黑盒">05 测试策略：白盒与黑盒</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：测试是为了发现错误而执行程序的过程，价值在暴露缺陷，不在证明无缺陷。</p><ul class="subs"><li>名言：测试不能表明软件中不存在错误，只能说明存在错误。</li><li>过程四步：单元测试 → 集成测试 → 确认测试 → 系统测试 → 可交付软件，顺序不可颠倒。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：白盒与黑盒的分界只有一条——用不用得上程序内部结构。</p><ul class="subs"><li>白盒（结构测试）：能看内部结构，按代码路径与状态模型设计用例，验证「走的路对不对」。</li><li>黑盒（功能测试）：把程序当打不开的盒子，只从接口验「输入进去、输出对不对」，判据是需求规格。</li><li>选择：要证明路径覆盖用白盒，要证明功能符合需求用黑盒，二者互补而非互斥。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：白盒的代表方法是基于状态图的测试，门锁就是标准例子。</p><ul class="subs"><li>做法：定义一组抽象状态，比较实际状态与预期状态，据此设计用例。</li><li>门锁四状态：锁门（次数 0）、待输入密钥（次数＜上限）、开门（次数 0）、异常（次数达上限）。</li><li>转换条件：正确密钥→开门；错误密钥→待输入密钥并自循环；错误次数达上限→异常。</li></ul></li></ul>
+<figure><img src="images/07/44-alt.jpg" alt="基于状态图的白盒测试" loading="lazy"><figcaption>图：状态图测试——锁门、待输入密钥、开门、异常四个抽象状态，加起始与结束节点；转换条件为正确密钥、错误密钥、错误密钥且次数达上限（课件 P44）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：黑盒的两条用例设计方法：等价类划分与边界值划分。</p><ul class="subs"><li>等价类划分：把输入空间划成等价类，同一类里任取一个值，程序表现应当相同。</li><li>边界值划分：从每个类的边缘与异常值取——0、最大/最小值、空集、空串、null；本例候选 200、202、204、206。</li><li>常考形态：给一个输入区间（如年龄 18–60），要求列出等价类与边界值用例。</li></ul></li></ul>
+<figure><img src="images/07/45-alt.jpg" alt="等价类划分与边界值划分" loading="lazy"><figcaption>图：输入区间划成等价类 1/2，边界值候选取 200、202、204、206（课件 P45）</figcaption></figure>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>危机源于生产方式落后于需求规模，不是算力不足。</li><li>软件不磨损，但会因变更而失效。</li><li>客户需求说明 ≠ 软件需求，后者必须可验证。</li><li>白盒看内部结构，黑盒只看接口，判据是「用不用得上内部信息」。</li><li>等价类取代表值，边界值取交界与异常值。</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

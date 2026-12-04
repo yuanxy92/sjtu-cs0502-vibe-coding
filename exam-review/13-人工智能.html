@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人工智能 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>人工智能</span></div>
+<div class="wrap">
+<h1>人工智能</h1>
+<p class="meta">Slide15-ArtificialIntelligence-2026.pdf（62 页） | 重点 7 条 · 细节 18 条 · 公式 0 处 · 配图 2 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-定义与强-弱人工智能">01 定义与强 / 弱人工智能</a></li><li><a href="#sec-02-图灵测试">02 图灵测试</a></li><li><a href="#sec-03-发展简史">03 发展简史</a></li><li><a href="#sec-04-人工智能-机器学习-深度学习">04 人工智能 ⊃ 机器学习 ⊃ 深度学习</a></li></ol></div>
+<blockquote>源课件：Slide15-ArtificialIntelligence-2026.pdf（62 页） | 重点 7 条 · 细节 18 条 · 配图 2 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>概念层：智能没有公认的哲学定义，课件改用「感知环境、合理行动、最大收益」作行为判据。</li><li>判据层：强弱之分看通用性与自我意识，不看聪明程度；图灵测试判行为，不判意识。</li><li>关系层：人工智能 ⊃ 机器学习 ⊃ 深度学习，三层是包含而非并列。</li></ul>
+<h2 id="sec-01-定义与强-弱人工智能">01 定义与强 / 弱人工智能</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：五种候选定义，前四种各缺一环，课件采纳第五种。</p></li></ul>
+<table><tr><th>候选定义</th><th>缺陷</th></tr><tr><td>让人「觉得不可思议」的计算机程序</td><td>主观唯经验论，无法反映智能</td></tr><tr><td>与人类<strong>思考方式</strong>相似的计算机程序</td><td>仿生学定义，人类尚不能解释自身的思考方式</td></tr><tr><td>与人类<strong>行为</strong>相似的计算机程序</td><td>实用主义，只从最终结果出发，忽视达成结果的手段</td></tr><tr><td><strong>会学习</strong>的计算机程序</td><td>几乎把人工智能等同于机器学习</td></tr></table>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：第五种是课件采纳的定义——「根据对环境的感知，做出合理的行动，并获得最大收益的计算机程序」。</p><ul class="subs"><li>出处：《人工智能：一种现代的方法》。</li><li>三点改进：强调依据环境感知做出主动反应；强调反应必须达致目标；不再要求模仿人类的思维方式或思维法则。</li><li>判据：它把「有没有智能」落成可观察的行为——感知到没有、行动合不合理、收益大不大。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：强弱之分看通用性与自我意识，不看聪明程度。</p><ul class="subs"><li>强人工智能：像人一样感知交互，靠自我学习对所有领域记忆、推理、求解——判据是通用性，换领域不必重写程序。</li><li>弱人工智能：只解决特定领域问题，没有自我意识，也不能理解、思考、计划。</li><li>弱 AI 的实例：人脸识别、淘宝推荐广告；计算机视觉里，分类先给「是什么」、检测再给「在哪里」。</li><li>推荐系统的冷启动：新用户没有历史行为，先用热门排行等非个性化推荐兜底。</li></ul></li></ul>
+<table><tr><th>维度</th><th>强人工智能</th><th>弱人工智能</th></tr><tr><td>适用范围</td><td>所有领域</td><td>特定领域</td></tr><tr><td>自我意识</td><td>有（设想中）</td><td>无</td></tr><tr><td>理解与计划</td><td>能</td><td>不能，只做模式匹配</td></tr></table>
+<h2 id="sec-02-图灵测试">02 图灵测试</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：图灵测试是可操作的判据：人隔着设备与对象聊天，若 30% 的评判者以为对方是真人，机器即通过。</p><ul class="subs"><li>出处：1950 年图灵发表《计算机器与智能》，开篇提问「机器能思考吗？」。</li><li>形式：文字或语音皆可，评判者看不到对方，只凭对话内容判断。</li></ul></li></ul>
+<figure><img src="images/13/21-alt.jpg" alt="图灵测试的设置与判定" loading="lazy"><figcaption>图：左侧为图灵肖像与论文出处，右侧为测试结构——人与机器分处隔离墙两侧，以 30% 的评判者误认作真人判定通过（课件 P21）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：图灵测试的贡献是把「机器能否思考」换成「行为能否区分」，代价是它测不出意识。</p><ul class="subs"><li>通过只说明对话行为与真人不可区分，不说明机器真的理解或有意识。</li><li>它至今仍是衡量人工智能水平的一把尺子，因为它给出了可执行、可复现的判定标准。</li></ul></li></ul>
+<p class="warn">⚠ 注意：图灵测试判行为不可区分，不判意识；门槛是 30%，不是 100%。</p>
+<h2 id="sec-03-发展简史">03 发展简史</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：AI 的历史是「表达力与算力能否匹配任务」的往复——每一次热潮都伴随一次寒冬。</p><ul class="subs"><li>问世：1950 年图灵测试，1956 年达特茅斯会议确立学科。</li><li>形成期走符号路线，落地物是感知机与专家系统；暗淡期因异或线性不可分、算力不足与莱特希尔报告而爆发。</li><li>应用期靠知识工程兑现商业价值（XCON-R1 每年为 DEC 省数百万美元），催生知识获取、表示、利用三大问题。</li><li>发展期三件套：大数据、互联网、云计算；2012 年 AlexNet 夺 ImageNet 冠军，深度学习全面铺开。</li></ul></li></ul>
+<h2 id="sec-04-人工智能-机器学习-深度学习">04 人工智能 ⊃ 机器学习 ⊃ 深度学习</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：三层是包含关系而非并列，答题时不能画成三个并排的圈。</p><ul class="subs"><li>人工智能：让机器像人一样与世界交互，软硬件结合执行任务。</li><li>机器学习：AI 的子集，用算法从数据中找模式并预测，不必人预先写指令。</li><li>深度学习：机器学习的子集，用大数据与算力模拟深度神经网络，模仿大脑的连通性。</li></ul></li></ul>
+<figure><img src="images/13/three-layers.png" alt="三层包含关系示意" loading="lazy"><figcaption>图：三层是嵌套的包含关系——外圈人工智能、中圈机器学习、内圈深度学习，后者是前者的子集（课件 P53 只给了三行层级文字，此图为按该关系重绘）</figcaption></figure>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据库 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据库</span></div>
+<div class="wrap">
+<h1>数据库</h1>
+<p class="meta">Slide12-Database-2026.pdf（62 页） | 重点 12 条 · 细节 24 条 · 公式 3 处 · 配图 11 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-定义-数据-数据库与关系模型">01 定义：数据、数据库与关系模型</a></li><li><a href="#sec-02-SQL-基本操作">02 SQL 基本操作</a></li><li><a href="#sec-03-查询优化-调关系代数图的顺序">03 查询优化：调关系代数图的顺序</a></li><li><a href="#sec-04-NoSQL">04 NoSQL</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide12-Database-2026.pdf（62 页） | 重点 12 条 · 细节 24 条 · 公式 3 处 · 配图 11 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>定义：数据、数据库、DBMS 三个层次，加上关系模型的一张二维表——行是记录、列是属性。</li><li>操作：SQL 的 SELECT / FROM / WHERE、连接与并交差，和关系代数六算子一一对应。</li><li>优化：把选择下推到扫描之后，改关系代数图的顺序，中间结果从千亿级降到千万级。</li><li>补充：NoSQL 为绕开表连接而生，存键值、图或文档，与关系型互补。</li></ul>
+<h2 id="sec-01-定义-数据-数据库与关系模型">01 定义：数据、数据库与关系模型</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：数据、数据库、DBMS 是三个不同层次的概念。</p><ul class="subs"><li>数据：描述事物的符号记录，文本、图形、图像、音频、视频都算；数据与语义不可分，同一个数字在不同语境含义不同。</li><li>数据库：长期储存在计算机内、有组织、可共享的大量数据集合；既是保管数据的「仓库」，也是组织、维护、控制、利用数据的方法，Excel 缺后一层，不算完整数据库。</li><li>DBMS：位于用户与操作系统之间、用于建立/使用/维护数据库的系统软件，如 SQL Server、Oracle、MySQL——它们是 DBMS，不是数据库本身。</li></ul></li></ul>
+<figure><img src="images/10/45-alt.jpg" alt="应用程序、DBMS 与数据库的三层结构" loading="lazy"><figcaption>图：自上而下四层——多个数据库应用程序（使用数据）→ 数据库管理系统 DBMS（管理数据）→ 数据库（存储数据）→ 底层存储介质（灰色方块）；应用程序可并列多个（课件 P45）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：关系模型把一张二维表当作一个关系：行是记录，列是属性。</p><ul class="subs"><li>关系 = 表，属性 = 列（也叫字段、数据项），记录 = 行（元组）；属性数就是列数，元组数就是行数。</li><li>关系是无序元组集合，同样的数据可以有不同行列排列，实体集合不变；N 维关系就是 N 列的表。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：主键唯一标识一行，且唯一、非空；外键指向另一张表的字段，用来保持数据一致。</p><ul class="subs"><li>姓名加年龄分不清同名同岁的人，所以给 Student 加学号 Sid 作主键。</li><li>选课表 Enrolled 的 Sid、Cid 单列都会重复，不能唯一标识一行，课件给它补一列 Eid 作主键。</li><li>外键可以重复（同一学生选多门课），它是长期约束，不是本次查询的连接条件。</li></ul></li></ul>
+<figure><img src="images/10/17-alt.jpg" alt="主键、外键与三表结构" loading="lazy"><figcaption>图：Enrolled 加 Eid 作主键，Sid/Cid 分别外键指向 Student 与 Course（课件 P17）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：单表把事实重复存储，会带来更新、插入、删除三类异常，解法是按实体拆表。</p><ul class="subs"><li>单表五列（学号、姓名、课程、学分、成绩）里，同一门课的学分在每个学生行重复，改一处漏一处，就是更新异常。</li><li>新生还没选课也得先填课程和成绩才能存进去（插入异常）；删掉唯一一条选课记录，会把只属于该行的学生信息一起丢掉（删除异常）。</li><li>拆成学生、课程、选课三张表，多对多关系另设连接表，一份事实只记一次。</li></ul></li></ul>
+<figure><img src="images/10/09-alt.jpg" alt="单表存储：三类信息挤在一张表里" loading="lazy"><figcaption>图：单表把三类信息挤在一起——姓名/年龄、课程名/学分、成绩用虚线分区，同一门课的学分跟着每个学生行重复（课件 P9）</figcaption></figure>
+<figure><img src="images/10/10-alt.jpg" alt="拆表后：学生、选课、课程三张表" loading="lazy"><figcaption>图：同一份数据拆成三张表——学生（姓名、年龄）、选课（姓名、课程名、成绩）、课程（课程名、学分），各表只留本实体的字段（课件 P10）</figcaption></figure>
+<figure><img src="images/10/08-alt.jpg" alt="学生信息、课程信息经选课信息建立联系" loading="lazy"><figcaption>图：关系型数据库建模——学生信息与课程信息经选课信息建立联系，考试成绩挂在选课信息下（课件 P8）</figcaption></figure>
+<h2 id="sec-02-SQL-基本操作">02 SQL 基本操作</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：SQL 是操作关系数据库的标准语言（结构化查询语言），查询写法与关系代数六算子一一对应。</p><ul class="subs"><li>σ 选择→WHERE（取行），π 投影→SELECT（取列），× 笛卡尔积→CROSS JOIN，⋈ 连接→JOIN / NATURAL JOIN。</li><li>并、交、差→UNION、INTERSECT、EXCEPT（部分方言写 MINUS）；结果仍是关系，可继续参与运算。</li></ul></li></ul>
+<figure><img src="images/10/20-alt.jpg" alt="关系代数的六个基本运算" loading="lazy"><figcaption>图：关系代数定义与六个基本运算符号（课件 P20）· <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/database-lab/index.html">点击打开在线实验室</a></figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：单表查询的骨架是 SELECT 列 FROM 表 WHERE 条件——先选列，再选表，最后筛行。</p><ul class="subs"><li>写法：<code>SELECT Sname FROM Student WHERE Sage &lt; 20</code>，只取姓名一列，只留 20 岁以下的行。</li><li>要全部列就写 <code>SELECT *</code>；条件用 =、&lt;、&gt;、&lt;&gt; 并用 AND / OR 组合。</li></ul></li></ul>
+<figure><img src="images/10/22-alt.jpg" alt="选择运算的定义、SQL写法与结果" loading="lazy"><figcaption>图：选择 σ 的定义、SQL 写法与执行结果（课件 P22）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：连接必须写清匹配条件，否则就退化成笛卡尔积。</p><ul class="subs"><li><code>SELECT * FROM Student S, Enrolled E</code> 得 25 条两两配对，大多无意义；加 <code>WHERE S.Sid = E.Sid</code> 才只剩合理记录。</li><li>另一种写法是 <code>FROM Student S JOIN Enrolled E ON S.Sid = E.Sid</code>；NATURAL JOIN 按同名列自动匹配，结果不留重复列。</li></ul></li></ul>
+<figure><img src="images/10/30-alt.jpg" alt="SQL 语句与关系代数图对照" loading="lazy"><figcaption>图：SQL 语句与自下而上的关系代数图对照（课件 P30）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/database-lab/exercises.html">打开 SQL 课堂练习</a></figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：并、交、差按集合算，要求两边列数与类型一致，结果自动去重。</p><ul class="subs"><li>并 UNION 合并两边元组；交 INTERSECT 只留公共；差 EXCEPT 取「在左不在右」。</li><li>差有方向：C1−C2 与 C2−C1 结果不同，写的时候先写谁很关键。</li></ul></li></ul>
+<h2 id="sec-03-查询优化-调关系代数图的顺序">03 查询优化：调关系代数图的顺序</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：一条 SQL 可以先画成关系代数图：扫描 → 笛卡尔积 → 选择 → 投影，自下而上逐层算。</p><ul class="subs"><li>图里每一层对应一个算子，越往上结果越小；优化就是调这个图的顺序，不是改写查询的答案。</li></ul></li></ul>
+<figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
+<figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：三条等价律保证「换顺序不换结果」，是下推的依据。</p></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>(E5×E6)×E7 = E5×(E6×E7)</code> —— 笛卡尔积结合律，先乘哪两张可以换（课件 P33）。</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>σF5∧F6(E) = σF5(σF6(E))</code> —— 选择串联律，一个合取条件可拆成多次选择（课件 P33）。</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>σF5∧F6(E5×E6) = σF5(E5)×σF6(E6)</code> —— 选择与笛卡尔积交换律，条件只涉及单表时可先选后乘（课件 P33）。</blockquote>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：把选择尽量下推到扫描之后，中间结果会小几个数量级。</p><ul class="subs"><li>三张表 1 万 / 100 / 10 万条、过滤比例 10% / 1% / 20%：直接相乘是 1000 亿条，下推后只剩 0.2 亿条。</li><li>优化只省时间、不改结果；投影也尽量早做，少带无用的列。</li></ul></li></ul>
+<figure><img src="images/10/37-alt.jpg" alt="优化前后的中间笛卡尔积规模分析" loading="lazy"><figcaption>图：优化前后的中间笛卡尔积规模分析（课件 P37）</figcaption></figure>
+<h2 id="sec-04-NoSQL">04 NoSQL</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：NoSQL 为简化结构、避开表连接与复杂分布式而设计，存键值对、图或文档。</p><ul class="subs"><li>代表：MongoDB、Redis、Memcache；适合追求速度与可扩展、业务多变的场景。</li><li>与关系型互补：关系型表格直观，但表越多连接越复杂；NoSQL 结构灵活，弱化了表间关联。</li></ul></li></ul>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>主键唯一且非空；DBMS 自动主键默认隐藏，最好自己显式定义。</li><li>外键是长期约束，不等于本次查询的连接条件。</li><li>一对多、多对多靠外键与连接表，不是靠把数据堆在一张表里。</li><li>不写连接条件就是笛卡尔积，行数是两表行数相乘。</li><li>选择下推只缩小中间结果，不改变最终查询结果。</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

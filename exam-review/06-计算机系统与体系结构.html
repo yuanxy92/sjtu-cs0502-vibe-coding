@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>计算机系统与体系结构 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>计算机系统与体系结构</span></div>
+<div class="wrap">
+<h1>计算机系统与体系结构</h1>
+<p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 69 条 · 公式 3 处 · 配图 19 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#sec-05-存储结构">05 存储结构</a></li><li><a href="#sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 69 条 · 公式 3 处 · 配图 19 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>结构层：体系结构描述「功能与组织」，冯·诺依曼五部件与存储程序方式确立整机形态，CPU 恒为控制器、运算器、寄存器。</li><li>度量层：指令集分 CISC 与 RISC，时钟频率与 CPI 决定 CPU 时间，五级流水线让指令在时间上重叠。</li><li>运行层：存储层次逼近理想存储器；操作系统用进程、调度与同步互斥把裸机组织成可共享的资源池。</li></ul>
+<h2 id="sec-01-体系结构与整机结构">01 体系结构与整机结构</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：体系结构（系统结构）是描述计算机系统功能、组织方式与实现方式的规则和方法。</p><ul class="subs"><li>它规定「这台机器对外提供什么、由哪些部件组成、各部件如何协作」，是软硬件之间的界面。</li><li>分工：体系结构定功能与组织，具体实现（器件、工艺、是否流水线）可以各不相同。</li><li>意义：同一体系结构可以有很多种实现，实现可以变而体系结构不变。</li></ul></li></ul>
+<figure><img src="images/06/09-alt.jpg" alt="冯·诺依曼结构与图灵机对照" loading="lazy"><figcaption>图：冯·诺依曼五部件结构与图灵机对照（课件 P9）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：冯·诺依曼结构由五部件组成，存储程序方式与二进制是至今沿用的两条基线。</p><ul class="subs"><li>五部件：控制器、运算器、存储器、输入设备、输出设备；与图灵机逐项对应——纸带格子↔存储器，读写头↔输入输出，状态窗口↔控制器。</li><li>三要点：五个组成部分、二进制计数与计算、程序与数据同放存储器。</li><li>对比：ENIAC 用十进制存储数据，也没有存储程序方式。</li></ul></li></ul>
+<table><tr><th>部件</th><th>对应的图灵机部件</th></tr><tr><td>控制器</td><td>状态寄存器与控制规则</td></tr><tr><td>运算器</td><td>读写头对纸带的改写</td></tr><tr><td>存储器</td><td>纸带格子</td></tr><tr><td>输入设备 / 输出设备</td><td>读写头的读入与写回</td></tr></table>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：CPU 恒由控制器、运算器、寄存器三部分构成；哈佛结构只把指令与数据分开存放。</p><ul class="subs"><li>控制器：译码、从内存调数据进寄存器、发出操作指令，不做算术运算。</li><li>运算器 ALU：算术与逻辑运算（Y=A+B、Y=A&gt;B 得 true/false）；寄存器分指令寄存器与数据寄存器，暂存指令与操作数。</li><li>哈佛结构：指令存储器与数据存储器分开，控制器仍是核心；好处是取指与访存可并行，代价是控制更复杂——它与冯氏结构长期并存，不是替代关系。</li></ul></li></ul>
+<p class="warn">⚠ 注意：五部件说的是整机，CPU 只含控制器、运算器与寄存器。</p>
+<h2 id="sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：指令集是一台计算机全部指令的集合；机器语言是能直接执行的二进制代码，汇编语言必须经汇编转换。</p><ul class="subs"><li>机器语言由操作码与操作数组成，只认识 0 和 1；不同型号的机器语言互不相通。</li><li>汇编语言用助记符代替操作码（如 ADD 表示 0011）、用地址符号代替地址；与特定机器语言一一对应，平台之间不可移植。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：指令集分 CISC 与 RISC 两类，差别在指令的数量与复杂度。</p><ul class="subs"><li>CISC（复杂指令集）：使用大量指令，包含复杂指令，典型代表是 x86。</li><li>RISC（精简指令集）：使用少量指令完成最少的简单操作，典型代表是 ARM、MIPS、RISC-V。</li><li>注意口径：课件中的 MIPS 指 MIPS 指令集（一种 RISC 架构），不是性能指标。</li></ul></li></ul>
+<figure><img src="images/06/39-alt.jpg" alt="CISC 与 RISC 的分类与对比" loading="lazy"><figcaption>图：CISC 与 RISC 的定义、代表架构，以及指令数目、字长、寻址方式等维度的对比（课件 P39）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：机器指令在存储器里按固定长度的字段排列——课件示例是 2 字节一条。</p><ul class="subs"><li>字段划分：2 字节 = 高 4 位操作码 | 低 4 位寄存器号 | 8 位存储单元地址。</li><li>容量推论：4 位操作码最多编码 16 条指令，4 位寄存器号最多 16 个寄存器，8 位地址最多寻址 256 个存储单元。</li><li>注意与现实的差别：这是教学用的简化指令系统，不是现代 CPU 的真实编码长度。</li></ul></li></ul>
+<figure><img src="images/06/35-alt.jpg" alt="两字节指令编码格式与错误指令示例" loading="lazy"><figcaption>图：两字节指令字段划分与错误指令示例（课件 P35）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：时钟周期是时钟间隔的时间，时钟频率是它的倒数——这是所有性能指标的基础。</p><ul class="subs"><li>例：CPU A 的时钟周期 500 皮秒对应 2GHz；CPU B 的时钟周期 250 皮秒对应 4GHz。</li><li>几乎所有计算机都用时钟驱动硬件中发生的各种事件。</li></ul></li></ul>
+<figure><img src="images/06/41-alt.jpg" alt="时钟波形与时钟周期" loading="lazy"><figcaption>图：时钟波形——上升沿/下降沿与 500 皮秒、250 皮秒两种时钟周期（课件 P41）</figcaption></figure>
+<h2 id="sec-03-性能度量与指令执行">03 性能度量与指令执行</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 时间由三个因子决定——指令数、CPI、时钟频率。</p><ul class="subs"><li>公式：CPU 时间 = 指令数 × CPI × 时钟周期 = 指令数 × CPI ÷ 时钟频率。</li><li>指令数：执行该程序所需的总指令数量。</li><li>CPI（每条指令的时钟周期数）：执行某个程序时每条指令所需时钟周期的平均数。</li><li>口径：每秒周期数（cycles per second）就是时钟频率；「每秒执行多少条指令」这类口径由指令数与 CPU 时间算出，与上式等价——答题以课件的三因子为准。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：执行一条指令包含取指、译码、执行、访存、写回五个步骤。</p><ul class="subs"><li>取指 IF 从指令存储器读指令；译码 ID 同时读寄存器；执行 EXE 执行操作或算地址；访存 MEM 读操作数；写回 WB 把结果写回寄存器。</li></ul></li></ul>
+<figure><img src="images/06/40-alt.jpg" alt="指令执行过程与数据通路" loading="lazy"><figcaption>图：五个处理步骤与数据通路——PC、指令存储器、寄存器文件、ALU 与数据存储器之间的信号流（课件 P40）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：实现方式有三档——单周期、多周期、流水线，差别在一条指令要占几个时钟周期。</p><ul class="subs"><li>单周期：一条指令占一个时钟周期，简单但慢——周期由最慢的指令定，一条执行完才取下一条，五步中四步硬件闲置（图中标 waste）。</li><li>多周期：一条指令跨多个周期、周期数可变，周期只需覆盖最慢一步，频率更高、功能单元可复用；代价是要加内部状态寄存器与更复杂的控制。</li><li>流水线：在多周期基础上，利用各阶段电路可并行执行的特点，让五个阶段在时间上重叠；无气泡时速度是原来的 5 倍。</li><li>上限与代价：继续加深流水会抬高分支误判代价与功耗，现代 CPU 不再一味堆长流水。</li></ul></li></ul>
+<figure><img src="images/06/48-alt.jpg" alt="单周期实现的时序与硬件浪费" loading="lazy"><figcaption>图：单周期实现——一个周期走完五步，其余时间与硬件被闲置（课件 P48）</figcaption></figure>
+<figure><img src="images/06/49-alt.jpg" alt="多周期实现的时序展开" loading="lazy"><figcaption>图：多周期实现——五个步骤分摊到不同周期，功能单元可跨指令复用（课件 P49）</figcaption></figure>
+<figure><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
+<p class="warn">⚠ 注意：加速比 ≠ 恒为 5，5 倍是无气泡重叠的上限；级数更多 ≠ 性能更好。</p>
+<blockquote class="formula"><span class="fl">公式</span><code>CPU 时间 = 指令数 × CPI × 时钟周期 = 指令数 × CPI ÷ 时钟频率</code> —— 课件 P42、P108 原文</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>时钟频率 = 1 ÷ 时钟周期</code> —— 500 ps ↔ 2 GHz，250 ps ↔ 4 GHz（课件 P41）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>流水线加速比 ≤ 流水线级数 = 5</code> —— 五级重叠的上限（课件 P51）</blockquote>
+<h2 id="sec-04-CPU-与-GPU">04 CPU 与 GPU</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 与 GPU 的分工由结构决定——一个靠控制与缓存，一个靠并行运算单元。</p><ul class="subs"><li>CPU：核心少但单核强，控制单元与 Cache 占比大，擅长分支多、串行性强的通用计算。</li><li>GPU：控制单元很小，绝大部分面积是密集排列的 ALU 阵列，擅长图形与大规模并行计算，单核弱但吞吐高。</li><li>现代芯片把两者集成在同一颗 SoC 上（GPU、NPU、基带、ISP 等模块并存），按任务性质分配给不同单元。</li></ul></li></ul>
+<figure><img src="images/06/20-alt.jpg" alt="CPU 与 GPU 的内部结构对照" loading="lazy"><figcaption>图：CPU 与 GPU 的内部结构——CPU 大控制单元 + 少量 ALU，GPU 小控制单元 + 密集 ALU 阵列（课件 P20）</figcaption></figure>
+<h2 id="sec-05-存储结构">05 存储结构</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：存储层次自寄存器到辅存共四层，逐层更快、更小、更贵。</p><ul class="subs"><li>四层：寄存器、高速缓存（L1/L2/L3）、主存、辅存。</li><li>规律：每层较下一层速度更高、延迟更低、容量更小；存储系统 = 存储设备 + 控制部件 + 调度算法（硬件与软件配合）。</li><li>局部性原理支撑了这种分层：程序在一段时间内只访问少数地址。</li></ul></li></ul>
+<figure><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：SRAM、DRAM、磁盘在速度与成本上差着数量级。</p><ul class="subs"><li>SRAM：通电即可保持数据，0.5–2.5 ns，用作 Cache。</li><li>DRAM：数据需周期性刷新，50–70 ns，用作主存。</li><li>磁盘：非易失，5–20 ms，容量最大成本最低；闪存比磁盘快 100～1000 倍。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：理想存储器只是速度与容量的合成上限，现实中并不存在。</p><ul class="subs"><li>层次结构让速度、容量、成本各占一层，逼近这一理想器件。</li></ul></li></ul>
+<p class="warn">⚠ 注意：Cache ≠ 内存——前者 SRAM、纳秒级、KB～MB；后者 DRAM、几十纳秒、GB 级。</p>
+<h2 id="sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：操作系统是最靠近硬件的系统软件，管理资源并提供接口。</p><ul class="subs"><li>四条职责：有效管理软硬件资源、合理组织工作流程、控制程序执行、提供多种服务功能及界面。</li><li>五大模块：处理器管理、存储管理、设备管理、文件管理、用户接口。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：进程是程序的一次动态执行，线程是执行流的最小单元。</p><ul class="subs"><li>进程：程序在操作系统上的一次运行过程，是系统进行资源分配和调度的一个可并发执行的独立单位；三个特性为动态性、并发性、独立性。</li><li>进程与程序的关系：进程是程序的一次动态执行，程序是进程运行的静态描述；程序长期存在，进程只是一次执行；一个程序可对应多个进程，如编辑器开两个文件。</li><li>线程：单一顺序控制流程，是处理器调度和分派的基本单位，共享所属进程的地址空间。</li></ul></li></ul>
+<figure><img src="images/06/77-alt.jpg" alt="进程在内存中的格式" loading="lazy"><figcaption>图：进程在内存中的格式——PCB、用户堆栈与地址空间（课件 P77）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：进程三态刻画生命周期——一个进程从创建、运行到消亡，至少经历运行、就绪、阻塞三种状态。</p><ul class="subs"><li>运行态（running）：占有处理器正在运行。</li><li>就绪态（ready）：具备运行条件，等待系统分配处理器以便运行。</li><li>阻塞态（blocked，又称等待态）：不具备运行条件，正在等待某个事件的发生。</li><li>四类转换：运行→阻塞（等外设或人工干预）、阻塞→就绪（资源到位）、运行→就绪（时间片到或更高优先级抢占）、就绪→运行（调度程序选一个就绪进程运行）。</li><li>判据：阻塞与就绪的分界是「是否具备运行条件」——不具备才叫阻塞；就绪与运行的分界是「是否占有处理器」。</li></ul></li></ul>
+<figure><img src="images/06/84-alt.jpg" alt="进程的三种状态与转换" loading="lazy"><figcaption>图：进程三态——运行、就绪、阻塞三者的相互转换（课件 P84）</figcaption></figure>
+<figure><img src="images/06/85-alt.jpg" alt="状态转换的触发事件" loading="lazy"><figcaption>图：四类转换的触发事件——I/O 请求、I/O 完成、时间片完、进程调度（课件 P85）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：调度策略按选择函数与决策模式区分，RR 用时间片轮转处理进程。</p><ul class="subs"><li>调度方式分不可剥夺式与可剥夺式（抢占），准则分面向用户与面向系统。</li><li>选择函数：FCFS Max(w)、RR C、SPN Min(s)、SRT Min(s-e)、HRRN Max(R)；FCFS 对 IO 进程不利、SPN 与 SRT 对长进程不利可能饿死，RR 与 HRRN 无饿死。</li><li>RR 规则：轮流运行一个时间片，时间片用完未完成则放弃处理机重排队尾；新进程从队尾入队，t−1 时间片未完成的进程最后入队。</li><li>课件例子（P88）：五个进程 A–E 的到达时刻为 0、2、4、6、8，服务时间为 3、6、4、5、2；按 FIFO 队列轮转后，甘特图铺满 0–20 时刻，每个时刻都能看出当前在跑谁、队列里排着谁。</li></ul></li></ul>
+<figure><img src="images/06/88-alt.jpg" alt="RR 轮转调度的执行例子" loading="lazy"><figcaption>图：RR 调度实例——A–E 的到达/服务时间、0–20 时刻的甘特图与 FIFO 队列逐时刻变化（课件 P88）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/round-robin-lab/index.html">打开 CPU 时间片轮转模拟器</a>｜<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/round-robin-lab/race-examples.html">进阶：轮转之后为什么结果错了</a></figcaption></figure>
+<figure><img src="images/06/rr-lab.jpg" alt="CPU 时间片轮转模拟器界面" loading="lazy"><figcaption>图：模拟器把课件 P88 的同一组数据搬进界面——左侧 A–E 的到达/运行时间与时间片 q=1，中间逐时刻显示 CPU、就绪队列与进程状态表，右侧是当前事件说明；点「下一步」即可单步复现甘特图（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/round-robin-lab/index.html">打开模拟器</a>）</figcaption></figure>
+<figure><img src="images/06/86-alt.jpg" alt="五种调度策略对比表" loading="lazy"><figcaption>图：五种调度策略在选择函数、决策模式、吞吐量、响应时间、开销与饿死等维度的对比（课件 P86）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：调度效果用三个时间量衡量：周转、带权周转、等待。</p><ul class="subs"><li>周转时间 = 完成时间 − 到达时间；等待时间 = 周转时间 − 服务时间。</li><li>带权周转 = 周转 ÷ 服务时间，越接近 1 越好，用来比较长短作业混合时的公平性。</li><li>例：非抢占 SPF，P1(0,3)、P2(1,1)、P3(2,2) 依次 P1→P2→P3 执行，P2 完成于 4、周转 = 4−1 = 3。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：同步与互斥是两个不同的问题——同步管「次序」，互斥管「独占」。</p><ul class="subs"><li>同步：多个进程协作完成同一任务，需要某些动作按约定先后发生。</li><li>互斥：多个进程竞争同一份只能被一个进程使用的有限资源；访问该资源的程序段称临界段，该资源称临界资源。</li><li>count 例（P91）：count 初值 0，P1、P2 各自执行「读—加一—写回」，结果 count 只增加 1——两个进程都读到旧值 0，各自加一后写回 1。count 就是临界资源，两段访问代码就是临界段。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：互斥靠「锁变量 + 原子操作」实现——一把锁加两道保证。</p><ul class="subs"><li>靠变量表示状态：锁只有打开、关闭两态，用一个布尔变量 x 即可（C 里可定义为 char 或 int）；约定 x=0 为打开、x=1 为关闭。</li><li>加锁与解锁：LOCK(x) 先测 x 是否为 0——是则置 x=1 并进入临界段，不是则原地循环等待；UNLOCK(x) 把 x 置回 0。</li><li>为什么必须原子：关闭操作其实包含「测试」与「关闭」两个动作，中间可能被中断——两个进程同时测到 x=0，就会双双进入临界段，锁形同虚设。</li><li>解法：原子操作——用专用锁操作指令或交换指令，把测试与关闭合成不可中断的一步。</li></ul></li></ul>
+<figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>
+<figure><img src="images/06/deadlock-lab.jpg" alt="锁与死锁实验室：打印室门口的牌子" loading="lazy"><figcaption>图：实验室用「打印室 + 门口牌子」复现同一问题——两人都看到牌子写着「无人」，都想进门；这正是「测试」与「关闭」两步之间被打断的漏洞，切换到「合成一步（原子操作）」即可看到只有一人能进（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">打开实验室</a>）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：死锁是多个进程互相等待、无外力就都无法推进的僵局，四个必要条件同时成立才可能发生。</p><ul class="subs"><li>定义：两个或以上的进程在执行过程中，因竞争资源或彼此通信造成阻塞，若无外力作用，它们都将无法推进。</li><li>条件①资源互斥：每个资源同时只能被一个进程使用。</li><li>条件②占有并请求：已经得到资源的进程还能继续请求新的资源。</li><li>条件③资源不可剥夺：已被分配的资源只能由当前占有者主动释放。</li><li>条件④环路等待：死锁发生时系统中存在一条环路，环路上的每个进程都在等待下一个进程所占有的资源。</li><li>判据：四条同时成立只是「必要条件」，还要等待关系真正成环才构成死锁——破坏其中任意一条即可预防。</li><li>处理三条路径：不允许死锁发生分静态策略（预防）与动态策略（避免）；允许死锁发生则做死锁的检测与解除。</li></ul></li></ul>
+<figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
+<p class="warn">⚠ 注意：互斥 ≠ 死锁，互斥时进程仍能推进；死锁四条件 ≠ 死锁成因，还需等待关系真正成环。</p>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>五部件说整机，CPU 只含控制器、运算器、寄存器</li><li>哈佛结构只分离指令与数据，不是冯氏的升级版</li><li>机器语言是 0/1 码，汇编须经汇编程序转换</li><li>课件里的 MIPS 是 RISC 指令集，不是性能指标</li><li>单周期等一条指令走完五步，其余四步硬件闲置</li><li>流水线加速上限是级数 5，遇误判要打折</li><li>Cache 是 SRAM、内存是 DRAM，前者纳秒级且只有 KB～MB</li><li>同一个符号的含义可由状态决定（进程三态、临界区判定）</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>

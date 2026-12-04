@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信息安全 · 期末复习重点</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><a class="brand" href="index.html">计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>信息安全</span></div>
+<div class="wrap">
+<h1>信息安全</h1>
+<p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 22 条 · 细节 43 条 · 公式 4 处 · 配图 12 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li><li><a href="#sec-05-安全保障体系与评估-了解">05 安全保障体系与评估（了解）</a></li><li><a href="#sec-06-恶意代码-病毒与社会工程-简单">06 恶意代码、病毒与社会工程（简单）</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 22 条 · 细节 43 条 · 配图 12 张</blockquote>
+<h2 id="sec-00-知识地图">00 知识地图</h2>
+<ul><li>概念层：保密性、完整性、可用性三目标，对应中断、窃听、修改、伪造四类攻击，伪造落在金三角之外。</li><li>机制层：对称快却卡在密钥分发，非对称免分发但慢；RSA 把安全性压在大数分解的困难性上。</li><li>应用层：公钥加密求保密、私钥签名求不可否认，散列补上完整性，恶意代码与社工绕开技术防线。</li></ul>
+<h2 id="sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：信息安全是技术与管理并重的双重保护，对象是硬件、软件与数据。</p><ul class="subs"><li>ISO 定义：在技术上和管理上为数据处理系统建立保护，防止因偶然或恶意原因被破坏、更改、泄露。</li><li>两种框架：分层面向应用，答「怎么建」；金三角面向属性，答「坏了什么」。</li></ul></li></ul>
+<figure><img src="images/09/14-alt.jpg" alt="分层结构与金三角结构" loading="lazy"><figcaption>图：左为分层结构（工程角度），右为金三角——保密性、完整性、可用性三顶点（课件 P14）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：保密性要求信息不泄露给未获授权的用户、实体或过程。</p><ul class="subs"><li>对应窃听攻击（Eavesdropping），也称嗅探、侦听；攻击者只读不改，属被动攻击，防护靠加密。</li></ul></li></ul>
+<figure><img src="images/09/18-alt.jpg" alt="保密性与窃听攻击" loading="lazy"><figcaption>图：保密性定义与窃听攻击场景——消息在通信网络中被攻击者截获（课件 P18）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：完整性要求信息在使用全过程中真实、完整，数据完整且身份真实。</p><ul class="subs"><li>对应中间人攻击（Man-in-the-Middle）：消息被截获、篡改后再转发，接收方看不出。</li><li>反例：2G GSM 只有单向鉴权，手机无法确认网络是否合法。</li></ul></li></ul>
+<figure><img src="images/09/24-alt.jpg" alt="完整性与中间人攻击" loading="lazy"><figcaption>图：完整性——小李发给小赵的消息经云中的攻击者中转，被截获、篡改后转给接收方（课件 P24）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：可用性要求授权用户能及时、可靠地访问数据。</p><ul class="subs"><li>对应干扰攻击（Jamming）与拒绝服务攻击（DoS）：打断链路或耗尽资源。</li></ul></li></ul>
+<figure><img src="images/09/28-alt.jpg" alt="可用性与干扰、拒绝服务攻击" loading="lazy"><figcaption>图：可用性——攻击者以干扰与拒绝服务打断链路（红色虚线），小李的请求到不了小赵（课件 P28）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：四种攻击以正常信息流为参照，破坏的属性各不相同。</p><ul class="subs"><li>中断↔可用性、窃听↔保密性、修改↔完整性、伪造↔认证与不可否认性。</li><li>按是否改变信息流分两组：被动攻击（窃听、流量分析，难发现，靠加密防）与主动攻击（中断、修改、伪造、重放、DoS，靠认证与检测防）。</li></ul></li></ul>
+<figure><img src="images/09/33-alt.jpg" alt="四种攻击与正常信息流" loading="lazy"><figcaption>图：正常信息流 (a)，与中断 (b)、窃听 (c)、修改 (d)、伪造 (e) 四种攻击及对应属性（课件 P33）</figcaption></figure>
+<p class="warn">⚠ 注意：保密性防「被看见」，完整性防「被改过」，两条属性不能互相代替。</p>
+<h2 id="sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：密码学分加密、认证、散列与密钥分发四支，古典密码是对称加密的雏形。</p><ul class="subs"><li>加密分对称（古典、现代）与非对称（密钥分发、RSA）；认证分消息认证码（MAC）与数字签名。</li><li>凯撒加密是古典替换密码：字母按固定位数整体移位，如明文 ABC→密文 EFG 即移 4 位，则密文 WNXY→明文 SJTU。</li><li>古典密码双方共享密钥且均已被破解；现代起点是 DES 成标准、Diffie-Hellman 与 RSA 提出。</li></ul></li></ul>
+<figure><img src="images/09/51-alt.jpg" alt="密码学的分类结构" loading="lazy"><figcaption>图：密码学分类——加密（对称/非对称）、认证（MAC/数字签名）、散列、密钥分发（课件 P51）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：对称加密的定义只有一条——加密与解密使用同一把密钥。</p><ul class="subs"><li>四要素：明文、密文、密钥、算法；安全性取决于密钥而非算法，密钥一泄露全部密文失守。</li></ul></li></ul>
+<figure><img src="images/09/58-alt.jpg" alt="对称加密要求提前共享密钥" loading="lazy"><figcaption>图：对称加密要求发送方提前把密钥共享给接收方（课件 P58）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：对称体制的硬伤不在速度，而在密钥怎么安全送到对方手上。</p><ul class="subs"><li>加解密同钥、必须经安全信道预传密钥，传递过程本身有被拦截风险。</li><li>数量上：k 人互通用对称需 k×(k−1)/2 把（10 人 45 把），非对称每人一对（10 人 10 对）。</li><li>工程解：先用公钥协商会话密钥，再用对称密钥加密数据。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：非对称的定义是加密密钥与解密密钥不同，且由加密密钥推不出解密密钥（计算上不可行）。</p><ul class="subs"><li>一对密钥：公钥（Public Key）连加密算法 E（Encryption）、解密算法 D（Decryption）都可以公开，只有私钥（Secret Key）必须自己保管；私钥由公钥决定，却算不出来。</li><li>与对称的差别：不用提前共享同一把密钥，k 人互通只要 k 对。</li><li>这对密钥有两大用途：一把用于加密（保保密），一把用于签名（保认证），方向见下一条。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：同一对密钥的两个方向，一个用来加密，一个用来签名。</p><ul class="subs"><li>用于加密：发送方用收件人公钥加密，收件人用自己私钥解密——只有收件人能读，护保密性，对应防窃听。</li><li>用于签名：发送方用自己私钥加密（即签名），任何人用发送方公钥解密（即验签）——护认证与不可否认性，对应防伪造。</li><li>判据：公钥人人可得，所以「用公钥加密」只说明谁能读，不能证明是谁发的；要证明是谁发的，只能靠私钥签名。</li></ul></li></ul>
+<h2 id="sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：RSA 基于数论中大数分解的困难性，1976 年由 Rivest、Shamir、Adleman 提出，1978 年发表。</p><ul class="subs"><li>两大用途：解决常规密钥体制的密钥分配问题，以及数字签名。</li><li>公开模数 N 与公钥指数 E，保密私钥指数 D；Eve 想求 D，等于把 N 分解成 p×q，目前算法复杂度为指数级。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：生成密钥对四步：选两质数 p、q → 算模数 N 与欧拉函数 φ(N) → 选与 φ(N) 互质的公钥指数 E → 用欧几里得算法求私钥指数 D。</p></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>N = p×q，φ(N) = (p−1)(q−1)</code>（课件 P74）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>gcd(E, φ(N)) = 1，E×D ≡ 1 (mod φ(N))</code>（课件 P74）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span><code>M^(E×D) mod N = M mod N</code> —— 加解密成立的前提（课件 P74）</blockquote>
+<figure><img src="images/09/74-alt.jpg" alt="RSA 生成密钥对" loading="lazy"><figcaption>图：左侧四步流程（选 p、q → 算 N 与 φ(N) → 选 E 与 φ(N) 互质 → 求 D 为 E 的模逆），右侧为对应的五条公式链（课件 P74）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：加密用公钥、解密用私钥，公钥可以公开分发。</p><ul class="subs"><li>Bob 生成模数 N、公钥指数 E 与私钥指数 D，把 (E, N) 作为公钥发出；Alice 用 E 加密发出密文，Bob 用自己的 D 还原明文。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>c = m^E mod N，m = c^D mod N</code>（课件 P76、P78）</blockquote>
+<figure><img src="images/09/76-alt.jpg" alt="RSA 加解密通信流程" loading="lazy"><figcaption>图：Bob 生成模数 N 与公钥指数 E、私钥指数 D，把 (E, N) 作为公钥发出；Alice 发密文 = 明文^E mod N，Bob 用明文 = 密文^D mod N（课件 P76）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/rsa-lab/index.html">点击打开 RSA 实验室</a></figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：小实例手算一遍就懂：p=3、q=11 → 模数 N=33、φ=20，取公钥指数 E=7、私钥指数 D=3。</p><ul class="subs"><li>m=4 加密：4^7=16384，mod 33 得 16；解密：16^3=4096，mod 33 回到 4。</li><li>再看一组：p=47、q=71 → N=3337、φ=3220，取公钥 E=79、私钥 D=1019；m=688 加密得 1570，解密回 688。</li><li>公钥 E 与私钥 D 只是互为模 φ(N) 的逆元，谁当公钥都行：P77 取 E=3、D=7，P78 实例取 E=7、D=3，3×7=21≡1 (mod 20)，两页是同一对。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：模数 N 取 2048、3072、4096 位二进制；已知 N 求 p、q 就是破解 RSA，目前无多项式算法。</p></li></ul>
+<figure><img src="images/09/77-alt.jpg" alt="RSA 造钥匙五步与破解难度" loading="lazy"><figcaption>图：p=3、q=11 走一遍造钥匙五步——两质数、相乘得 N=33、欧拉函数 T=20（即 φ(N)）、选公钥 E=3（质数、1&lt;E&lt;T、不是 T 的因子）、算私钥 D=7（D×E mod T=1）；底部标注现代 N 为 2048/3072/4096 位，破解即已知 N 求 p 和 q（课件 P77）</figcaption></figure>
+<h2 id="sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：公钥体制的正面用法是用接收者的公钥加密——谁都能加密，只有收件人私钥能解。</p><ul class="subs"><li>常用公钥算法：RSA、椭圆曲线算法（如国密 SM2）；公钥可在公开信道分发，正好解掉对称的密钥分发难题。</li><li>代价是慢：实际方案用公钥协商会话密钥，数据仍交回对称密钥加密。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：散列函数把任意长度消息压成定长摘要，两条性质是单向与抗碰撞。</p><ul class="subs"><li>单向：由摘要难以反推原文，故不能替代加密；抗碰撞：难以找到摘要相同的两条消息。</li><li>王小云以模差分比特分析法破解 MD5、SHA-1 的强碰撞性，两者逐步淘汰。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：三重方案＝散列 + 私钥签名 + 公钥加密，一次给出完整性、真实性、不可否认与保密性。</p><ul class="subs"><li>发送方三步：① 对明文算散列 H(m) 得定长摘要；② 用自己的私钥加密摘要，得到签名；③ 把「明文 + 签名」用接收者公钥加密，再发出。</li><li>接收方反向三步：① 用自己的私钥解密，拿回明文与签名；② 用发送者公钥解开签名，还原摘要；③ 对收到的明文重算散列，与摘要比对，一致才收。</li><li>谁用哪把钥匙：加密用收件人公钥（只有收件人解得开），签名用发件人私钥（只有发件人签得出），两把钥匙方向相反，不能混。</li><li>各管一项：散列保完整性、私钥签名保真实性与不可否认、公钥加密保保密性；单纯加密给不出不可否认性，因对称密钥双方都有。</li></ul></li></ul>
+<figure><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：欺骗攻击分侦听与重放两步，靠时间戳堵死伪造的密文。</p><ul class="subs"><li>攻击者用小赵公钥加密篡改信息替换真密文；真信息带时间戳 T1 并由小李私钥签名，与实际时间 T2 对不上，造不出。</li></ul></li></ul>
+<figure><img src="images/09/91-alt.jpg" alt="课件演示平台的两个实验入口" loading="lazy"><figcaption>图：课件「演示平台」页——左边列 RSA 与数字签名两个实验室网址，右边是 RSA 实验室界面，分「造钥匙 / 加密与解密 / 破解 RSA」三个标签页，造钥匙第 5 步求 D = 7⁻¹ mod 20 = 3（课件 P91）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/rsa-lab/index.html">RSA 实验室</a> · <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">数字签名实验室</a></figcaption></figure>
+<p class="warn">⚠ 注意：公钥加密 ≠ 数字签名——前者收件人公钥加密、私钥解密求保密，后者发送人私钥签名、任何人公钥验证。</p>
+<h2 id="sec-05-安全保障体系与评估-了解">05 安全保障体系与评估（了解）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：ISO/OSI 先做威胁分析，再规定五种安全服务与两类安全机制。</p><ul class="subs"><li>五服务：对象认证、访问控制、数据保密性、数据完整性、防抵赖性（非否认性）。</li><li>机制分基本（加密、数字签名、访问控制等）与普遍（可信功能、安全审计追踪等）；服务是功能、机制是实现。</li><li>两个尺度别混：风险评估量影响程度（有限轻微 / 严重 / 巨大灾难性），TCSEC 量可信度等级（A、B、C、D 四类七级）。</li></ul></li></ul>
+<h2 id="sec-06-恶意代码-病毒与社会工程-简单">06 恶意代码、病毒与社会工程（简单）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：恶意代码是未经授权破坏系统完整性的程序，两个特点是非授权性与破坏性。</p><ul class="subs"><li>种类：病毒、蠕虫、木马、逻辑炸弹、后门、RootKit、僵尸、间谍软件、钓鱼软件等。</li><li>病毒是能自我复制的一组指令，四特征为复制性、感染性、隐蔽性、破坏性；防治以防为主、病毒库是关键。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：社会工程学直接骗人，绕开的是人的判断而非密码强度。</p><ul class="subs"><li>常见手段：恐吓借权威、伪装改网址（o 换 0）、恭维套话、说服收买内部员工。</li><li>防范：及时更新系统、各站不同密码、学习案例、检查社交网站泄露。</li></ul></li></ul>
+<p class="warn">⚠ 注意：病毒必须寄生宿主并能自我复制，只是恶意代码的一个子集。</p>
+<h2 id="sec-易错速查">易错速查</h2>
+<ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div></body></html>
