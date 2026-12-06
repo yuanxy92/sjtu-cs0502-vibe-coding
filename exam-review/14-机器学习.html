@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
 <div class="wrap">
 <h1>机器学习</h1>
-<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 25 条 · 细节 65 条 · 公式 9 处 · 配图 13 张</p>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 25 条 · 细节 66 条 · 公式 10 处 · 配图 14 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合-正则化与评估">05 泛化：过拟合、正则化与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 67 条 · 公式 10 处 · 配图 13 张</blockquote>
+<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 25 条 · 细节 66 条 · 公式 10 处 · 配图 14 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
 <h2 id="sec-01-基本概念与学习类型">01 基本概念与学习类型</h2>
@@ -40,8 +40,10 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：输出层的激活要与任务匹配，选错就解释不了结果。</p><ul class="subs"><li>二分类：单个 Sigmoid 神经元，输出 (0,1) 的概率，&gt;0.5 判为正类。</li><li>多分类：K 个神经元接 Softmax，把打分转成和为 1 的概率分布。</li><li>回归：不加激活（或线性激活），直接输出连续值。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}\)，各分量非负且合计为 1（课件 P45、P50）</blockquote>
 <h2 id="sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：激活函数引入非线性，是深层网络能拟合复杂数据的前提。</p><ul class="subs"><li>若网络中全是线性部件，线性组合仍是线性，网络再大也只等价于一个线性分类器（课件 P43）。</li><li>此时输出只是一级多项式，无法模拟图像、语音等复杂数据，加深也没用（课件 P43）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：没有激活函数，多层网络会塌缩成一个线性分类器——这是「非线性」要单独记的原因。</p><ul class="subs"><li>推一遍就清楚：隐藏层 h = W₁x + b₁，输出 y = W₂h + b₂ = (W₂W₁)x + (W₂b₁ + b₂)，仍是一次式。</li><li>结论：层数再多，也只是把两个权重矩阵乘成一个，表达能力与单层线性分类器相同。</li><li>所以激活函数的作用是「在每层之间掰弯」：有了它，输出才可能是高次多项式，才学得动图像、语音这类非线性模式（课件 P43）。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span>\(y=W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)\) —— 全线性时多层等价于单层（课件 P43、P44）</blockquote>
 <figure><img src="images/14/43-alt.jpg" alt="激活函数" loading="lazy"><figcaption>图：Sigmoid、Tanh、ReLU 的原函数 g(z) 与导数 g′(z)，右侧为线性与复杂决策边界对照（课件 P43）</figcaption></figure>
+<figure><img src="images/14/44-alt.jpg" alt="隐藏层权重代入输出层的展开" loading="lazy"><figcaption>图：把隐藏层 h₁=x₁w₁+x₂w₂ 逐项代入输出层，最终 Out 仍写成输入的一次组合——这就是「全线性部件堆叠仍线性」的代数证据（课件 P44）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：四个激活函数的值域与用途要分清，判断题常在这里设坑。</p><ul class="subs"><li>Sigmoid：σ(z)=1/(1+e^{-z})，值域 (0,1)，输出可当概率，但两端梯度趋零。</li><li>Tanh：值域 (−1,1)，以 0 为中心，比 Sigmoid 收敛快。</li><li>ReLU：max(0,z)，值域 [0,+∞)，计算便宜、缓解梯度消失，深层网络默认选它。</li><li>Softmax：不改变排序、只做归一化，输出和为 1，专用于多分类输出层。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：损失函数是“模型好不好”的度量，分类用交叉熵，回归用 MSE。</p><ul class="subs"><li>输出层配套：二分类用单神经元 Sigmoid，大于 0.5 判真；K 类用 Softmax 转成概率（课件 P45、P50）。</li><li>交叉熵惩罚“给真标签低概率”，标签为真时把预测概率推向 1（课件 P45）。</li><li>MSE 惩罚预测值与真值的平方差；回归用 MSE、分类用交叉熵，不可互换（课件 P52）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(J(\theta)=-\frac{1}{m}\sum_{i=1}^{m}\left[y^{(i)}\log\hat y^{(i)}+\left(1-y^{(i)}\right)\log\left(1-\hat y^{(i)}\right)\right]\) —— 二分类交叉熵（课件 P45）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(J(\theta)=-\frac{1}{m}\sum_{i=1}^{m}\sum_{k=1}^{K}y_k^{(i)}\log\hat y_k^{(i)}\) —— 多分类交叉熵，配 Softmax 输出（课件 P51）</blockquote>
