@@ -102,9 +102,12 @@
   function outSize(n,p,k,s){ return Math.floor((n+2*p-k)/s)+1; }
 
   function fitCells(m,o){
-    var avail=Math.min(document.body.clientWidth-40, 980);
-    var cell=Math.floor((avail-90)/(m+o));
-    cell=Math.max(13,Math.min(30,cell));
+    var ctl=document.querySelector('.ctl');
+    var cw=ctl?ctl.getBoundingClientRect().width:180;
+    var avail=document.body.clientWidth-cw-22-36;   // 扣掉左侧控件、栅格间距与内边距
+    var gap=26;
+    var cell=Math.floor((avail-gap)/(m+o));
+    cell=Math.max(9,Math.min(30,cell));
     document.documentElement.style.setProperty('--cell', cell+'px');
   }
 
