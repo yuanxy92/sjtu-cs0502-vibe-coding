@@ -11,7 +11,7 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
 <div class="wrap">
 <h1>机器学习</h1>
-<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 67 条 · 公式 10 处 · 配图 13 张</p>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 25 条 · 细节 65 条 · 公式 9 处 · 配图 13 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合-正则化与评估">05 泛化：过拟合、正则化与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
 <blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 67 条 · 公式 10 处 · 配图 13 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
@@ -34,12 +34,10 @@
 <figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
 <figure><img src="images/14/39-alt.jpg" alt="多条线性边界用 AND 组合" loading="lazy"><figcaption>图：把若干条线性边界围成一个多边形——输出层做 AND，要求这些边界同时满足，黄色区域才被触发（课件 P39）</figcaption></figure>
 <figure><img src="images/14/40-alt.jpg" alt="第三层用 OR 可拼任意边界" loading="lazy"><figcaption>图：第三层改用 OR，落在任一边界内即触发，于是能围出任意复杂的决策边界；页面上标为万能逼近（Universal approximation theorem）（课件 P40）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：前向传播逐神经元算 z = w·a + b，再取 a = g(z)，可整层向量化。</p><ul class="subs"><li>MLP 含输入层、若干隐藏层、激活函数 g 与输出层，逐层写成 Z = W·A + b（课件 P32、P42）。</li><li>偏置 b 是可学习参数，是该网络在该数据集上的偏置，与单条输入无关（课件 P42）。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span>\(z=w\cdot a+b,\quad a=g(z)\) —— 向量化后整层写成 \(Z=W\cdot A+b\)（课件 P42）</blockquote>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：前向传播就是逐层做「矩阵乘 + 加偏置 + 过激活」，一层算完再算下一层。</p><ul class="subs"><li>MLP 由输入层、若干隐藏层、激活函数 g 与输出层构成；维度上 W 为 [h×d]、x 为 [d×1]、b 为 [h×1]。</li><li>每个神经元先算 z_i = Σ_j W_ij·x_j + b_i，再过激活 a_i = g(z_i)；整层向量化写成一式 Z = W·A + b。</li><li>该层参数量 = h×d 个权重 + h 个偏置；偏置可学习，与单条输入无关；上一层的 a 就是下一层的 x。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span>\(z_i=\sum_j W_{ij}x_j+b_i,\quad a_i=g(z_i)\) —— 单个神经元；整层为 \(Z=W\cdot A+b\)（课件 P42）</blockquote>
 <figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：手算前向传播只有三步——矩阵乘、加偏置、过激活，按层重复。</p><ul class="subs"><li>维度对齐：W 是 [h×d]、x 是 [d×1]、b 是 [h×1]，乘完 z 是 [h×1]，h 是该层神经元数。</li><li>每个分量 z_i = Σ_j W_ij·x_j + b_i，再过激活 a_i = g(z_i)；整层向量化即 Z = W·A + b。</li><li>该层参数量 = h×d 个权重 + h 个偏置；多层就是把上一层的 a 当作下一层的 x 继续算。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span>\(z_i=\sum_j W_{ij}x_j+b_i,\quad a_i=g(z_i)\) —— 单个神经元的加权求和与激活（课件 P42）</blockquote>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：输出层的激活要与任务匹配，选错就解释不了结果。</p><ul class="subs"><li>二分类：单个 Sigmoid 神经元，输出 (0,1) 的概率，&gt;0.5 判为正类。</li><li>多分类：K 个神经元接 Softmax，把打分转成和为 1 的概率分布。</li><li>回归：不加激活（或线性激活），直接输出连续值。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：输出层的激活要与任务匹配，选错就解释不了结果。</p><ul class="subs"><li>二分类：单个 Sigmoid 神经元，输出 (0,1) 的概率，&gt;0.5 判为正类。</li><li>多分类：K 个神经元接 Softmax，把打分转成和为 1 的概率分布。</li><li>回归：不加激活（或线性激活），直接输出连续值。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}\)，各分量非负且合计为 1（课件 P45、P50）</blockquote>
 <h2 id="sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：激活函数引入非线性，是深层网络能拟合复杂数据的前提。</p><ul class="subs"><li>若网络中全是线性部件，线性组合仍是线性，网络再大也只等价于一个线性分类器（课件 P43）。</li><li>此时输出只是一级多项式，无法模拟图像、语音等复杂数据，加深也没用（课件 P43）。</li></ul></li></ul>
