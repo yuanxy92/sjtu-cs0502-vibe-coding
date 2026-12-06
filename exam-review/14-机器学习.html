@@ -11,7 +11,7 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
 <div class="wrap">
 <h1>机器学习</h1>
-<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 72 条 · 公式 10 处 · 配图 20 张</p>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 76 条 · 公式 10 处 · 配图 20 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
 <blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 72 条 · 公式 10 处 · 配图 20 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
@@ -75,7 +75,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：参数量按层算：卷积看核，全连接看输入输出维度，池化恒为 0。</p><ul class="subs"><li>卷积层：<code>(k×k×c_in + 1) × c_out</code>，+1 是该输出通道的偏置。</li><li>全连接层：<code>in × out + out</code>，同样每个输出神经元带一个偏置。</li><li>池化层：0 个参数，只做取最大/取平均。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：LeNet 由卷积层、池化层、全连接层堆叠，用于手写数字识别。</p><ul class="subs"><li>尺寸链 32×32×1→28×28×6→14×14×6→10×10×16→5×5×16→120→84→10，卷积用 W−K+1、池化用 W/2（课件 P81–P87）。</li><li>参数按上式逐层算：卷积 156、2416，池化 0，全连接 48120、10164、850（课件 P81–P87）。</li></ul></li></ul>
 <figure><img src="images/14/80-alt.jpg" alt="LeNet 的整体结构" loading="lazy"><figcaption>图：LeNet 的整体结构——输入图像 → 卷积层 → 池化层 → 卷积层 → 池化层 → 全连接层 → 输出，1989 年提出，用于手写数字识别（课件 P80）</figcaption></figure>
 <figure><img src="images/14/cnn-explainer.jpg" alt="CNN 逐层可视化" loading="lazy"><figcaption>图：课程版 CNN Explainer 的实际界面——咖啡杯图片从 input(64,64,3) 依次过 conv_1_1(62,62,10)、conv_1_2 + max_pool_1(30,30,10)、conv_2_1(28,28,10)、conv_2_2 + max_pool_2(13,13,10) 到 output(10 类)；每列小图是同一层的 10 个通道，右侧连线粗细即各类得分，espresso 最高（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/cnn-explainer/index.html">打开 CNN Explainer</a>）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：序列建模用 RNN 与 Transformer：RNN 按输入输出分五种。</p><ul class="subs"><li>一到一、一到多（图像命名）、多到一（情感分类）、多到多（翻译、帧级视频分类）（课件 P90）。</li><li>Transformer 三机制：自注意力直接关注各位置、多头学多个子空间、位置编码补次序（课件 P91）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：RNN 按「输入几个、输出几个」分五种，每种对应一类真实任务。</p><ul class="subs"><li>一到一：一个输入出一个结果，如单张图片判「猫 / 狗」，输入输出都是单个。</li><li>一到多：一个输入展开成一串输出，如<strong>图像命名</strong>——输入一张「狗在草地上跑」的照片，输出「a dog running on the grass」。</li><li>多到一：一串输入压成一个判断，如<strong>情感分类</strong>——输入影评「剧情拖沓，但演员很棒」，输出「正面 / 负面」。</li><li>多到多（等长）：输入输出逐步对齐，如<strong>帧级视频分类</strong>——30 帧进、30 个动作标签出（跑、跳、停）。</li><li>多到多（不等长）：先编码整句再解码，如<strong>机器翻译</strong>——「我爱自然语言处理」→「I love NLP」，输入 7 个字、输出 3 个词。</li><li>Transformer 三机制：自注意力直接关注各位置、多头学多个子空间、位置编码补次序（课件 P91）。</li></ul></li></ul>
 <figure><img src="images/14/90-alt.jpg" alt="RNN五种结构" loading="lazy"><figcaption>图：RNN 按输入输出类型的五种划分，并标注图像命名、情感分类、机器翻译等场景（课件 P90）</figcaption></figure>
 <h2 id="sec-易错速查">易错速查</h2>
 <ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li></ul>
