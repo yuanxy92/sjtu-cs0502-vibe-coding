@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>机器学习</h1>
 <p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 69 条 · 公式 10 处 · 配图 16 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合-正则化与评估">05 泛化：过拟合、正则化与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
 <blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 69 条 · 公式 10 处 · 配图 16 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
@@ -54,10 +54,10 @@
 <figure><img src="images/14/45-alt.jpg" alt="交叉熵损失" loading="lazy"><figcaption>图：二分类输出层的 Sigmoid 及其导数，下方为交叉熵损失式与两项的含义（课件 P45）</figcaption></figure>
 <p class="warn">⚠ 注意：多分类的输出层要有 K 个神经元，Softmax 对这 K 个输出归一化；单神经元 Sigmoid 只能做二分类。</p>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：梯度下降沿使损失下降的方向迭代改参数，梯度由反向传播逐层算出。</p><ul class="subs"><li>损失是参数的函数，训练就是反复调参数把这个函数值压小，直到收敛（课件 P42、P52）。</li><li>BP（反向传播）把输出层误差逐层回传，得到每层参数的梯度，再交给梯度下降（课件 P46）。</li></ul></li></ul>
-<h2 id="sec-05-泛化-过拟合-正则化与评估">05 泛化：过拟合、正则化与评估</h2>
+<h2 id="sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：假设空间越复杂训练误差越低，泛化误差却可能先降后升。</p><ul class="subs"><li>参数越多越能拟合训练数据，过于复杂则对未知数据变差（奥卡姆剃刀）（课件 P7）。</li><li>一次式欠拟合、三次式兼顾、六次式过拟合，泛化差是两端共同的症状（课件 P7）。</li></ul></li></ul>
 <figure><img src="images/14/07-alt.jpg" alt="欠拟合与过拟合" loading="lazy"><figcaption>图：欠拟合、适度拟合、过拟合三种假设空间，右侧为训练误差与泛化误差随容量变化的曲线（课件 P7）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：正则化的思路是压住模型复杂度，课件给的两条对策是调参与加数据。</p><ul class="subs"><li>对策一：取一部分数据作验证集调超参数，确定合适的参数规模（课件 P7）。</li><li>对策二：数据增广（Data augmentation），增加训练数据量，提升大模型的泛化能力（课件 P7）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：评估看泛化误差，靠训练集、验证集、测试集三分来估。</p><ul class="subs"><li>训练集学参数，验证集调超参数，测试集只做最终评价，三者不可混用（课件 P9）。</li><li>流程四步：建问题选模型 → 分数据 → 训练得参数 → 对新样本预测（课件 P9）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：压住过拟合的两条对策是「调小模型规模」与「加数据」。</p><ul class="subs"><li>对策一：取一部分数据作验证集调超参数，确定合适的参数规模（课件 P7）。</li><li>对策二：数据增广（Data augmentation），增加训练数据量，提升大模型的泛化能力（课件 P7）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：评估看泛化误差，靠训练集、验证集、测试集三分来估。</p><ul class="subs"><li>训练集学参数，验证集调超参数，测试集只做最终评价，三者不可混用（课件 P9）。</li><li>流程四步：建问题选模型 → 分数据 → 训练得参数 → 对新样本预测（课件 P9）。</li></ul></li></ul>
 <p class="warn">⚠ 注意：测试集一旦参与调参，它报出的泛化误差就偏乐观，不能再当评估依据。</p>
 <h2 id="sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CNN 的动机是全连接参数爆炸，且加深比加宽更省神经元。</p><ul class="subs"><li>32×32×3 输入接 256 隐藏层再到 10 类，第一层权重即 3073×256＝786,688，而 5×5×3 卷积核仅 76 个参数（课件 P63、P71）。</li><li>分类面复杂时加隐藏层比加每层神经元更有效，深层即级联特征检测器（课件 P47）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：局部连接加参数共享，把 CNN 的参数压到远少于 MLP。</p><ul class="subs"><li>局部连接：每个神经元只连输入的局部区域，范围由感受野这个超参数控制（课件 P65）。</li><li>参数共享：同一卷积核全图滑动，各位置复用同一组权重，核与局部块做点积（课件 P66、P67）。</li></ul></li></ul>
