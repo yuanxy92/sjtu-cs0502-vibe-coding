@@ -7,9 +7,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
 <div class="wrap">
 <h1>机器学习</h1>
-<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 66 条 · 公式 8 处 · 配图 10 张</p>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 67 条 · 公式 9 处 · 配图 10 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合-正则化与评估">05 泛化：过拟合、正则化与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 66 条 · 公式 8 处 · 配图 10 张</blockquote>
+<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 26 条 · 细节 67 条 · 公式 9 处 · 配图 10 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
 <h2 id="sec-01-基本概念与学习类型">01 基本概念与学习类型</h2>
@@ -23,7 +23,9 @@
 <h2 id="sec-02-发展简史">02 发展简史</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：五个阶段，主线是「知识从哪里来」——从人写规则，到机器从数据里学。</p><ul class="subs"><li>推理期（50–60 年代）：以为给机器逻辑推理能力就有智能；「逻辑理论家」把《数学原理》前 52 条定理证出 38 条。</li><li>知识期（70–80 年代）：把专家知识写成规则，专家系统如 DENDRAL 解析有机物结构；卡在知识总结难、专家不愿分享。</li><li>归纳学习（80 年代）：改从样例中学习，分符号主义（决策树 ID3/CART/C4.5）与联结主义（感知机、BP、CNN）两派。</li><li>统计学习（90 年代）：以 SVM 与核方法为代表，凭统计学习理论取代归纳学习成为主流。</li><li>深度学习（2006 起）：2006 年提出概念，2012 年 AlexNet 夺 ImageNet 冠军，此后全面铺开。</li></ul></li></ul>
 <h2 id="sec-03-从感知器到多层感知机">03 从感知器到多层感知机</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：感知器用阈值激活，只能划线性分类面，XOR 线性不可分。</p><ul class="subs"><li>加权和超过阈值 T 即输出 1；与、或、非都可用一个感知器表示（课件 P26、P27）。</li><li>单层只得线性分类面，Papert 与 Minsky 1969 年证明它不能表示 XOR，故不具普遍性（课件 P28）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：两层感知机用两个与门加一个或门解出 XOR，多层即可逼近任意边界。</p><ul class="subs"><li>隐藏单元取 −x₁+x₂−1、−x₂+x₁−1，两个与门再送入一个或门即得 XOR（课件 P29–P31）。</li><li>实数感知器仍是线性分类器；三层网络中第三层做 OR、输出层做 AND，才拼出复杂边界（课件 P34、P39）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：感知器的输出是对「加权和减阈值」取阶跃函数，只能划线性分类面。</p><ul class="subs"><li>计算公式：先算 z = Σ wᵢ·xᵢ − T，再过 Heaviside 阶跃：z&gt;0 输出 1，否则输出 0。</li><li>几何含义：z=0 就是那条分类面，w 决定法向、T 决定偏移，所以单层感知器只能切开线性可分的数据。</li><li>与、或、非都能用一个感知器实现（权重与阈值见图）；XOR 不行——Papert 与 Minsky 1969 年证明它线性不可分。</li></ul></li></ul>
+<blockquote class="formula"><span class="fl">公式</span><code>y = step(Σ wᵢ·xᵢ − T)</code>，<code>step(z) = 1 (z &gt; 0)，否则 0</code>（课件 P25、P26）</blockquote>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：两层感知机用两个与门加一个或门解出 XOR，多层即可逼近任意边界。</p><ul class="subs"><li>隐藏单元取 −x₁+x₂−1、−x₂+x₁−1，两个与门再送入一个或门即得 XOR（课件 P29–P31）。</li><li>实数感知器仍是线性分类器；三层网络中第三层做 OR、输出层做 AND，才拼出复杂边界（课件 P34、P39）。</li></ul></li></ul>
 <figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：前向传播逐神经元算 z = w·a + b，再取 a = g(z)，可整层向量化。</p><ul class="subs"><li>MLP 含输入层、若干隐藏层、激活函数 g 与输出层，逐层写成 Z = W·A + b（课件 P32、P42）。</li><li>偏置 b 是可学习参数，是该网络在该数据集上的偏置，与单条输入无关（课件 P42）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span><code>z = w·a + b，a = g(z)</code> —— 前向传播的逐神经元计算式，向量化后为 Z = W·A + b（课件 P42）</blockquote>
