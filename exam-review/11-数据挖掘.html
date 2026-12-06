@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据挖掘 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据挖掘</span></div>
@@ -23,10 +27,10 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：四大任务按「行—列」关系划分。</p><ul class="subs"><li>列关系：关联找频繁共现，分类预测特殊列的缺失值。</li><li>行关系：聚类分组、异常找偏离行；异常分全局、情境、集体，输出异常分或二元标签。</li></ul></li></ul>
 <h2 id="sec-03-关联模式挖掘">03 关联模式挖掘</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：支持度＝含该项集的事务条数 ÷ 总事务数，用 minsup 筛出频繁项集；这条式子要会代数据算。</p><ul class="subs"><li>算法：support(X) = 含 X 的事务条数 / 总事务数 |T|。本例 6 个商品、5 条事务，{Bread,Milk} 出现在 T1、T3，support = 2/5 = 0.4。</li><li>只看共现、不分方向：{Milk,Cheese} 在 T3、T5 共现，support = 2/5 = 0.4，Milk⇒Cheese 与 Cheese⇒Milk 的支持度相同。</li><li>参数 minsup：取 0.3 就只留 ≥0.3 的项集（{Cheese,Yogurt} 只有 1/5 = 0.2，被筛掉）；调大项集少、跑得快，调小项集爆炸、混入偶然共现。</li><li>性质：支持度单调性（子集支持度 ≥ 超集）、向下闭包（频繁项集的子集也频繁）；本例最大频繁项集 3 个可推全部 11 个。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>support(X) = |{t : X ⊆ t}| / |T|</code> —— 分子是包含 X 的事务条数，分母是总事务数（课件 P28）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{support}(X)=\frac{|\{t:X\subseteq t\}|}{|T|}\) —— 分子是包含 X 的事务条数，分母是总事务数（课件 P28）</blockquote>
 <figure><img src="images/11/28-alt.jpg" alt="超市事务表与支持度" loading="lazy"><figcaption>图：5 条事务的二进制编码，{Bread,Milk}=2/5、{Cheese,Yogurt}=1/5（课件 P28）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：置信度就是条件概率——已经买了 X 再买 Y 的概率 P(Y|X)，用 minconf 筛规则。</p><ul class="subs"><li>算法：conf(X⇒Y) = support(X∪Y) / support(X)，即「两边都出现的条数 ÷ 只含 X 的条数」；分母是 X 的支持度，不能为 0。</li><li>算例：本例 Milk 5 条全有（1.0）、Cheese 2 条（0.4）、两者共现 2 条（0.4）；conf(Milk⇒Cheese) = 0.4/1.0 = 0.4，反过来 conf(Cheese⇒Milk) = 0.4/0.4 = 1.0——同一对商品，方向一换值就变。</li><li>分工：支持度管「够不够频繁」，对称；置信度管「推得准不准」，有方向，是条件概率，所以 X⇒Y 与 Y⇒X 一般不相等。</li><li>强规则两关：X∪Y 的支持度 ≥ minsup 且 conf(X⇒Y) ≥ minconf，缺一不可；生成分两阶段，先按 minsup 找频繁项集，再按 minconf 拆规则。</li><li>参数 minconf：调高，留下的规则少而可靠；调低，规则多，混进大量弱关联；前件越具体，置信度通常越高。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>conf(X ⇒ Y) = P(Y|X) = support(X ∪ Y) / support(X)</code> —— 条件概率；分子是 X、Y 同时出现的条数，分母是 X 出现的条数（课件 P30）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{conf}(X\Rightarrow Y)=P(Y\mid X)=\frac{\mathrm{support}(X\cup Y)}{\mathrm{support}(X)}\) —— 条件概率；分子是 X、Y 同时出现的条数，分母是 X 出现的条数（课件 P30）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：Apriori 从 k=1 逐层扩展，用向下闭包剪枝，避免穷举 2^|U|−1 个候选子集。</p><ul class="subs"><li>流程：① k=1 扫库数支持度 ② 筛掉小于 minsup 的项集 ③ 该项集不频繁，则它的全部超集直接剪掉、不再计数 ④ 否则 k=k+1，重复 ①–③。</li><li>剪枝为什么对：频繁项集的任意子集必频繁（支持度单调性），所以子集不频繁时，往上扩展毫无意义。</li><li>复杂度看数据：项数 |U| 决定搜索空间、事务数决定每次计数开销；minsup 越小，候选集越大，这是 Apriori 的主要瓶颈。</li><li>输出：先得频繁项集，再按 minconf 生成并保留强规则。</li></ul></li></ul>
 <figure><img src="images/11/34-alt.jpg" alt="Apriori 剪枝" loading="lazy"><figcaption>图：AB 判为非频繁后，包含 AB 的全部超集被剪掉（课件 P34） <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/association-lab/index.html">点击打开关联规则实验室</a></figcaption></figure>
 <figure><img src="images/11/39-alt.jpg" alt="Apriori 完整流程与枚举树" loading="lazy"><figcaption>图：minsup=0.3 的完整流程——4 条事务扫三遍：C1 里 D 只出现 1 次被剪，L1 剩 A、B、C、E；C2 里 (A,B)、(A,E) 只 1 次被剪，L2 剩 (A,C)、(B,C)、(B,E)、(C,E)；由 L2 得 C3 只有 (B,C,E)，支持度 2 进入 L3；右侧枚举树中红色节点即被剪掉的项集（课件 P39）</figcaption></figure>
@@ -35,9 +39,9 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：聚类把样本划成通常不相交的簇，类内相似度高、类间低，可用于汇总与客户分类。</p><ul class="subs"><li>三路线：划分（先给簇数或中心再迭代，K-Means、K-Medoids、K-Modes）、层次（凝聚自底向上合并、分裂自顶向下递归）、密度（以密集区为构建块，DBSCAN）。</li></ul></li></ul>
 <figure><img src="images/11/46-alt.jpg" alt="聚类定义与三类方法" loading="lazy"><figcaption>图：聚类定义与三类方法分支，展开的是基于划分的主要思想与代表算法（课件 P46）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：相似度用距离函数度量，距离越小越相似；选哪个距离取决于特征类型与聚类目的。</p><ul class="subs"><li>欧氏距离：把样本看成 n 维空间中的点，取两点间的直线距离，最常用。</li><li>曼哈顿距离：各维差值的绝对值求和，又称街区距离——同样两点，直线走与沿街走的差别就是这两种距离的差别。</li><li>余弦相似度：只看两个向量的夹角、不看长度，适合文本这类高维稀疏数据；电影3 与电影2 为 0.97，高于与电影1 的 0.75。</li><li>参数「距离度量」：换度量就换了「近」的定义，簇形状随之改变；量纲差别大时先做 min-max 或 z-score 规范化，否则大数值属性会主导距离。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>d = √(Σ_{i=1}^{n} (x_i − y_i)²)</code> —— 欧氏距离，两点间的直线距离（课件 P48）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>d = Σ_{i=1}^{n} |x_i − y_i|</code> —— 曼哈顿距离，各维差值的绝对值之和（课件 P48）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>cosSim = (X·Y) / (‖X‖·‖Y‖)</code> —— 余弦相似度，只看夹角方向（课件 P49）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(d=\sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}\) —— 欧氏距离，两点间的直线距离（课件 P48）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(d=\sum_{i=1}^{n}|x_i-y_i|\) —— 曼哈顿距离，各维差值的绝对值之和（课件 P48）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{cosSim}=\frac{X\cdot Y}{\|X\|\,\|Y\|}\) —— 余弦相似度，只看夹角方向（课件 P49）</blockquote>
 <figure><img src="images/11/48-alt.jpg" alt="欧氏距离与曼哈顿距离" loading="lazy"><figcaption>图：两种距离公式，右侧地图把同样两点画成直线（欧氏）与沿街折线（曼哈顿），后者就是「街区距离」的由来（课件 P48）</figcaption></figure>
 <figure><img src="images/11/49-alt.jpg" alt="余弦相似度与电影聚类的向量示意" loading="lazy"><figcaption>图：电影按「国家、类型」编码成二维向量，电影3 与电影2 的 cosSim = 0.97，高于与电影1 的 0.75，故电影3 与电影2 更相似（课件 P49）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：K-Means 四步：随机初始化 K 个中心 → 按最近中心分配 → 用簇内均值更新 → 迭代到中心不再移动。</p><ul class="subs"><li>① 初始化：给定样本集合，随机初始化 K 个聚类中心，K 必须事先给定。</li><li>② 分配：算每个点到各中心的距离，归入最近的那个中心。</li><li>③ 更新：以每个簇中所有点的均值作为新中心。</li><li>④ 迭代：重复 ②③，直到中心不再更新，或到达最大迭代代数。</li><li>参数：K（簇数，必给）、初始中心（随机种子，可换初始化法）、距离函数（默认欧氏）、最大迭代代数（停机上限）。</li><li>局限：对初值敏感（不同起点结果不同）、对噪声与离群点敏感、必须预先给 K、只擅长球状簇。</li></ul></li></ul>
@@ -55,7 +59,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：错误率准则只看主导类占比：Error = 1 − p，取加权后最小的划分。</p><ul class="subs"><li>年龄划分：左 5 个（4N、1Y）错 1，右 6 个（5Y、1N）错 1，合计 2/11。</li><li>薪资划分：左 7 个（5N、2Y）错 2，右 4 个全是 Y 错 0，合计 2/11。</li><li>结论：两种划分错误率打平，选不出更好的属性——这正是错误率太「粗」的地方。</li></ul></li></ul>
 <figure><img src="images/11/94-alt.jpg" alt="错误率准则与两种划分的分错点" loading="lazy"><figcaption>图：左侧是错误率定义 Error = 1 − p 与「取最低」的原则，左下算出 2/11；右侧把年龄划分与薪资划分的分组并排，红圈标出每个分支里被分错的样本——两种划分各错 2 个，因此打平（课件 P94）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：基尼系数是「随机抽两点、类别不一致」的概率，越小越纯，按子集大小加权取最小。</p><ul class="subs"><li>单节点：Gini(S) = 1 − Σpᵢ²；全同类为 0，二分类五五开最大为 0.5。</li><li>年龄划分：左 1−(4/5)²−(1/5)² = 0.32；右 1−(5/6)²−(1/6)² = 0.278；加权 5/11×0.32 + 6/11×0.278 ≈ 0.297。</li><li>薪资划分：左 1−(5/7)²−(2/7)² = 0.408；右 4 个全是 Y 故为 0；加权 7/11×0.408 + 0 ≈ 0.260。</li><li>结论：0.260 &lt; 0.297，选薪资划分——基尼把错误率分不出的差别分了出来。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>Gini(S) = 1 − Σ p_i²</code>，<code>GiniSplit(S,a) = Σ_i (|S_i|/|S|)·Gini(S_i)</code>，取 argmin（课件 P95）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{Gini}(S)=1-\sum_i p_i^2\)，\(\mathrm{GiniSplit}(S,a)=\sum_i\frac{|S_i|}{|S|}\mathrm{Gini}(S_i)\)，取 argmin（课件 P95）</blockquote>
 <figure><img src="images/11/96-alt.jpg" alt="基尼划分系数的计算页" loading="lazy"><figcaption>图：基尼划分系数的计算页——左侧逐项代入，年龄划分得 0.297、薪资划分得 0.260（薪资那行打红勾，表示更优）；右侧并排画出两种划分的分组，各人标出 N / Y（课件 P96）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：K-NN 不建树：先找 k 个最近邻，再由它们投票定类别。</p><ul class="subs"><li>两步：按距离找最近的 k 个样本，再让这 k 个邻居投票，多数类胜。</li><li>参数 k：调小对噪声敏感、易过拟合；调大决策更平滑、易欠拟合。</li><li>参数距离度量：同聚类，换度量就换「最近」的定义；特征量纲差别大时先规范化。</li></ul></li></ul>
 <figure><img src="images/11/99-alt.jpg" alt="K-NN 的两步：找邻居与投票" loading="lazy"><figcaption>图：K-NN 两步——第一步以待预测点「?」为圆心画虚线圆，圈出最近的邻居；第二步投票：圈内 1 个「−」、1 个「+」、3 个「▲」，▲ 得票最多，故预测 ? = ▲（课件 P99）</figcaption></figure>

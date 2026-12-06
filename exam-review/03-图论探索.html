@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>图论探索 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>图论探索</span></div>
@@ -22,11 +26,11 @@
 <figure><img src="images/03/16-alt.jpg" alt="同一图的生成树与其余树" loading="lazy"><figcaption>图：红色边为生成树，蓝色边为其余树（课件 P16）</figcaption></figure>
 <p class="warn">⚠ 注意：生成子图 ≠ 导出子图——前者顶点全留而边可自选，后者边被顶点集强制。</p>
 <p class="warn">⚠ 注意：生成树 ≠ 一般子树——子树可丢顶点，生成树必须覆盖全部顶点且边数恰为 n−1。</p>
-<blockquote class="formula"><span class="fl">公式</span><code>G = (V, E)</code> —— V 为非空有限顶点集，E 为 V 中元素的无序对所组成的集合（课件 P12）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>d(v) = d⁺(v) + d⁻(v)</code> —— 有向图中顶点 v 的关联边数等于其出度加入度（课件 P13）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>Σ d(v) = 2|E|</code> —— 握手定理，全体顶点度数之和为边数的两倍（无向图）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>H ⊆ G ⟺ V(H) ⊆ V(G) 且 E(H) ⊆ E(G)</code> —— 子图判定式；再取 <code>V(H) = V(G)</code> 即得生成子图（课件 P14）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>T 为 G 的生成树 ⟺ T 是 G 的树且为 G 的生成子图</code> —— 生成树定义式（课件 P16）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(G=(V,E)\) —— V 为非空有限顶点集，E 为 V 中元素的无序对所组成的集合（课件 P12）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(d(v)=d^{+}(v)+d^{-}(v)\) —— 有向图中顶点 v 的关联边数等于其出度加入度（课件 P13）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\sum_{v} d(v)=2|E|\) —— 握手定理，全体顶点度数之和为边数的两倍（无向图）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(H\subseteq G \iff V(H)\subseteq V(G)\ \text{且}\ E(H)\subseteq E(G)\) —— 子图判定式；再取 \(V(H) = V(G)\) 即得生成子图（课件 P14）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(T 为 G 的生成树 ⟺ T 是 G 的树且为 G 的生成子图\) —— 生成树定义式（课件 P16）</blockquote>
 <h2 id="sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：DFS 是不断深入、走不通就回溯的搜索。</p><ul class="subs"><li>推进：从当前顶点出发，持续寻找与之相邻且未被访问过的顶点。</li><li>回溯：找不到未访问的相邻顶点时，退回前一个顶点重复该步骤。</li><li>课件形容为「不断深入，搜索回溯」「不撞南墙不回头」。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：DFS 用递归实现，先标记再遍历邻边。</p><ul class="subs"><li>首步：visited(v) = true，把节点 v 标记为「已访问」。</li><li>循环：对每条边 (u,v)∈E 考虑与 v 相邻的所有节点；若 visited(u)=false 则递归调用 DFS(G,u)。</li><li>输出：visited(u)=true for all u∈V，每点只被访问一次。</li><li>递归即栈：每次调用压一层栈，返回时弹一层；「调用—返回」与「入栈—出栈」是同一件事。</li></ul></li></ul>
 <figure><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>

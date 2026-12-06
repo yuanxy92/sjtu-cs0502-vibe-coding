@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>贪心算法 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>贪心算法</span></div>
@@ -35,7 +39,7 @@
 <figure><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
 <figure><img src="images/04/50-alt.jpg" alt="Dijkstra 的逐次迭代" loading="lazy"><figcaption>图：Dijkstra 算法练习——左边是带权有向图，右边是第 1~5 次迭代的距离与集合变化，绿色为已确定的最短路径（课件 P50）——可到<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/algorithm-exploration-lab/index.html">算法探索仿真平台</a>上动手练</figcaption></figure>
 <p class="warn">⚠ 注意：取出即锁定 ≠ 永不必反悔——S 中顶点距离只在边权非负时成立，负权下须换用能处理负权的算法。</p>
-<blockquote class="formula"><span class="fl">公式</span><code>d(u, v) = min{w(P) : P 是从 u 到 v 的路径}</code> —— 最短路径长度的定义式</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(d(u,v)=\min\{w(P):P\ \text{是从}\ u\ \text{到}\ v\ \text{的路径}\}\) —— 最短路径长度的定义式</blockquote>
 <h2 id="sec-04-贪心的应用谱系与-A-搜索">04 贪心的应用谱系与 A* 搜索</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：课件把贪心应用归为三类，各有对应的图模型与优化目标。</p><ul class="subs"><li>寻路算法：单源最短路径，带权图，目标是路径长度最小（地图寻址、最优路线）。</li><li>图探索算法：最小生成树，带权图，目标是连接全部顶点的总代价最小（管道铺设）。</li><li>哈夫曼编码：把字母转成不等长二进制串，高频字符用短码，压低总编码长度。</li><li>共同点：每步只做当前看起来最优的扩展。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：最小生成树与单源最短路是两类不同问题，答题先分清优化目标。</p><ul class="subs"><li>最小生成树最小化连接全部顶点的总边权；单源最短路最小化源点到其他各顶点的路径长度。</li><li>前者对应「图探索算法」，后者对应「寻路算法」。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：A* 是启发式搜索，用先验知识设计扩展策略，与 Dijkstra 的无信息搜索相对。</p><ul class="subs"><li>课件用图示对比 A* 与 Dijkstra 在最短路径上的差异，并有地图路径搜索的可视化。</li><li>具体扩展规则与代价函数课件未展开，答题宜按图示与思考题定位表述。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：思考题落在三处——哪些领域用 Dijkstra 而不用 A*；图在数据结构中怎么表示；本讲三条结论。</p><ul class="subs"><li>课件总结：背包问题贪心快速但不一定正确；工厂生产问题正确性取决于贪心策略；硬币找零正确性取决于问题设定。</li><li>本讲主线落点：贪心能解什么，取决于问题是否具备可交换的最优子结构。</li></ul></li></ul>
 <figure><img src="images/04/53-alt.jpg" alt="贪心算法的三类应用" loading="lazy"><figcaption>图：贪心的三类应用——寻路（单源最短路径）、图探索（最小生成树）、哈夫曼编码（不等长二进制串）（课件 P53）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/greedy-set-cover/index.html">打开路由器覆盖（集合覆盖）实验</a></figcaption></figure>

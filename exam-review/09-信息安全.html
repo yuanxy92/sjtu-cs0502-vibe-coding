@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>信息安全 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>信息安全</span></div>
@@ -32,12 +36,12 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：对称体制的硬伤不在速度，而在密钥怎么安全送到对方手上。</p><ul class="subs"><li>加解密同钥、必须经安全信道预传密钥，传递过程本身有被拦截风险。</li><li>数量上：k 人互通用对称需 k×(k−1)/2 把（10 人 45 把），非对称每人一对（10 人 10 对）。</li><li>工程解：先用公钥协商会话密钥，再用对称密钥加密数据。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：非对称的定义是加密密钥与解密密钥不同，且由加密密钥推不出解密密钥（计算上不可行）。</p><ul class="subs"><li>一对密钥：公钥（Public Key）连加密算法 E（Encryption）、解密算法 D（Decryption）都可以公开，只有私钥（Secret Key）必须自己保管；私钥由公钥决定，却算不出来。</li><li>与对称的差别：不用提前共享同一把密钥，k 人互通只要 k 对。</li><li>这对密钥有两大用途：一把用于加密（保保密），一把用于签名（保认证），方向见下一条。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：同一对密钥的两个方向，一个用来加密，一个用来签名。</p><ul class="subs"><li>用于加密：发送方用收件人公钥加密，收件人用自己私钥解密——只有收件人能读，护保密性，对应防窃听。</li><li>用于签名：发送方用自己私钥加密（即签名），任何人用发送方公钥解密（即验签）——护认证与不可否认性，对应防伪造。</li><li>判据：公钥人人可得，所以「用公钥加密」只说明谁能读，不能证明是谁发的；要证明是谁发的，只能靠私钥签名。</li></ul></li></ul>
 <h2 id="sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：RSA 基于数论中大数分解的困难性，1976 年由 Rivest、Shamir、Adleman 提出，1978 年发表。</p><ul class="subs"><li>两大用途：解决常规密钥体制的密钥分配问题，以及数字签名。</li><li>公开模数 N 与公钥指数 E，保密私钥指数 D；Eve 想求 D，等于把 N 分解成 p×q，目前算法复杂度为指数级。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：生成密钥对四步：选两质数 p、q → 算模数 N 与欧拉函数 φ(N) → 选与 φ(N) 互质的公钥指数 E → 用欧几里得算法求私钥指数 D。</p></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>N = p×q，φ(N) = (p−1)(q−1)</code>（课件 P74）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>gcd(E, φ(N)) = 1，E×D ≡ 1 (mod φ(N))</code>（课件 P74）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>M^(E×D) mod N = M mod N</code> —— 加解密成立的前提（课件 P74）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(N=pq,\quad \varphi(N)=(p-1)(q-1)\)（课件 P74）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\gcd(E,\varphi(N))=1,\quad E\times D\equiv 1 \pmod{\varphi(N)}\)（课件 P74）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(M^{E\times D}\equiv M \pmod N\) —— 加解密成立的前提（课件 P74）</blockquote>
 <figure><img src="images/09/74-alt.jpg" alt="RSA 生成密钥对" loading="lazy"><figcaption>图：左侧四步流程（选 p、q → 算 N 与 φ(N) → 选 E 与 φ(N) 互质 → 求 D 为 E 的模逆），右侧为对应的五条公式链（课件 P74）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：加密用公钥、解密用私钥，公钥可以公开分发。</p><ul class="subs"><li>Bob 生成模数 N、公钥指数 E 与私钥指数 D，把 (E, N) 作为公钥发出；Alice 用 E 加密发出密文，Bob 用自己的 D 还原明文。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>c = m^E mod N，m = c^D mod N</code>（课件 P76、P78）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(c=m^{E}\bmod N,\quad m=c^{D}\bmod N\)（课件 P76、P78）</blockquote>
 <figure><img src="images/09/76-alt.jpg" alt="RSA 加解密通信流程" loading="lazy"><figcaption>图：Bob 生成模数 N 与公钥指数 E、私钥指数 D，把 (E, N) 作为公钥发出；Alice 发密文 = 明文^E mod N，Bob 用明文 = 密文^D mod N（课件 P76）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/rsa-lab/index.html">点击打开 RSA 实验室</a></figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：小实例手算一遍就懂：p=3、q=11 → 模数 N=33、φ=20，取公钥指数 E=7、私钥指数 D=3。</p><ul class="subs"><li>m=4 加密：4^7=16384，mod 33 得 16；解密：16^3=4096，mod 33 回到 4。</li><li>再看一组：p=47、q=71 → N=3337、φ=3220，取公钥 E=79、私钥 D=1019；m=688 加密得 1570，解密回 688。</li><li>公钥 E 与私钥 D 只是互为模 φ(N) 的逆元，谁当公钥都行：P77 取 E=3、D=7，P78 实例取 E=7、D=3，3×7=21≡1 (mod 20)，两页是同一对。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：模数 N 取 2048、3072、4096 位二进制；已知 N 求 p、q 就是破解 RSA，目前无多项式算法。</p></li></ul>
 <figure><img src="images/09/77-alt.jpg" alt="RSA 造钥匙五步与破解难度" loading="lazy"><figcaption>图：p=3、q=11 走一遍造钥匙五步——两质数、相乘得 N=33、欧拉函数 T=20（即 φ(N)）、选公钥 E=3（质数、1&lt;E&lt;T、不是 T 的因子）、算私钥 D=7（D×E mod T=1）；底部标注现代 N 为 2048/3072/4096 位，破解即已知 N 求 p 和 q（课件 P77）</figcaption></figure>

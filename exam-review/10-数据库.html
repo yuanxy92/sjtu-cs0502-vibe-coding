@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据库 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据库</span></div>
@@ -34,9 +38,9 @@
 <figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
 <figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：三条等价律保证「换顺序不换结果」，是下推的依据。</p></li></ul>
-<blockquote class="formula"><span class="fl">公式</span><code>(E5×E6)×E7 = E5×(E6×E7)</code> —— 笛卡尔积结合律，先乘哪两张可以换（课件 P33）。</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>σF5∧F6(E) = σF5(σF6(E))</code> —— 选择串联律，一个合取条件可拆成多次选择（课件 P33）。</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>σF5∧F6(E5×E6) = σF5(E5)×σF6(E6)</code> —— 选择与笛卡尔积交换律，条件只涉及单表时可先选后乘（课件 P33）。</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\((E_5\times E_6)\times E_7=E_5\times(E_6\times E_7)\) —— 笛卡尔积结合律，先乘哪两张可以换（课件 P33）。</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\sigma_{F_5\wedge F_6}(E)=\sigma_{F_5}(\sigma_{F_6}(E))\) —— 选择串联律，一个合取条件可拆成多次选择（课件 P33）。</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\sigma_{F_5\wedge F_6}(E_5\times E_6)=\sigma_{F_5}(E_5)\times\sigma_{F_6}(E_6)\) —— 选择与笛卡尔积交换律，条件只涉及单表时可先选后乘（课件 P33）。</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：把选择尽量下推到扫描之后，中间结果会小几个数量级。</p><ul class="subs"><li>三张表 1 万 / 100 / 10 万条、过滤比例 10% / 1% / 20%：直接相乘是 1000 亿条，下推后只剩 0.2 亿条。</li><li>优化只省时间、不改结果；投影也尽量早做，少带无用的列。</li></ul></li></ul>
 <figure><img src="images/10/37-alt.jpg" alt="优化前后的中间笛卡尔积规模分析" loading="lazy"><figcaption>图：优化前后的中间笛卡尔积规模分析（课件 P37）</figcaption></figure>
 <h2 id="sec-04-NoSQL">04 NoSQL</h2>

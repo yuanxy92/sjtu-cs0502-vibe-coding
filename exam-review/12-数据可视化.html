@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据可视化 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据可视化</span></div>
@@ -27,14 +31,14 @@
 <figure><img src="images/12/12-alt.jpg" alt="柱状图的正反对比" loading="lazy"><figcaption>图：柱状图的正反对比——左为男女卫生习惯的正负条形，右为各行业板块指数涨跌幅，零轴以上为正、以下为负（课件 P12）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：堆叠图看多系列构成，普通堆叠与百分比堆叠的区别在堆叠依据（课件 P13）。</p><ul class="subs"><li>普通堆叠按数值大小依次堆叠，段高即绝对量；百分比堆叠按占比堆叠。</li><li>默认自上而下，可设堆叠反转改为自下而上。</li><li>判据：读总量用普通堆叠，读结构比用百分比堆叠；后者掩盖绝对量。</li></ul></li></ul>
 <figure><img src="images/12/13-alt.jpg" alt="堆叠图的两种形式" loading="lazy"><figcaption>图：堆叠图的两种形式——上为按数值堆叠的感染 / 死亡 / 康复数，下为 App Store 评分随版本变化的堆叠柱状（课件 P13）</figcaption></figure>
-<blockquote class="formula"><span class="fl">公式</span><code>普通堆叠各段之和 = 各系列数值之和；百分比堆叠各段合计 = 100%</code>（课件 P13）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(普通堆叠各段之和 = 各系列数值之和；百分比堆叠各段合计 = 100%\)（课件 P13）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：饼图看单系列构成：只绘一个数据系列，各扇区代表整体的一部分（课件 P15）。</p><ul class="subs"><li>使用要求：单系列、无负值、几乎没有零值、类别数目不限；各扇区代表整体一部分并标百分比。</li><li>变种有环形图与多层环形图；前提不满足时改用堆叠图。</li></ul></li></ul>
 <figure><img src="images/12/15-alt.jpg" alt="饼图使用要求与环形、多层环形变种" loading="lazy"><figcaption>图：左侧上海、北京留城过年比例的两个饼图，右侧使用要求六条，下方环形图与多层环形图（课件 P15）</figcaption></figure>
 <p class="warn">⚠ 注意：饼图只读单系列比例，堆叠图能读多系列总量——百分比大可能只是基数小。</p>
 <h2 id="sec-03-分布与关系">03 分布与关系</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：直方图看分布：每个条形表示一个间隔内的频率，总面积等于数据总量（课件 P14）。</p><ul class="subs"><li>可估计集中位置与上下限，判断有无差距或异常值，也粗略显示概率分布。</li></ul></li></ul>
 <figure><img src="images/12/14-alt.jpg" alt="直方图的定义与停留时间分布示例" loading="lazy"><figcaption>图：患者停留时间频数分布直方图，柱上标出停留 1 天、27 天、42 天的个案（课件 P14）</figcaption></figure>
-<blockquote class="formula"><span class="fl">公式</span><code>直方图总面积 = 数据总量</code>（课件 P14）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(直方图总面积 = 数据总量\)（课件 P14）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：箱线图看分散：显示一组数据的最大值、最小值、中位数与上下四分位数（课件 P20）。</p><ul class="subs"><li>箱体高度是四分位距 IQR，不是标准差。</li><li>小提琴图＝箱线图＋密度图：上下短线为置信区间，中间为中位数，两侧轮廓为概率密度（课件 P21）。</li></ul></li></ul>
 <figure><img src="images/12/22-alt.jpg" alt="箱线图与小提琴图" loading="lazy"><figcaption>图：箱线图与小提琴图并排——箱线图标出中位数、上下四分位与异常值；小提琴图在箱体两侧加概率密度轮廓，上下短线为置信区间（课件 P22）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：散点图看关系：表示因变量随自变量变化的大致趋势，据此选函数拟合（课件 P19）。</p><ul class="subs"><li>气泡图在其上再加一个变量，用圆面积表示第三个变量。</li><li>边界：只显示相关，不能推出因果。</li></ul></li></ul>

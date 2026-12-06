@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数据结构 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据结构</span></div>
@@ -18,7 +22,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：线性表由 n（n≥0）个性质相同的数据元素构成的有限序列；非空表中每个元素有唯一直接前驱与直接后继。</p><ul class="subs"><li>元素个数 n 即线性表的长度，n 为 0 时称空表。</li><li>记法：(a1,…,ai-1,ai,ai+1,…an)，ai 的位序即它在线性表中的位置。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：顺序存储把逻辑相邻的结点放在物理相邻的存储单元，关系由邻接体现——只存结点的值，不存结点之间的关系。</p><ul class="subs"><li>地址公式：第 i 个结点的存储地址可由基地址一次算出（见本节末公式块），关键在每结点占用量相同。</li><li>前提：同类型元素占空间相同，故后继与前驱相隔一个常量。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：地址连续换来随机存取——只要确定基地址即可任取第 i 个元素，故顺序表是随机存取结构。</p><ul class="subs"><li>优势：可随机定位任意元素；通常用数组表示，与顺序表结构类似，便于程序设计。</li><li>劣势：须预先确定数据元素最大个数并分配空间，不便于扩充表。</li><li>劣势：插入与删除效率很低，往往要成批移动后续元素；适于不常插删、元素相对稳定的线性表。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：基本运算包括初始化、求表长、存取、查找、插入、删除。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：顺序表操作可分两类：按位序存取与按值查找靠地址公式 O(1) 直达；插删要移动其后元素，位置越靠前搬得越多。</p></li></ul>
 <figure><img src="images/02/14-alt.jpg" alt="计算机内存与地址" loading="lazy"><figcaption>图：计算机内存与地址——内存条上的连续存储单元与地址编号（课件 P14）</figcaption></figure>
 <figure><img src="images/02/22-fig.jpg" alt="顺序表可视化实验室" loading="lazy"><figcaption>图：顺序表·可视化实验室界面，可逐格演示 base 与 i 指针的移动（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-structure/sequential-list-lab/index.html">顺序表实验室</a> · <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-structure/sorting-lab/index.html">顺序表排序实验室</a>）</figcaption></figure>
-<blockquote class="formula"><span class="fl">公式</span><code>LOC(ai) = LOC(a1) + (i-1)×L</code> —— 由基地址直接算出第 i 个元素位置，L 为每个元素所占存储量</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{LOC}(a_i)=\mathrm{LOC}(a_1)+(i-1)\cdot L\) —— 由基地址直接算出第 i 个元素位置，L 为每个元素所占存储量</blockquote>
 <h2 id="sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：链表把结点离散地放在内存各处，靠结点里的指针串出逻辑先后次序。</p><ul class="subs"><li>对比：顺序表靠地址相邻体现相邻关系，链表靠 next 指针体现。</li><li>代价是失去了「随机存取」：顺序表只要算出地址就能一步取到第 i 个元素（像按门牌号找房），链表不知道第 i 个结点在哪，只能从头顺着 next 一个个走过去。</li></ul></li></ul>
 <figure><img src="images/02/50-embed.jpg" alt="顺序表与链表的访问方式对比" loading="lazy"><figcaption>图：顺序表靠记住座位号定位，链表靠记住后面那个人是谁（课件 P50）</figcaption></figure>
@@ -57,7 +61,7 @@
 <figure><img src="images/02/82-page.jpg" alt="二叉堆插入键值 2 的上浮过程" loading="lazy"><figcaption>图：二叉堆插入与向上调整过程（课件 P82）</figcaption></figure>
 <figure><img src="images/02/83-alt.jpg" alt="二叉堆删除最小值的向下调整" loading="lazy"><figcaption>图：dequeueMin——用最右叶换根，再与较小子结点逐层交换（课件 P83）</figcaption></figure>
 <p>动画演示：<a href="https://visualgo.net/en">Visualgo 的二叉查找树与二叉堆演示</a></p>
-<blockquote class="formula"><span class="fl">公式</span><code>key(parent) ≤ key(child)</code> —— 最小二叉堆性质，等价于任一子树的根为该子树最小键值结点</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{key}(\text{parent})\leq \mathrm{key}(\text{child})\) —— 最小二叉堆性质，等价于任一子树的根为该子树最小键值结点</blockquote>
 <h2 id="sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：算法五性——输入（0 或多个）、输出（至少一个）、明确、有限、有效。</p><ul class="subs"><li>明确：每一步都不含糊；有限：有限步内结束；有效：每步能在当前机器上执行。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：判断算法看两问：能不能解决、多快能解决；规模一大，差距被放大。</p><ul class="subs"><li>结论：硬件升级救得了一时，救不了规模爆炸。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：复杂度只关注资源随输入规模增长的速率，代码与硬件只影响常数。</p><ul class="subs"><li>两类：时间复杂度与空间复杂度。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：O 是增长上界「屋顶」，Ω 是增长下界「地板」，Θ 表示上下界一致。</p><ul class="subs"><li>f(n)=O(g(n)) 当且仅当 g(n)=Ω(f(n))；断言 Θ(n²) 须同时给出下界。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：快慢顺序 O(1)＜O(log n)＜O(n)＜O(n log n)＜O(n²)＜O(2ⁿ)、O(n!)。</p><ul class="subs"><li>对应：O(1) 哈希、O(log n) 二分查找、O(n) 线性查找、O(n log n) 快排归并堆排、O(n²) 选择排序。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两种查找的代价——线性查找逐一比对为 O(n)，二分查找折半排除区间为 O(log n)；选择排序每轮遍历未排序部分，总比较数固定为 n(n−1)/2，故为 Θ(n²)。</p></li></ul>
 <figure><img src="images/02/96-fig.jpg" alt="不同复杂度级别的增长曲线" loading="lazy"><figcaption>图：复杂度级别随规模增长的曲线对比</figcaption></figure>

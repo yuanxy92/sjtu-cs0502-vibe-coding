@@ -2,6 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>计算机系统与体系结构 · 期末复习重点</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>计算机系统与体系结构</span></div>
@@ -34,9 +38,9 @@
 <figure><img src="images/06/49-alt.jpg" alt="多周期实现的时序展开" loading="lazy"><figcaption>图：多周期实现——五个步骤分摊到不同周期，功能单元可跨指令复用（课件 P49）</figcaption></figure>
 <figure><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
 <p class="warn">⚠ 注意：加速比 ≠ 恒为 5，5 倍是无气泡重叠的上限；级数更多 ≠ 性能更好。</p>
-<blockquote class="formula"><span class="fl">公式</span><code>CPU 时间 = 指令数 × CPI × 时钟周期 = 指令数 × CPI ÷ 时钟频率</code> —— 课件 P42、P108 原文</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>时钟频率 = 1 ÷ 时钟周期</code> —— 500 ps ↔ 2 GHz，250 ps ↔ 4 GHz（课件 P41）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span><code>流水线加速比 ≤ 流水线级数 = 5</code> —— 五级重叠的上限（课件 P51）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(T_{\text{CPU}}=\text{指令数}\times CPI\times T_{\text{clk}}=\frac{\text{指令数}\times CPI}{f}\) —— 课件 P42、P108 原文</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(f=\frac{1}{T_{\text{clk}}}\) —— 500 ps ↔ 2 GHz，250 ps ↔ 4 GHz（课件 P41）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(S\leq k=5\) —— 五级重叠的上限（课件 P51）</blockquote>
 <h2 id="sec-04-CPU-与-GPU">04 CPU 与 GPU</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 与 GPU 的分工由结构决定——一个靠控制与缓存，一个靠并行运算单元。</p><ul class="subs"><li>CPU：核心少但单核强，控制单元与 Cache 占比大，擅长分支多、串行性强的通用计算。</li><li>GPU：控制单元很小，绝大部分面积是密集排列的 ALU 阵列，擅长图形与大规模并行计算，单核弱但吞吐高。</li><li>现代芯片把两者集成在同一颗 SoC 上（GPU、NPU、基带、ISP 等模块并存），按任务性质分配给不同单元。</li></ul></li></ul>
 <figure><img src="images/06/20-alt.jpg" alt="CPU 与 GPU 的内部结构对照" loading="lazy"><figcaption>图：CPU 与 GPU 的内部结构——CPU 大控制单元 + 少量 ALU，GPU 小控制单元 + 密集 ALU 阵列（课件 P20）</figcaption></figure>
