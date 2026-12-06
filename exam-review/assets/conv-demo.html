@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卷积输出尺寸演示</title>
+<style>
+  :root{
+    --ink:#172033;--muted:#5f6d7c;--line:#d8e2ea;--paper:#fff;--mist:#f7fafc;
+    --teal:#116a72;--hot:#f08a8a;--hotline:#d9534f;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}
+  .wrap{display:grid;grid-template-columns:210px 1fr;gap:26px;padding:20px 22px 14px}
+  @media (max-width:680px){.wrap{grid-template-columns:1fr}}
+
+  .ctl label{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:14px 0 4px;color:var(--muted);font-size:13px;font-weight:600}
+  .ctl label b{color:var(--ink);font-weight:700;font-size:13px;min-width:26px;text-align:right}
+  .ctl input[type=range]{width:100%;accent-color:#1f6feb;height:4px}
+  .ctl .num{margin-top:2px}
+
+  .stage{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+  .panel{flex:1;min-width:210px}
+  .panel h4{margin:0 0 2px;text-align:center;font-size:14px;font-weight:700}
+  .panel .sub{text-align:center;color:var(--muted);font-size:12px;margin-bottom:8px;min-height:16px}
+
+  .grid{display:grid;gap:0;margin:0 auto;width:max-content;border:1px solid #2b2b2b}
+  .cell{width:34px;height:34px;border-right:1px solid #2b2b2b;border-bottom:1px solid #2b2b2b;
+    background:#eeeeee;transition:background .08s}
+  .cell:nth-child(n){border-right:1px solid #2b2b2b}
+  .grid .cell:last-child{border-right:1px solid #2b2b2b}
+  .cell.pad{background:#fbfcfd;border-color:#cfd8e3}
+  .cell.kernel{background:var(--hot)}
+  .cell.out{border-color:#2b2b2b}
+  .cell.out.on{background:var(--hot)}
+  .grid.padded{border:1px dashed #b8c4d0}
+  .grid.padded .cell{border-color:#cfd8e3}
+
+  .foot{margin-top:14px;padding:0 22px 16px;color:var(--muted);font-size:13px;line-height:1.7}
+  .foot code{background:var(--mist);border:1px solid var(--line);border-radius:5px;padding:1px 6px;
+    font-size:13px;color:var(--teal)}
+  .hint{margin-top:6px;font-size:12.5px}
+  .warn{color:#b4453c}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctl">
+    <label>Input Size <b id="vN">5</b></label>
+    <input id="N" type="range" min="3" max="9" step="1" value="5">
+
+    <label>Padding <b id="vP">0</b></label>
+    <input id="P" type="range" min="0" max="2" step="1" value="0">
+
+    <label>Kernel Size <b id="vK">2</b></label>
+    <input id="K" type="range" min="2" max="4" step="1" value="2">
+
+    <label>Stride <b id="vS">1</b></label>
+    <input id="S" type="range" min="1" max="3" step="1" value="1">
+  </div>
+
+  <div class="stage">
+    <div class="panel">
+      <h4>Input <span id="tN">(5, 5)</span></h4>
+      <div class="sub" id="tPad">After-padding (5, 5)</div>
+      <div class="grid" id="in"></div>
+    </div>
+    <div class="panel">
+      <h4>Output <span id="tO">(4, 4)</span></h4>
+      <div class="sub">悬停任一格看核的位置</div>
+      <div class="grid" id="out"></div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div>输出边长 = <code>floor((N + 2P − K) / S) + 1</code> = <code id="calc">floor((5+0−2)/1)+1 = 4</code></div>
+  <div class="hint" id="hint">把 Padding 调到 1、Kernel 调到 3，看输出尺寸怎么变；<b>悬停右侧格子</b>可定位卷积核。</div>
+</div>
+
+<script>
+(function(){
+  var N = document.getElementById('N'), P = document.getElementById('P'),
+      K = document.getElementById('K'), S = document.getElementById('S');
+  var inGrid = document.getElementById('in'), outGrid = document.getElementById('out');
+  var vN = document.getElementById('vN'), vP = document.getElementById('vP'),
+      vK = document.getElementById('vK'), vS = document.getElementById('vS');
+  var tN = document.getElementById('tN'), tPad = document.getElementById('tPad'),
+      tO = document.getElementById('tO'), calc = document.getElementById('calc'),
+      hint = document.getElementById('hint');
+
+  var pos = {r:0,c:0};
+
+  function outSize(n,p,k,s){ return Math.floor((n + 2*p - k)/s) + 1; }
+
+  function render(){
+    var n = +N.value, p = +P.value, k = +K.value, s = +S.value;
+    vN.textContent = n; vP.textContent = p; vK.textContent = k; vS.textContent = s;
+    tN.textContent = '(' + n + ', ' + n + ')';
+    tPad.textContent = 'After-padding (' + (n+2*p) + ', ' + (n+2*p) + ')';
+
+    var o = outSize(n,p,k,s);
+    if (o <= 0){
+      inGrid.innerHTML = ''; outGrid.innerHTML = '';
+      tO.textContent = '(—)';
+      calc.textContent = 'floor((' + n + '+2×' + p + '−' + k + ')/' + s + ')+1 ≤ 0，核比输入大';
+      hint.innerHTML = '<span class="warn">这个参数组合下核放不进输入，把 Kernel 调小或 Padding 调大。</span>';
+      return;
+    }
+    tO.textContent = '(' + o + ', ' + o + ')';
+    calc.textContent = 'floor((' + n + '+2×' + p + '−' + k + ')/' + s + ')+1 = ' + o;
+    if (pos.r > o-1) pos.r = o-1;
+    if (pos.c > o-1) pos.c = o-1;
+
+    // 输入（含 padding）
+    var m = n + 2*p;
+    inGrid.style.gridTemplateColumns = 'repeat(' + m + ', 34px)';
+    inGrid.className = 'grid' + (p ? ' padded' : '');
+    inGrid.innerHTML = '';
+    for (var r=0;r<m;r++){
+      for (var c=0;c<m;c++){
+        var d = document.createElement('div');
+        d.className = 'cell';
+        if (r<p || c<p || r>=p+n || c>=p+n) d.classList.add('pad');
+        if (r>=pos.r*s && r<pos.r*s+k && c>=pos.c*s && c<pos.c*s+k)
+          if (r>=pos.r*s && c>=pos.c*s) d.classList.add('kernel');
+        inGrid.appendChild(d);
+      }
+    }
+
+    // 输出
+    outGrid.style.gridTemplateColumns = 'repeat(' + o + ', 34px)';
+    outGrid.innerHTML = '';
+    for (var r2=0;r2<o;r2++){
+      for (var c2=0;c2<o;c2++){
+        var d2 = document.createElement('div');
+        d2.className = 'cell out' + (r2===pos.r && c2===pos.c ? ' on' : '');
+        (function(rr,cc){
+          d2.addEventListener('mouseenter', function(){ pos.r=rr; pos.c=cc; paint(); });
+        })(r2,c2);
+        outGrid.appendChild(d2);
+      }
+    }
+  }
+
+  // 只更新高亮，避免整表重建
+  function paint(){
+    var n=+N.value,p=+P.value,k=+K.value,s=+S.value,m=n+2*p;
+    var cells = inGrid.children;
+    for (var i=0;i<cells.length;i++){
+      var r = Math.floor(i/m), c = i%m;
+      var inKernel = (r>=pos.r*s && r<pos.r*s+k && c>=pos.c*s && c<pos.c*s+k);
+      cells[i].classList.toggle('kernel', inKernel);
+    }
+    var o = outSize(n,p,k,s), oc = outGrid.children;
+    for (var j=0;j<oc.length;j++){
+      var rr = Math.floor(j/o), cc = j%o;
+      oc[j].classList.toggle('on', rr===pos.r && cc===pos.c);
+    }
+  }
+
+  [N,P,K,S].forEach(function(el){
+    el.addEventListener('input', function(){ pos={r:0,c:0}; render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

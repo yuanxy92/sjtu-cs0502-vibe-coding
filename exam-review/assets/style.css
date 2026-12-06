@@ -394,3 +394,13 @@ footer {
     page-break-inside: avoid;
   }
 }
+
+/* ---------- 交互演示 iframe ---------- */
+iframe.demo {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  margin: 12px 0;
+}
