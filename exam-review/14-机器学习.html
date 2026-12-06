@@ -41,7 +41,7 @@
 <figure><img src="images/14/50-alt.jpg" alt="Softmax 把输出转成概率" loading="lazy"><figcaption>图：输出层的原始打分经 Softmax 变换为一组概率——右侧标注 Probabilities，各分量非负且合计为 1（课件 P50）</figcaption></figure>
 <blockquote class="formula"><span class="fl">公式</span>\(\operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}\)，各分量非负且合计为 1（课件 P45、P50）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：分类面越复杂，加深比加宽更有效——深层网络是级联的特征检测器。</p><ul class="subs"><li>例：784 维的字符图像分类，本质是在高维空间里找一个足够复杂的决策面。</li><li>分类面复杂时，增加隐藏层数往往比增加每层神经元数更有效，且完成同样任务所需神经元总数更少。</li><li>分工：底层神经元检测边、角这类局部模式，高层神经元把底层模式组合成更复杂的模板（课件 P47）。</li></ul></li></ul>
-<figure><img src="images/14/47-alt.jpg" alt="深层网络是级联的特征检测器" loading="lazy"><figcaption>图：MLP 网络结构，配文说明底层神经元检测「边、角」等局部特征，高层神经元是底层特征的组合模板（课件 P47）</figcaption></figure>
+<figure><img src="images/14/47-alt.jpg" alt="深层网络是级联的特征检测器" loading="lazy"><figcaption>图：MLP 做字符图像分类——右上在 784 维空间里找决策面；中部的深层网络把底层小块的局部特征逐层组合成高层模板（DIGIT OR NOT? 与数字 8）；页底写着「较深的网络可看作级联的特征检测器，完成同样任务所需神经元更少」（课件 P47）</figcaption></figure>
 <h2 id="sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：没有激活函数，多层网络会塌缩成一个线性分类器——这是「非线性」要单独记的原因。</p><ul class="subs"><li>推一遍就清楚：隐藏层 h = W₁x + b₁，输出 y = W₂h + b₂ = (W₂W₁)x + (W₂b₁ + b₂)，仍是一次式。</li><li>结论：层数再多，也只是把两个权重矩阵乘成一个，表达能力与单层线性分类器相同。</li><li>所以激活函数的作用是「在每层之间掰弯」：有了它，输出才可能是高次多项式，才学得动图像、语音这类非线性模式（课件 P43）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(y=W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)\) —— 全线性时多层等价于单层（课件 P43、P44）</blockquote>
