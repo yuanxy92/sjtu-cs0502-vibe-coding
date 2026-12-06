@@ -35,7 +35,7 @@
 <figure><img src="images/14/39-alt.jpg" alt="多条线性边界用 AND 组合" loading="lazy"><figcaption>图：把若干条线性边界围成一个多边形——输出层做 AND，要求这些边界同时满足，黄色区域才被触发（课件 P39）</figcaption></figure>
 <figure><img src="images/14/40-alt.jpg" alt="第三层用 OR 可拼任意边界" loading="lazy"><figcaption>图：第三层改用 OR，落在任一边界内即触发，于是能围出任意复杂的决策边界；页面上标为万能逼近（Universal approximation theorem）（课件 P40）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：前向传播就是逐层做「矩阵乘 + 加偏置 + 过激活」，一层算完再算下一层。</p><ul class="subs"><li>MLP 由输入层、若干隐藏层、激活函数 g 与输出层构成；维度上 W 为 [h×d]、x 为 [d×1]、b 为 [h×1]。</li><li>每个神经元先算 z_i = Σ_j W_ij·x_j + b_i，再过激活 a_i = g(z_i)；整层向量化写成一式 Z = W·A + b。</li><li>该层参数量 = h×d 个权重 + h 个偏置；偏置可学习，与单条输入无关；上一层的 a 就是下一层的 x。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span>\(z_i=\sum_j W_{ij}x_j+b_i,\quad a_i=g(z_i)\) —— 单个神经元；整层为 \(Z=W\cdot A+b\)（课件 P42）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(z_i=\sum_j W_{ij}x_j+b_i,\quad a_i=g(z_i)\)，整层为 \(Z=W\cdot A+b\)；该层参数量 \(\#\mathrm{params}=h\times d+h\)（课件 P42）</blockquote>
 <figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：输出层的激活要与任务匹配，选错就解释不了结果。</p><ul class="subs"><li>二分类：单个 Sigmoid 神经元，输出 (0,1) 的概率，&gt;0.5 判为正类。</li><li>多分类：K 个神经元接 Softmax，把打分转成和为 1 的概率分布。</li><li>回归：不加激活（或线性激活），直接输出连续值。</li></ul></li></ul>
 <figure><img src="images/14/50-alt.jpg" alt="Softmax 把输出转成概率" loading="lazy"><figcaption>图：输出层的原始打分经 Softmax 变换为一组概率——右侧标注 Probabilities，各分量非负且合计为 1（课件 P50）</figcaption></figure>
