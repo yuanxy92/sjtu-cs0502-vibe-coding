@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
 <div class="wrap">
 <h1>机器学习</h1>
-<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 72 条 · 公式 10 处 · 配图 18 张</p>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 72 条 · 公式 10 处 · 配图 20 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#sec-06-深度学习-CNN-与序列建模">06 深度学习：CNN 与序列建模</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 72 条 · 公式 10 处 · 配图 18 张</blockquote>
+<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 27 条 · 细节 72 条 · 公式 10 处 · 配图 20 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
 <h2 id="sec-01-基本概念与学习类型">01 基本概念与学习类型</h2>
@@ -70,8 +70,10 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：卷积输出尺寸由输入宽 W、核 F、步长 S、填充 P 四个量决定，一条通式通吃。</p><ul class="subs"><li>通式：输出边长 = ⌊(W − F + 2P) / S⌋ + 1，通道数等于卷积核个数。</li><li>例：32×32×3 输入、4×4 核、S=2、P=2 → ⌊(32−4+4)/2⌋+1 = 17，输出 17×17×16。</li><li>例：511×511 输入、3×3 核、S=2、无填充 → 255；再接 5×5、S=1 → 251（真题原题）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F+2P}{S}\right\rfloor+1\)，通道数等于卷积核个数（课件 P72）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：池化只降分辨率不改变通道，参数为 0，最常用 2×2、步长 2。</p><ul class="subs"><li>最大池化取窗口内最大值，保留最强响应（纹理）；平均池化取均值，保留整体背景。</li><li>输出尺寸同样用 ⌊(W − F)/S⌋ + 1：2×2 步长 2 时宽高减半，4×4 输入得 2×2 输出。</li><li>作用：减少计算量与参数、扩大后续卷积的感受野、对小幅平移更鲁棒。</li></ul></li></ul>
+<figure><img src="images/14/78-alt.jpg" alt="池化示意：最大池化与平均池化" loading="lazy"><figcaption>图：4×4 特征切片按 2×2、步长 2 切成四块——最大池化取每块最大值（留纹理），平均池化取每块均值（留背景），输出都是 2×2；左侧列出四条作用：增大感受野、抑制噪声降冗余、降低计算量、对位置变化更鲁棒（课件 P78）</figcaption></figure>
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F}{S}\right\rfloor+1\)，池化的 F 常取 2、S 常取 2（课件 P78）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：参数量按层算：卷积看核，全连接看输入输出维度，池化恒为 0。</p><ul class="subs"><li>卷积层：<code>(k×k×c_in + 1) × c_out</code>，+1 是该输出通道的偏置。</li><li>全连接层：<code>in × out + out</code>，同样每个输出神经元带一个偏置。</li><li>池化层：0 个参数，只做取最大/取平均。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：LeNet 由卷积层、池化层、全连接层堆叠，用于手写数字识别。</p><ul class="subs"><li>尺寸链 32×32×1→28×28×6→14×14×6→10×10×16→5×5×16→120→84→10，卷积用 W−K+1、池化用 W/2（课件 P81–P87）。</li><li>参数按上式逐层算：卷积 156、2416，池化 0，全连接 48120、10164、850（课件 P81–P87）。</li></ul></li></ul>
+<figure><img src="images/14/80-alt.jpg" alt="LeNet 的整体结构" loading="lazy"><figcaption>图：LeNet 的整体结构——输入图像 → 卷积层 → 池化层 → 卷积层 → 池化层 → 全连接层 → 输出，1989 年提出，用于手写数字识别（课件 P80）</figcaption></figure>
 <figure><img src="images/14/cnn-explainer.jpg" alt="CNN 逐层可视化" loading="lazy"><figcaption>图：课程版 CNN Explainer 的实际界面——咖啡杯图片从 input(64,64,3) 依次过 conv_1_1(62,62,10)、conv_1_2 + max_pool_1(30,30,10)、conv_2_1(28,28,10)、conv_2_2 + max_pool_2(13,13,10) 到 output(10 类)；每列小图是同一层的 10 个通道，右侧连线粗细即各类得分，espresso 最高（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/cnn-explainer/index.html">打开 CNN Explainer</a>）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：序列建模用 RNN 与 Transformer：RNN 按输入输出分五种。</p><ul class="subs"><li>一到一、一到多（图像命名）、多到一（情感分类）、多到多（翻译、帧级视频分类）（课件 P90）。</li><li>Transformer 三机制：自注意力直接关注各位置、多头学多个子空间、位置编码补次序（课件 P91）。</li></ul></li></ul>
 <figure><img src="images/14/90-alt.jpg" alt="RNN五种结构" loading="lazy"><figcaption>图：RNN 按输入输出类型的五种划分，并标注图像命名、情感分类、机器翻译等场景（课件 P90）</figcaption></figure>
