@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>数据挖掘</span></div>
 <div class="wrap">
 <h1>数据挖掘</h1>
-<p class="meta">Slide13-DataMining-2026.pdf（104 页） | 重点 20 条 · 细节 67 条 · 公式 6 处 · 配图 18 张</p>
+<p class="meta">Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 72 条 · 公式 6 处 · 配图 18 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-概念-过程与数据类型">01 概念、过程与数据类型</a></li><li><a href="#sec-02-数据准备-预处理与四大任务">02 数据准备：预处理与四大任务</a></li><li><a href="#sec-03-关联模式挖掘">03 关联模式挖掘</a></li><li><a href="#sec-04-聚类">04 聚类</a></li><li><a href="#sec-05-分类">05 分类</a></li><li><a href="#sec-06-参数速查">06 参数速查</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide13-DataMining-2026.pdf（104 页） | 重点 20 条 · 细节 67 条 · 公式 4 处 · 配图 18 张</blockquote>
+<blockquote>源课件：Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 72 条 · 公式 6 处 · 配图 18 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>流程：收集 → 预处理 → 分析算法 → 洞察，前两段可被反馈退回。</li><li>关联：minsup 筛频繁项集、minconf 筛规则，Apriori 靠向下闭包剪枝。</li><li>聚类：K-Means 要先给 K，层次靠距离/簇数阈值停，DBSCAN 靠 Eps 与 τ。</li><li>分类：决策树看划分准则（错误率、基尼）与三个停止条件，K-NN 看 k 与投票。</li></ul>
 <h2 id="sec-01-概念-过程与数据类型">01 概念、过程与数据类型</h2>
@@ -34,6 +34,8 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：Apriori 从 k=1 逐层扩展，用向下闭包剪枝，避免穷举 2^|U|−1 个候选子集。</p><ul class="subs"><li>流程：① k=1 扫库数支持度 ② 筛掉小于 minsup 的项集 ③ 该项集不频繁，则它的全部超集直接剪掉、不再计数 ④ 否则 k=k+1，重复 ①–③。</li><li>剪枝为什么对：频繁项集的任意子集必频繁（支持度单调性），所以子集不频繁时，往上扩展毫无意义。</li><li>复杂度看数据：项数 |U| 决定搜索空间、事务数决定每次计数开销；minsup 越小，候选集越大，这是 Apriori 的主要瓶颈。</li><li>输出：先得频繁项集，再按 minconf 生成并保留强规则。</li></ul></li></ul>
 <figure><img src="images/11/34-alt.jpg" alt="Apriori 剪枝" loading="lazy"><figcaption>图：AB 判为非频繁后，包含 AB 的全部超集被剪掉（课件 P34） <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/association-lab/index.html">点击打开关联规则实验室</a></figcaption></figure>
 <figure><img src="images/11/39-alt.jpg" alt="Apriori 完整流程与枚举树" loading="lazy"><figcaption>图：minsup=0.3 的完整流程——4 条事务扫三遍：C1 里 D 只出现 1 次被剪，L1 剩 A、B、C、E；C2 里 (A,B)、(A,E) 只 1 次被剪，L2 剩 (A,C)、(B,C)、(B,E)、(C,E)；由 L2 得 C3 只有 (B,C,E)，支持度 2 进入 L3；右侧枚举树中红色节点即被剪掉的项集（课件 P39）</figcaption></figure>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：一道大题只有五步，按表走完就是满分结构。</p><ul class="subs"><li>① 数支持计数：扫一遍表，数每个单项出现几次，低于 minsup×|T| 的直接淘汰。</li><li>② 组候选：剩下的单项两两组合，逐个数；只要组合里有被淘汰的项就直接跳过——这就是剪枝。</li><li>③ 逐层往上：反复组合到没有新频繁集为止；最大的那几个就是最大频繁项集，它们的子集全部频繁。</li><li>④ 拆规则：对每个 X⇒Y 算 conf = sup(X∪Y) / sup(X)，≥ minconf 才算强规则。</li><li>⑤ 换方向再算：sup 相同、conf 不同；题目问「该给哪对商品做捆绑」，就是选 conf 大的那个方向。</li></ul></li></ul>
+<blockquote>例（2024 真题，5 条事务，minsup=0.5 即至少 3 条，minconf=0.7）：单项计数 Bread 3、Butter 2、Milk 5、Cheese 2、Eggs 3、Yogurt 2，频繁 1-项只剩 Bread、Milk、Eggs；两两组合得 {Bread,Milk}=3、{Milk,Eggs}=3，{Bread,Eggs}=1 被剪；三项组合都是 1，故最大频繁项集就是这两个 2-项集。规则：Bread⇒Milk 的 conf=3/3=1.0 成立，Milk⇒Bread 只有 3/5=0.6 不成立；同理 Eggs⇒Milk 成立、Milk⇒Eggs 不成立。（课件 P28–P30）</blockquote>
 <p class="warn">⚠ 注意：支持度对称只看共现，置信度有方向——X⇒Y 与 Y⇒X 一般不相等。</p>
 <h2 id="sec-04-聚类">04 聚类</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：聚类把样本划成通常不相交的簇，类内相似度高、类间低，可用于汇总与客户分类。</p><ul class="subs"><li>三路线：划分（先给簇数或中心再迭代，K-Means、K-Medoids、K-Modes）、层次（凝聚自底向上合并、分裂自顶向下递归）、密度（以密集区为构建块，DBSCAN）。</li></ul></li></ul>
