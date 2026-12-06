@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
 <div class="wrap">
 <h1>机器学习</h1>
-<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 98 条 · 公式 14 处 · 配图 24 张</p>
+<p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 98 条 · 公式 14 处 · 配图 26 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#sec-06-卷积网络-CNN">06 卷积网络（CNN）</a></li><li><a href="#sec-07-循环网络与-Transformer">07 循环网络与 Transformer</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 99 条 · 公式 14 处 · 配图 24 张</blockquote>
+<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 98 条 · 公式 14 处 · 配图 26 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
 <h2 id="sec-01-基本概念与学习类型">01 基本概念与学习类型</h2>
@@ -78,6 +78,7 @@
 <h2 id="sec-07-循环网络与-Transformer">07 循环网络与 Transformer</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：RNN 靠一个状态变量把历史带进当前计算：h_t 由「当前输入 + 上一时刻状态」共同算出。</p><ul class="subs"><li>公式：h_t = g(x_t W_x + h_{t−1} W_h)，y_t = h_t W_y；W_x、W_h、W_y 在每个时刻完全复用。</li><li>输入 x_t 是「一个时刻的向量」：做文本时是一个词向量，做语音时是一帧声学特征；h_t 的维度固定，不随序列变长。</li><li>对比 MLP：MLP 的 h 只看当前 x，同样输入永远同样输出；RNN 的 h 还看历史，故能记住前文。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(h_t=g\left(x_tW_x+h_{t-1}W_h+b_h\right),\quad y_t=h_tW_y+b_y\) —— 同一组 W 与 b 在每个时间步复用（课件 P95、P96）</blockquote>
+<figure><img src="images/14/95-alt.jpg" alt="RNN 的折叠结构" loading="lazy"><figcaption>图：RNN 的折叠结构——输入层 x_t 进隐藏层，隐藏层的自环把上一时刻的 h_{t−1} 带回来一起算 h_t，再到输出层得 y_t；右侧列出 W_x、W_h、W_y 与各变量的含义（课件 P95）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：三层的结构与维度决定了参数量——参数只跟维度有关，与序列多长无关。</p><ul class="subs"><li>输入 x_t ∈ ℝ^d、隐藏 h_t ∈ ℝ^m、输出 y_t ∈ ℝ^k；对应 W_x ∈ ℝ^{d×m}、W_h ∈ ℝ^{m×m}、W_y ∈ ℝ^{m×k}。</li><li>参数量 = d·m + m·m + m·k（再加偏置 b_h、b_y 各 m、k 个），一次性算好，在 t=0…T 全部共用。</li><li>例：d=100、m=64、k=10 时，参数约 100×64 + 64×64 + 64×10 = 11,136 个，序列 10 步还是 1000 步都是这个数。</li></ul></li></ul>
 <figure><img src="images/14/96-alt.jpg" alt="RNN 按时间展开" loading="lazy"><figcaption>图：RNN 按时间展开成一条链——x₀…x_t 逐时刻输入，h_t 由当前输入与上一时刻 h_{t−1} 共同算出，y_t 再由 h_t 得到；横向每一列共用同一组权重（课件 P96）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：展开后是一条链，长度随序列走——这是它能处理序列的原因，也是它慢的原因。</p><ul class="subs"><li>好处：参数不随序列长度增长，100 个词和 10 个词用的是同一组权重。</li><li>代价：必须按顺序一个时刻一个时刻算，前后有依赖，无法像 CNN 那样整段并行。</li><li>隐患：误差要沿这条链一路回传，链一长梯度就连乘到接近 0，前面的信息等于没记住——这就是 LSTM 要解决的问题。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：按「输入几个、输出几个」分五种，每种对应一类真实任务。</p><ul class="subs"><li>一到一：一个输入出一个结果，如单张图片判「猫 / 狗」。</li><li>一到多：一个输入展开成一串输出，如<strong>图像命名</strong>——输入一张「狗在草地上跑」的照片，输出「a dog running on the grass」。</li><li>多到一：一串输入压成一个判断，如<strong>情感分类</strong>——输入影评「剧情拖沓，但演员很棒」，输出「正面 / 负面」。</li><li>多到多（等长）：输入输出逐帧对齐，如<strong>语音识别</strong>——每帧声学特征 x_t 出一个字 y_t，h_t 既看 x_t 也看 h_{t−1}。</li><li>多到多（不等长）：先编码整句再解码，如<strong>机器翻译</strong>——「我喜欢吃苹果」→「I like eating apples」。</li></ul></li></ul>
@@ -91,6 +92,7 @@
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V\) —— 缩放点积注意力（课件 P118）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{MultiHead}=\mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^{O}\)，其中 \(\mathrm{head}_i=\mathrm{Attention}(QW_i^{Q},KW_i^{K},VW_i^{V})\)（课件 P118）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(PE_{(pos,2i)}=\sin\!\left(\frac{pos}{10000^{2i/d}}\right)\)，\(PE_{(pos,2i+1)}=\cos\!\left(\frac{pos}{10000^{2i/d}}\right)\) —— 位置编码（课件 P118）</blockquote>
+<figure><img src="images/14/120-alt.jpg" alt="Transformer 解码器与自注意力计算" loading="lazy"><figcaption>图：Transformer 解码器一层与自注意力的算法——输入序列经 embedding 得到 X，分别投影出 Q、K、V，算权重后对 V 加权；左侧是 Decoder layer l 的整体数据流（课件 P120）</figcaption></figure>
 <h2 id="sec-易错速查">易错速查</h2>
 <ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>RNN 的参数不随序列长度增长，但计算必须串行。</li><li>LSTM 治的是梯度消失导致的长距离遗忘，不是参数量太大。</li><li>自注意力本身不分先后，必须靠位置编码补次序。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li></ul>
 <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
