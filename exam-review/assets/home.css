@@ -52,9 +52,8 @@ img { display: block; max-width: 100%; }
 .stat span { font-size: .85rem; color: var(--muted); letter-spacing: .02em; }
 
 /* sections */
-.sec { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 30px 0 6px;
-  border-top: 1px solid var(--line); }
-.sec:first-of-type { border-top: 0; padding-top: 10px; }
+.sec { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 30px 0 6px; }
+.sec:first-of-type { padding-top: 10px; }
 .sec-h { display: flex; align-items: baseline; gap: 14px; margin: 26px 0 18px; }
 .sec-h h2 { margin: 0; color: var(--teal); font-size: 1.42rem; font-weight: 800; letter-spacing: -.005em; }
 .sec-h span { font-size: .88rem; color: var(--muted); }
