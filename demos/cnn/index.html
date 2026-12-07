@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNN 可视化 · 卷积与池化</title>
+<style>
+  :root{
+    --teal:#116a72; --ink:#172033; --muted:#5b6b7c; --line:#dde6ee; --mist:#f7fafc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,rgba(239,245,249,.92) 0,transparent 520px),#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 26px 56px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    height:58px;border-bottom:1px solid rgba(216,226,234,.8);margin-bottom:34px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;
+    background:var(--teal);color:#fff;font:700 12px/1 ui-monospace,Menlo,monospace}
+  .top .r{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+  .top a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(17,106,114,.3)}
+  .top a:hover{border-bottom-color:var(--teal)}
+
+  .eyebrow{font:700 11.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--teal);
+    text-transform:uppercase;margin:0 0 12px}
+  h1{font-size:clamp(28px,3.4vw,42px);line-height:1.16;letter-spacing:-.025em;margin:0 0 12px}
+  .lede{color:var(--muted);max-width:70ch;margin:0 0 30px;font-size:15.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#fff;
+    padding:22px 22px 18px;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+  .card:hover{transform:translateY(-2px);border-color:rgba(17,106,114,.45);
+    box-shadow:0 16px 34px rgba(23,32,51,.10)}
+  .card .kicker{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8b98a7;margin-bottom:10px}
+  .card h2{font-size:20px;margin:0 0 8px;letter-spacing:-.01em}
+  .card p{margin:0 0 16px;color:var(--muted);font-size:14px;line-height:1.7}
+  .card ul{margin:0 0 18px;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.75}
+  .card .go{margin-top:auto;font-weight:600;color:var(--teal);font-size:14px}
+  .card .go span{transition:margin-left .16s ease;display:inline-block}
+  .card:hover .go span{margin-left:5px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><span class="mark">CS</span> CNN 可视化</div>
+    <div class="r">
+      <a href="../../">← 返回课程主页</a>
+      <span>CS0502 计算机科学导论 · 2026 Fall</span>
+    </div>
+  </div>
+
+  <p class="eyebrow">Interactive demos</p>
+  <h1>卷积与池化，动手看一遍</h1>
+  <p class="lede">
+    两个单页交互演示，配合第 14 讲「机器学习」的卷积网络部分使用。
+    不用装环境，点开就能改参数，每一步的数值都摊开在页面上。
+  </p>
+
+  <div class="cards">
+    <a class="card" href="cnn-conv-visualizer.html">
+      <div class="kicker">CONVOLUTION</div>
+      <h2>卷积：每一格是怎么算出来的</h2>
+      <p>悬停任意输出格，照片上框出它盖住的感受野，右侧按通道列出 27 项乘积，再一步步加到偏置。</p>
+      <ul>
+        <li>三通道输入、可调 K / S / P / C<sub>out</sub></li>
+        <li>每个通道可单独选核：垂直、水平、拉普拉斯、锐化、高斯、浮雕…</li>
+        <li>偏置 b 可直接改，用来演示“整体抬升”的效果</li>
+        <li>点击钉住、逐格播放，适合课堂投屏</li>
+      </ul>
+      <div class="go">打开卷积演示 <span>→</span></div>
+    </a>
+
+    <a class="card" href="cnn-pooling-visualizer.html">
+      <div class="kicker">POOLING</div>
+      <h2>池化：一个窗口压成一个数</h2>
+      <p>输入切成窗口，每个窗口取最大值或平均值。悬停输出格，左边框出窗口，下方写出完整算式。</p>
+      <ul>
+        <li>最大池化 / 平均池化一键切换</li>
+        <li>窗口 2–4、步长 1–3，可看重叠与不重叠两种情形</li>
+        <li>实时给出 <code>O = ⌊(N−F)/S⌋+1</code> 与参数量 0</li>
+        <li>钉住某个窗口，改参数后对照它怎么变</li>
+      </ul>
+      <div class="go">打开池化演示 <span>→</span></div>
+    </a>
+  </div>
+
+  <footer>
+    卷积页用一张 32×32 的猫脸照片做输入，计算直接用 RGB 原值（0–255）；池化页用 0–9 的整数网格，便于手算。
+    两页都支持点击输出格钉住当前计算。建议用 Chrome / Safari 全屏投屏。
+  </footer>
+</div>
+</body>
+</html>

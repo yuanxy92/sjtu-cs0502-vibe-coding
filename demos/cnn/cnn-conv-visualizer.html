@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNN 卷积可视化 · 每一格是怎么算出来的</title>
+<style>
+  :root{
+    --teal:#116a72; --ink:#172033; --muted:#5b6b7c; --line:#dde6ee; --mist:#f7fafc;
+    --red:#b23b3b; --green:#2f7d4f;
+    --px:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,rgba(239,245,249,.92) 0,transparent 520px),#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1420px;margin:0 auto;padding:0 26px 44px}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    height:58px;border-bottom:1px solid rgba(216,226,234,.8);margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+  .mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;
+    background:var(--teal);color:#fff;font:700 12px/1 ui-monospace,Menlo,monospace}
+  .top .sub{color:var(--muted);font-size:13px}
+
+  h1{font-size:clamp(22px,2.1vw,27px);line-height:1.2;letter-spacing:-.02em;margin:0 0 6px}
+  .lede{color:var(--muted);max-width:96ch;margin:0 0 12px;font-size:14.5px}
+  .lede kbd,.tips kbd{font:600 11px/1 ui-monospace,Menlo,monospace;background:#fff;border:1px solid var(--line);
+    border-bottom-width:2px;border-radius:4px;padding:2px 5px;color:#3d4b5c;white-space:nowrap}
+  .tips{margin:-4px 0 14px;font-size:13px;color:var(--muted)}
+
+  .controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;
+    padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:18px}
+  .ctl{display:flex;flex-direction:column;gap:4px;min-width:96px;max-width:140px}
+  .ctl-preset{max-width:236px}
+  .ctl label{font-size:12.5px;color:var(--muted)}
+  .ctl label b{color:var(--ink);font-weight:600}
+  .ctl input[type=range]{width:100%;accent-color:var(--teal);margin:0}
+  .ctl .val{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--teal)}
+  .ctl select{font:500 12.5px/1.2 inherit;padding:6px 8px;border:1px solid var(--line);
+    border-radius:6px;background:#fff;color:var(--ink);max-width:236px}
+  .btns{display:flex;gap:8px;margin-left:auto}
+  button{font:600 13px/1 inherit;padding:9px 13px;border-radius:7px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);cursor:pointer}
+  button:hover{background:var(--mist)}
+  button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  button.primary:hover{background:#243349}
+
+  .board{display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;gap:18px;align-items:flex-start}
+  .col-head{display:flex;align-items:baseline;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+  .col-head h2{font-size:14.5px;margin:0;letter-spacing:.02em}
+  .col-head .shape{font:600 11px/1 ui-monospace,Menlo,monospace;color:var(--muted);
+    background:var(--mist);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+  .col-head .tip{font-size:11.5px;color:#93a0ae}
+
+  /* 输入照片 / 输出热力图 */
+  .grid-px{display:grid;grid-template-columns:repeat(32,var(--px));gap:0;
+    border:1px solid rgba(23,32,51,.12);border-radius:4px;overflow:hidden;background:#fff}
+  .px{width:var(--px);height:var(--px)}
+  .px.hl{box-shadow:inset 0 0 0 1px #fff, 0 0 0 1px var(--teal);z-index:2;position:relative}
+  .px.out{cursor:crosshair}
+  .px.out.active{box-shadow:inset 0 0 0 1px #fff, 0 0 0 2px var(--teal), 0 0 0 4px rgba(17,106,114,.20);z-index:5;position:relative}
+  .px.out.frozen{opacity:.5}
+  .photo-wrap{padding:6px;background:#eef2f6;border:1px solid var(--line);border-radius:9px;display:inline-block}
+  .cbar{display:flex;align-items:center;gap:7px;margin-top:7px;
+    font:600 10.5px/1 ui-monospace,Menlo,monospace;color:#7b8898}
+  .cbar .g{width:288px;height:9px;border:1px solid rgba(23,32,51,.14);border-radius:2px;
+    background:linear-gradient(90deg,rgba(178,59,59,.9) 0%,#fff 50%,rgba(47,125,79,.9) 100%)}
+  .cap{font-size:12px;color:#8a97a6;margin-top:5px;max-width:290px;line-height:1.45}
+
+  /* 感受野数值 */
+  .patch{display:flex;gap:12px}
+  .patch-ch{text-align:center}
+  .patch-ch .cl{font:600 11px/1 ui-monospace,Menlo,monospace;color:#8b98a7;margin-bottom:5px}
+  .grid-k{display:grid;gap:3px}
+  .pc{width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    font:700 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1f3047;
+    border:1px solid rgba(23,32,51,.1);border-radius:4px;background:#fff}
+  .patch-sub{font:600 12px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);margin-top:7px}
+
+  /* 滤波器 */
+  .fcard{border:1px solid var(--line);border-radius:9px;padding:7px 8px 8px;background:#fff;
+    width:auto;min-width:134px}
+  .fcard.on{border-color:rgba(178,59,59,.55);box-shadow:0 0 0 3px rgba(178,59,59,.08)}
+  .fcard .fh{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+  .fcard .fh b{font:700 11px/1 ui-monospace,Menlo,monospace;color:var(--red)}
+  .fcard .fmeta{display:flex;align-items:center;gap:4px;margin:-1px 0 6px;
+    font:600 10.5px/1 ui-monospace,Menlo,monospace;color:var(--muted)}
+  .fcard .fmeta input{width:46px;font:600 11px/1 ui-monospace,Menlo,monospace;padding:2px 3px;
+    border:1px solid var(--line);border-radius:4px;text-align:right;background:#fff;color:var(--ink)}
+  .fcard .fmeta .sc{color:#a3aeba;font-weight:500}
+  .krow2{display:flex;align-items:center;gap:5px;margin:1px 0 3px}
+  .krow2 span{font:600 10.5px/1 ui-monospace,Menlo,monospace;color:#8b98a7;width:15px}
+  .krow2 select{font:500 10.5px/1.15 inherit;padding:2px 2px;border:1px solid var(--line);
+    border-radius:4px;background:#fff;color:#3d4b5c;max-width:96px}
+  .fhint{margin-top:9px;font-size:11.5px;line-height:1.65;color:#93a1b1;max-width:330px}
+  .kn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    font:700 13px/1 ui-monospace,Menlo,monospace;border:1px solid rgba(23,32,51,.08);border-radius:3px;background:#fff}
+  .kn.hl{outline:2px solid var(--red);outline-offset:-1px}
+
+  /* 计算面板 */
+  .calc{margin-top:0;flex:1 1 480px;min-width:420px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .calc-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 16px;
+    border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfdfe,#f7fafc)}
+  .calc-h h3{margin:0;font-size:14.5px}
+  .calc-h .where{font:700 13px/1 ui-monospace,Menlo,monospace;color:var(--red)}
+  .calc-h .pin{font-size:11.5px;color:#93a0ae;margin-left:auto}
+  .calc-h .pin.on{color:var(--teal);font-weight:600}
+  .calc-b{padding:12px 16px 14px}
+  .sym{font:500 14px/1.8 ui-monospace,Menlo,monospace;color:#40506a;background:var(--mist);
+    border:1px dashed var(--line);border-radius:8px;padding:8px 11px;margin:0 0 10px}
+  .cline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;
+    padding:6px 0;border-bottom:1px dotted #eef2f6}
+  .cline .ctag{font:700 11px/1.6 ui-monospace,Menlo,monospace;color:#fff;border-radius:4px;padding:1px 6px;margin-top:2px}
+  .cline .ctag.c0{background:#2b5c9e} .cline .ctag.c1{background:#6b4fa0} .cline .ctag.c2{background:#0f7b6c}
+  .cline .expr{font:500 14px/1.95 ui-monospace,SFMono-Regular,Menlo,monospace;color:#2e3d50;word-break:break-word}
+  .cline .eq{font-weight:700;color:#111c2c;margin-left:6px;white-space:nowrap}
+  .total{margin-top:10px;padding:10px 12px;border-radius:9px;background:#fbf7f7;border:1px solid #f0dede;
+    font:600 14px/1.7 ui-monospace,Menlo,monospace;color:#5c2b2b}
+  .total b{font-size:18px;color:var(--red)}
+  .cnote{font-size:12.5px;color:#8a6d1f;background:#fffaf0;border:1px solid #f0e4c4;
+    border-radius:6px;padding:6px 10px;margin:0 0 8px}
+  .empty{color:#8a97a6;font-size:14px}
+
+  .formulas{margin-top:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+  .fbox{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff}
+  .fbox h4{margin:0 0 6px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .fbox .f{font:500 13.5px/1.9 ui-monospace,Menlo,monospace;color:#22324a}
+  .fbox .num{font:700 15px/1.6 ui-monospace,Menlo,monospace;color:var(--teal);margin-top:3px}
+  .fbox .note{font-size:12px;color:#8a97a6;margin-top:4px;line-height:1.5}
+  sub,sup{font-size:.72em}
+  .warn{margin-top:10px;padding:8px 12px;border-radius:8px;background:#fff8e6;border:1px solid #f0e0b8;
+    color:#7a5a12;font-size:13px}
+  footer{margin-top:22px;color:#93a0ae;font-size:12px}
+
+  @media (max-width:1180px){
+    .board{gap:14px}
+    .grid-px{grid-template-columns:repeat(32,9px)}
+    .px{width:9px;height:9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><span class="mark">CS</span> 卷积可视化</div>
+    <div class="sub"><a href="cnn-pooling-visualizer.html" style="color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(17,106,114,.3)">池化演示 →</a>
+      <span style="margin-left:14px">CS0502 计算机科学导论 · 2026 Fall</span></div>
+  </div>
+
+  <h1>一次卷积，到底在算什么</h1>
+  <p class="lede">悬停右边任一输出格：照片上白框标出它盖住的 3×3，中间列出这 27 个数与对应权重，下方把乘积、通道小计、偏置一步步算完。</p>
+  <p class="tips"><kbd>点击输出格</kbd> 可钉住 · <kbd>点击像素</kbd> 可把该像素亮度 +1</p>
+
+  <section class="controls">
+    <div class="ctl ctl-preset">
+      <label>讲解场景</label>
+      <select id="preset">
+        <option value="basic">默认：三通道 + 2 滤波器</option>
+        <option value="single">单通道（灰度，便于手算）</option>
+        <option value="stride">步长 2、不填充</option>
+        <option value="big">5×5 大核 + 填充 2</option>
+      </select>
+    </div>
+    <div class="ctl">
+      <label>输入通道 <b>C<sub>in</sub></b></label>
+      <input type="range" id="cC" min="1" max="3" step="1" value="3">
+      <span class="val" id="vC">3</span>
+    </div>
+    <div class="ctl">
+      <label>卷积核 <b>K</b></label>
+      <input type="range" id="cK" min="2" max="5" step="1" value="3">
+      <span class="val" id="vK">3 × 3</span>
+    </div>
+    <div class="ctl">
+      <label>步长 <b>S</b></label>
+      <input type="range" id="cS" min="1" max="3" step="1" value="1">
+      <span class="val" id="vS">1</span>
+    </div>
+    <div class="ctl">
+      <label>填充 <b>P</b></label>
+      <input type="range" id="cP" min="0" max="2" step="1" value="1">
+      <span class="val" id="vP">1</span>
+    </div>
+    <div class="ctl">
+      <label>滤波器个数 <b>C<sub>out</sub></b></label>
+      <input type="range" id="cF" min="1" max="4" step="1" value="2">
+      <span class="val" id="vF">2</span>
+    </div>
+    <div class="btns">
+      <button id="btnShuffle">重掷卷积核</button>
+      <button id="btnPlay" class="primary">逐格播放</button>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="row">
+      <div class="col">
+        <div class="col-head"><h2>输入图像</h2><span class="shape" id="shapeIn">32×32×3</span></div>
+        <div class="photo-wrap"><div class="grid-px" id="photoHost"></div></div>
+        <div class="cap" id="capIn">32×32 猫脸照片（RGB 原值参与计算）</div>
+      </div>
+
+      <div class="col">
+        <div class="col-head"><h2>感受野</h2><span class="shape" id="shapePatch">3×3×3</span></div>
+        <div class="patch" id="patchHost"></div>
+        <div class="patch-sub" id="patchWhere"></div>
+      </div>
+
+      <div class="col">
+        <div class="col-head"><h2>滤波器</h2><span class="shape" id="shapeW">3×3×3</span></div>
+        <div id="filterHost" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <div class="fhint">边缘类零和核的偏置按定义就是 0；换成「锐化 / 浮雕 / 提亮 / 压暗」，或直接在 b 框里改，就能看到非零偏置。</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <div class="col-head"><h2>输出特征图</h2><span class="shape" id="shapeOut">32×32×2</span></div>
+        <div id="outHost" style="display:flex;gap:14px;align-items:flex-start"></div>
+        <div class="cbar">
+          <span id="cbNeg">−400</span>
+          <div class="g"></div>
+          <span id="cbPos">+400</span>
+        </div>
+        <div class="cap">红 = 负响应，绿 = 正响应，白 = 0；按 97% 分位归一化，超出即满色</div>
+      </div>
+
+      <section class="calc" id="calc"></section>
+    </div>
+  </section>
+
+  <section class="formulas">
+    <div class="fbox">
+      <h4>通式</h4>
+      <div class="f">o<sub>i,j,f</sub> = Σ<sub>c</sub> Σ<sub>u,v</sub> x<sub>i·S+u−P, j·S+v−P, c</sub> · w<sub>u,v,c,f</sub> + b<sub>f</sub></div>
+      <div class="note">深度学习里的“卷积”实际是互相关：核不翻转，逐元素相乘再求和；越界取 0。</div>
+    </div>
+    <div class="fbox">
+      <h4>输出尺寸</h4>
+      <div class="f">H = ⌊(N + 2P − K) / S⌋ + 1</div>
+      <div class="num" id="numSize">32 = ⌊(32+2−3)/1⌋+1</div>
+      <div class="note">通道数只由滤波器个数决定。</div>
+    </div>
+    <div class="fbox">
+      <h4>参数量</h4>
+      <div class="f">#params = (K × K × C<sub>in</sub> + 1) × C<sub>out</sub></div>
+      <div class="num" id="numParam">56</div>
+      <div class="note">+1 是偏置；池化层为 0。</div>
+    </div>
+  </section>
+
+  <div id="warnHost"></div>
+  <footer>输入为 32×32 的猫脸照片，卷积直接用 RGB 原值（0–255）。每个通道可单独选核；b 是偏置，可手动改。</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const st = { N:32, C:3, K:3, S:1, P:1, F:2, seed:0, active:null, pinned:null, timer:null, bias:null };
+
+  const PHOTO = [
+    [[91,104,40],[92,120,27],[102,129,28],[108,124,39],[131,145,77],[121,148,70],[117,143,66],[131,164,78],[149,183,89],[112,140,59],[114,134,53],[129,158,67],[108,116,44],[106,122,46],[105,109,50],[108,105,42],[118,132,63],[117,131,74],[110,111,44],[152,166,91],[104,109,64],[103,115,58],[116,139,66],[113,112,58],[100,95,60],[98,105,59],[132,127,83],[118,138,87],[95,118,59],[102,116,54],[112,114,62],[106,100,67]],
+    [[93,110,33],[101,121,38],[120,151,69],[110,123,57],[123,146,57],[104,127,30],[129,150,72],[149,157,99],[144,153,82],[116,144,48],[109,121,48],[122,142,45],[125,149,75],[117,139,56],[106,118,35],[97,98,36],[116,131,54],[119,139,63],[124,139,65],[145,163,84],[131,147,82],[123,132,67],[110,116,61],[85,85,45],[105,108,67],[131,122,90],[140,131,94],[116,136,52],[91,116,40],[112,125,59],[110,118,67],[103,123,63]],
+    [[94,121,41],[104,133,56],[118,147,67],[114,126,63],[122,144,66],[107,127,37],[129,127,77],[130,109,96],[151,134,120],[161,158,113],[125,148,80],[100,110,43],[120,138,56],[117,135,68],[114,133,62],[107,121,57],[115,131,49],[111,134,37],[115,148,66],[125,158,59],[124,135,72],[127,144,78],[111,121,59],[111,120,61],[138,119,86],[158,139,121],[145,125,106],[134,136,85],[117,135,61],[134,141,82],[107,107,75],[109,123,79]],
+    [[109,135,57],[111,138,49],[118,145,56],[128,155,65],[108,119,47],[120,127,71],[123,119,83],[118,100,81],[141,134,120],[149,132,123],[153,143,110],[107,114,57],[118,121,66],[116,125,61],[130,151,73],[122,150,72],[117,145,63],[131,164,55],[121,159,54],[131,167,63],[133,159,69],[127,152,67],[114,132,68],[127,109,80],[161,147,135],[164,156,146],[135,109,88],[131,128,82],[116,141,46],[116,137,57],[98,115,67],[93,88,72]],
+    [[134,166,72],[129,157,37],[122,149,38],[120,147,57],[106,124,37],[112,126,52],[123,119,81],[105,86,71],[128,122,115],[167,166,162],[141,128,121],[145,130,99],[117,111,75],[118,117,84],[120,124,87],[114,121,87],[118,125,95],[113,122,93],[102,110,88],[98,102,94],[118,122,101],[117,121,79],[122,112,76],[134,115,101],[185,181,177],[161,154,150],[126,96,80],[128,133,67],[108,146,47],[108,145,51],[85,95,47],[92,84,69]],
+    [[126,152,76],[108,132,15],[122,149,38],[116,141,66],[104,130,57],[105,125,38],[128,123,79],[107,85,68],[106,97,92],[145,141,140],[151,147,144],[129,115,106],[144,123,104],[98,89,91],[81,81,96],[76,74,89],[82,78,91],[68,64,76],[60,58,71],[72,70,83],[86,79,84],[110,92,80],[116,98,86],[158,150,143],[154,148,145],[125,109,100],[137,104,84],[125,135,67],[110,145,49],[135,155,86],[108,99,85],[91,77,70]],
+    [[104,131,52],[115,132,45],[134,159,75],[112,136,40],[85,104,19],[111,136,39],[116,125,65],[122,98,85],[95,78,68],[107,98,96],[139,133,130],[124,117,112],[134,116,100],[119,101,83],[71,64,61],[57,56,62],[61,59,64],[63,61,67],[59,58,65],[68,60,56],[93,79,62],[111,94,76],[131,118,105],[165,157,148],[142,130,124],[116,87,70],[156,121,99],[118,133,49],[102,132,34],[131,139,77],[128,119,93],[90,92,66]],
+    [[107,129,47],[121,141,62],[135,164,88],[108,138,50],[100,119,46],[95,119,41],[92,98,44],[122,104,90],[100,84,78],[116,106,99],[138,130,121],[112,100,87],[97,80,61],[99,82,63],[65,52,41],[57,51,50],[55,49,49],[58,52,53],[63,58,59],[66,54,43],[89,72,54],[103,83,62],[128,109,89],[156,141,123],[148,132,118],[131,106,95],[159,130,108],[116,133,61],[105,136,45],[107,133,28],[109,130,61],[117,128,87]],
+    [[108,136,54],[122,151,61],[111,141,49],[120,145,76],[114,135,67],[101,95,46],[91,86,60],[125,106,84],[94,71,57],[88,75,66],[113,101,89],[92,78,63],[88,73,54],[68,56,43],[61,50,40],[66,58,51],[37,31,29],[50,43,40],[68,60,55],[74,63,52],[76,59,43],[97,78,57],[126,107,88],[136,119,100],[105,86,72],[120,87,64],[172,143,119],[124,146,91],[93,125,42],[104,133,46],[112,133,53],[74,95,19]],
+    [[109,143,59],[124,154,68],[97,111,45],[115,134,62],[122,143,52],[131,106,66],[123,121,78],[127,111,89],[93,72,58],[128,115,101],[134,122,106],[122,109,92],[96,81,63],[89,76,61],[66,55,43],[59,51,45],[64,56,51],[66,59,55],[78,68,62],[66,56,49],[101,86,68],[103,86,65],[129,110,88],[151,135,111],[147,130,109],[107,80,62],[164,142,117],[118,143,69],[102,134,55],[110,133,54],[128,155,78],[109,136,63]],
+    [[128,145,67],[107,128,47],[98,106,52],[117,150,48],[123,146,56],[97,113,48],[68,86,34],[80,69,53],[93,78,65],[100,89,76],[85,74,59],[103,89,70],[99,86,71],[99,86,68],[77,65,50],[110,97,83],[73,62,53],[77,67,60],[133,118,102],[71,60,49],[107,90,70],[113,95,72],[123,104,80],[121,104,82],[122,106,86],[112,92,73],[116,98,78],[120,148,69],[101,133,48],[89,119,19],[103,124,56],[105,124,62]],
+    [[108,134,59],[90,113,39],[92,112,38],[135,150,47],[116,134,60],[87,114,49],[74,86,46],[87,73,61],[73,63,51],[73,64,54],[91,78,61],[99,83,65],[96,85,74],[91,78,63],[93,79,64],[117,103,88],[79,67,56],[68,57,48],[120,106,90],[103,88,72],[107,89,69],[107,91,73],[127,108,86],[140,119,96],[119,102,82],[106,90,70],[129,109,95],[138,157,85],[92,120,35],[81,105,18],[93,103,27],[79,93,19]],
+    [[98,127,58],[93,121,51],[103,125,41],[120,131,53],[112,135,53],[93,109,47],[76,81,52],[82,70,60],[79,70,61],[88,76,62],[96,81,63],[68,56,47],[94,85,79],[82,73,66],[110,96,81],[107,94,78],[79,68,57],[65,55,45],[100,87,72],[126,109,91],[109,93,77],[106,95,85],[89,75,64],[129,109,90],[138,117,93],[118,102,82],[123,103,91],[124,132,85],[116,150,60],[104,131,58],[112,140,60],[113,133,49]],
+    [[95,116,54],[93,126,43],[92,112,21],[95,115,51],[117,139,72],[99,121,48],[95,94,63],[108,93,83],[107,95,82],[97,82,64],[110,97,84],[81,73,70],[97,89,85],[97,88,80],[109,93,74],[97,82,65],[72,60,49],[60,50,40],[84,70,55],[138,119,97],[114,96,76],[108,97,87],[91,77,66],[142,126,113],[125,106,87],[142,122,100],[152,133,116],[134,127,102],[103,134,45],[105,131,52],[103,129,57],[110,133,53]],
+    [[89,117,55],[114,148,60],[89,119,25],[108,136,70],[111,125,75],[95,120,35],[95,90,66],[109,95,83],[106,94,79],[72,60,50],[86,75,68],[99,90,76],[97,91,82],[107,95,82],[91,73,52],[89,75,58],[91,76,61],[70,58,45],[83,69,53],[110,93,72],[115,93,70],[117,104,92],[115,107,93],[130,116,101],[98,81,67],[84,70,58],[133,116,102],[136,123,111],[96,118,59],[89,120,21],[74,94,19],[107,129,52]],
+    [[114,147,85],[111,143,47],[93,121,40],[105,131,84],[109,131,59],[96,122,26],[85,82,61],[64,56,51],[55,49,45],[74,63,57],[100,82,71],[91,89,61],[82,93,65],[83,86,57],[107,92,66],[94,81,63],[93,81,65],[104,89,73],[99,84,67],[124,105,85],[126,113,82],[95,102,69],[108,120,93],[115,102,83],[144,117,93],[122,103,85],[90,80,76],[108,101,92],[106,127,77],[98,128,29],[100,122,35],[107,130,57]],
+    [[102,132,47],[105,132,39],[96,124,48],[99,125,65],[98,112,42],[83,103,29],[65,63,46],[73,61,52],[77,68,57],[96,81,67],[112,95,82],[113,100,87],[111,112,86],[88,90,66],[61,55,45],[133,115,94],[87,73,58],[113,96,80],[115,97,79],[161,139,119],[74,70,58],[130,128,95],[119,114,91],[114,97,84],[110,90,71],[142,123,104],[157,138,123],[127,118,103],[91,114,40],[90,115,13],[116,143,43],[88,111,34]],
+    [[96,125,36],[114,141,50],[103,130,67],[81,101,39],[96,114,33],[95,119,43],[78,74,55],[120,100,79],[104,91,74],[80,70,57],[68,57,49],[73,62,56],[85,71,63],[115,92,76],[73,58,50],[98,79,59],[123,101,78],[144,119,96],[159,133,109],[114,92,73],[115,92,78],[115,91,73],[88,73,64],[82,68,58],[112,94,76],[151,134,116],[186,162,140],[139,126,112],[94,118,47],[101,133,24],[81,100,27],[62,80,19]],
+    [[104,133,23],[97,124,37],[140,167,103],[98,122,67],[88,110,35],[89,106,45],[75,73,55],[75,60,48],[71,58,45],[74,64,50],[84,73,60],[77,65,56],[67,55,48],[86,70,59],[68,57,52],[79,61,43],[136,104,72],[173,138,108],[184,147,113],[103,80,61],[89,72,62],[79,63,49],[84,70,58],[108,91,75],[131,114,94],[112,95,78],[122,98,81],[124,114,95],[102,133,64],[114,141,72],[106,130,70],[91,121,54]],
+    [[101,130,9],[103,128,14],[119,140,62],[114,150,75],[84,112,39],[97,121,43],[86,86,60],[70,56,45],[84,69,48],[102,86,65],[91,77,58],[70,58,45],[75,62,50],[86,74,63],[88,74,64],[78,58,38],[115,85,57],[160,127,100],[171,136,106],[121,91,65],[116,98,87],[105,89,74],[90,74,58],[116,99,81],[160,139,115],[158,135,108],[148,124,103],[145,137,118],[120,150,79],[131,149,78],[107,135,56],[94,119,63]],
+    [[96,116,31],[73,89,25],[84,109,33],[92,118,19],[76,94,21],[81,100,35],[84,81,60],[84,72,60],[83,67,47],[103,87,64],[116,100,75],[100,86,66],[94,79,62],[94,78,63],[119,97,78],[98,74,52],[92,70,54],[141,111,94],[130,104,87],[148,114,87],[158,131,110],[131,107,89],[146,126,104],[166,147,125],[174,155,131],[149,127,104],[153,131,110],[141,133,116],[92,118,54],[111,130,36],[113,134,48],[83,112,54]],
+    [[117,142,24],[93,108,38],[82,107,27],[92,118,10],[82,104,31],[70,81,42],[83,73,63],[75,67,53],[95,84,71],[84,69,53],[98,86,68],[123,113,92],[118,100,79],[105,86,69],[110,88,67],[154,131,110],[101,87,79],[105,67,45],[135,119,111],[200,174,152],[152,123,101],[153,126,104],[183,163,142],[160,147,129],[135,117,98],[143,121,100],[160,144,131],[127,116,96],[115,144,68],[109,136,49],[95,118,51],[83,108,36]],
+    [[101,135,46],[100,132,54],[95,123,14],[94,123,35],[92,122,50],[84,88,67],[93,83,75],[77,69,57],[80,71,59],[102,89,75],[97,82,66],[101,92,78],[124,109,87],[113,90,66],[119,96,73],[162,144,126],[162,159,157],[79,75,75],[191,187,185],[203,181,163],[160,130,105],[178,150,124],[192,176,158],[142,124,106],[148,126,106],[167,152,136],[143,126,107],[142,127,113],[122,140,81],[107,137,49],[99,124,41],[99,127,27]],
+    [[102,137,56],[104,136,66],[101,130,45],[86,106,51],[80,87,66],[95,87,78],[95,86,77],[80,70,60],[80,69,56],[88,78,65],[102,90,77],[98,84,71],[107,94,78],[124,110,89],[122,108,86],[128,118,102],[113,110,102],[70,70,69],[123,117,109],[156,144,129],[166,149,130],[188,174,161],[167,151,138],[151,131,113],[164,150,136],[149,131,113],[139,120,98],[159,141,129],[132,136,104],[84,114,30],[91,117,23],[94,122,26]],
+    [[78,109,26],[70,96,3],[92,111,35],[86,81,71],[73,68,68],[86,78,68],[86,76,67],[79,70,60],[85,75,61],[84,73,59],[91,81,69],[90,79,67],[103,93,84],[103,94,79],[113,108,87],[121,121,108],[113,115,115],[97,95,99],[132,135,137],[158,158,152],[167,160,150],[154,140,128],[153,137,124],[142,127,112],[140,121,102],[158,137,115],[155,138,119],[161,144,131],[154,145,130],[95,120,51],[91,121,27],[68,84,31]],
+    [[101,133,64],[81,103,52],[82,75,71],[77,72,70],[71,67,60],[82,72,62],[95,86,75],[70,59,48],[82,72,59],[99,88,76],[91,77,60],[94,82,67],[90,78,65],[78,63,44],[81,67,46],[102,92,71],[128,125,110],[142,141,131],[150,146,138],[138,127,112],[109,93,73],[118,99,78],[134,115,94],[148,127,106],[162,140,117],[173,155,135],[154,137,118],[150,134,119],[170,156,147],[128,148,81],[84,112,34],[44,58,26]],
+    [[83,111,31],[79,81,64],[77,69,66],[69,66,61],[72,67,60],[78,70,61],[94,85,74],[75,65,55],[76,68,60],[85,72,57],[94,82,68],[103,90,74],[93,77,57],[88,72,52],[91,73,51],[90,71,47],[100,82,56],[92,79,61],[81,65,44],[131,112,89],[120,105,87],[129,110,87],[136,113,87],[169,147,122],[169,150,129],[142,124,104],[155,137,118],[156,141,125],[168,151,139],[116,126,76],[81,104,45],[83,107,41]],
+    [[77,93,42],[72,66,61],[71,66,62],[65,61,58],[67,64,57],[88,79,67],[86,77,66],[94,85,75],[61,50,39],[79,68,55],[84,72,60],[83,69,55],[93,77,57],[100,83,61],[95,79,59],[92,77,58],[112,94,71],[122,105,85],[115,96,73],[141,122,100],[137,116,92],[156,134,109],[144,125,102],[136,116,93],[121,102,83],[126,107,87],[162,145,127],[149,134,118],[162,143,131],[136,143,110],[83,109,48],[80,97,37]],
+    [[77,76,66],[84,78,72],[69,65,60],[62,58,54],[64,59,53],[96,87,73],[88,79,68],[88,78,67],[82,71,59],[66,55,45],[84,73,59],[71,59,45],[73,59,43],[78,63,47],[68,54,39],[94,79,60],[110,92,70],[123,104,81],[124,103,79],[145,126,104],[132,112,89],[144,125,103],[120,102,84],[94,76,58],[127,108,88],[135,118,99],[112,95,77],[140,124,108],[167,149,137],[131,132,99],[80,105,53],[77,95,35]],
+    [[90,82,75],[87,81,74],[65,61,56],[59,55,52],[62,58,51],[82,74,62],[89,80,68],[75,63,51],[102,91,78],[76,65,53],[54,43,33],[66,55,42],[67,55,41],[70,58,45],[73,59,43],[59,46,31],[78,62,45],[97,79,59],[113,94,70],[114,96,75],[88,72,56],[82,66,49],[98,79,60],[139,121,102],[120,104,87],[94,79,65],[135,120,106],[165,149,132],[173,158,146],[134,130,111],[107,131,84],[96,117,42]],
+    [[99,90,81],[79,72,66],[53,50,47],[61,57,54],[58,55,49],[73,65,55],[84,74,63],[63,53,42],[77,66,54],[101,90,76],[80,68,54],[58,46,33],[50,39,29],[71,59,46],[78,65,50],[86,72,55],[80,66,49],[96,79,58],[101,83,62],[112,94,73],[103,85,65],[101,83,64],[125,107,86],[137,118,98],[115,99,82],[119,105,91],[176,163,150],[174,161,147],[174,160,149],[172,165,152],[131,144,92],[99,117,45]],
+    [[95,86,78],[85,79,73],[61,58,54],[56,54,51],[58,55,49],[78,71,59],[75,65,54],[81,71,59],[55,44,34],[82,71,57],[93,81,67],[99,86,71],[80,66,51],[59,46,32],[60,49,36],[71,58,44],[90,76,59],[92,75,54],[88,69,48],[112,94,73],[119,101,82],[120,103,83],[112,94,74],[129,111,91],[119,102,85],[134,117,99],[167,151,133],[139,125,110],[134,115,103],[182,177,151],[89,108,40],[101,125,56]]
+  ];
+
+  /* 常规卷积核库：v = 权重，s = 归一化系数（高斯/均值需要），b = 偏置 */
+  const LIB = {
+    2: [
+      { name: "垂直边缘", v: [[-1,1],[-1,1]], b: 0 },
+      { name: "水平边缘", v: [[-1,-1],[1,1]], b: 0 },
+      { name: "对角边缘", v: [[0,1],[-1,0]], b: 0 },
+      { name: "均值平滑", v: [[1,1],[1,1]], s: 4, b: 0 }
+    ],
+    3: [
+      { name: "垂直边缘", v: [[-1,0,1],[-2,0,2],[-1,0,1]], b: 0 },
+      { name: "水平边缘", v: [[-1,-2,-1],[0,0,0],[1,2,1]], b: 0 },
+      { name: "Prewitt 垂直", v: [[-1,0,1],[-1,0,1],[-1,0,1]], b: 0 },
+      { name: "拉普拉斯 4邻", v: [[0,1,0],[1,-4,1],[0,1,0]], b: 0 },
+      { name: "拉普拉斯 8邻", v: [[1,1,1],[1,-8,1],[1,1,1]], b: 0 },
+      { name: "锐化", v: [[0,-1,0],[-1,5,-1],[0,-1,0]], b: -20 },
+      { name: "强锐化", v: [[-1,-1,-1],[-1,9,-1],[-1,-1,-1]], b: 0 },
+      { name: "高斯平滑", v: [[1,2,1],[2,4,2],[1,2,1]], s: 16, b: 0 },
+      { name: "均值平滑", v: [[1,1,1],[1,1,1],[1,1,1]], s: 9, b: 0 },
+      { name: "浮雕", v: [[-2,-1,0],[-1,1,1],[0,1,2]], b: 20 },
+      { name: "提亮", v: [[0,0,0],[0,1,0],[0,0,0]], b: 60 },
+      { name: "压暗", v: [[0,0,0],[0,1,0],[0,0,0]], b: -60 }
+    ],
+    4: [
+      { name: "垂直边缘", v: [[-1,-1,1,1],[-1,-1,1,1],[-1,-1,1,1],[-1,-1,1,1]], b: 0 },
+      { name: "水平边缘", v: [[-1,-1,-1,-1],[-1,-1,-1,-1],[1,1,1,1],[1,1,1,1]], b: 0 },
+      { name: "均值平滑", v: [[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]], s: 16, b: 0 },
+      { name: "高斯平滑", v: [[1,2,2,1],[2,4,4,2],[2,4,4,2],[1,2,2,1]], s: 36, b: 0 }
+    ],
+    5: [
+      { name: "垂直边缘", v: [[-1,-2,-3,-2,-1],[-2,-4,-6,-4,-2],[0,0,0,0,0],[2,4,6,4,2],[1,2,3,2,1]], b: 0 },
+      { name: "水平边缘", v: [[-1,-2,0,2,1],[-2,-4,0,4,2],[-3,-6,0,6,3],[-2,-4,0,4,2],[-1,-2,0,2,1]], b: 0 },
+      { name: "高斯平滑", v: [[1,4,6,4,1],[4,16,24,16,4],[6,24,36,24,6],[4,16,24,16,4],[1,4,6,4,1]], s: 256, b: 0 },
+      { name: "均值平滑", v: [[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1],[1,1,1,1,1]], s: 25, b: 0 },
+      { name: "拉普拉斯", v: [[-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1],[-1,-1,24,-1,-1],[-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1]], b: 0 },
+      { name: "锐化", v: [[-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1],[-1,-1,25,-1,-1],[-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1]], b: -25 },
+      { name: "浮雕", v: [[-4,-3,-2,-1,0],[-3,-2,-1,0,1],[-2,-1,0,1,2],[-1,0,1,2,3],[0,1,2,3,4]], b: 20 },
+      { name: "提亮", v: [[0,0,0,0,0],[0,0,0,0,0],[0,0,1,0,0],[0,0,0,0,0],[0,0,0,0,0]], b: 60 }
+    ]
+  };
+
+  let X = [], Wt = [], B = [], SC = [], O = [];
+  let OH = 0, OW = 0;
+
+  const $ = id => document.getElementById(id);
+  const minus = s => String(s).replace(/-/g, "−");
+  const fmt = x => {
+    const r = Math.round(x * 10) / 10;
+    if (Object.is(r, -0) || r === 0) return "0";
+    return Number.isInteger(r) ? String(r) : r.toFixed(1);
+  };
+
+  function rng(seed){
+    let s = (seed * 2654435761) >>> 0;
+    return function(){
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function build(){
+    const r = rng(st.seed * 977 + 13);
+
+    X = [];
+    for (let c = 0; c < st.C; c++) X.push([]);
+    for (let i = 0; i < st.N; i++){
+      for (let c = 0; c < st.C; c++) X[c].push([]);
+      for (let j = 0; j < st.N; j++){
+        const px = PHOTO[i][j];
+        for (let c = 0; c < st.C; c++) X[c][i].push(px[c]);
+      }
+    }
+
+    // 每个 filter 的每个通道可以各选一个核；K 变化时把越界的下标折回
+    const lib = LIB[st.K] || LIB[3];
+    if (!st.kernels) st.kernels = [];
+    for (let f = 0; f < st.F; f++){
+      if (!st.kernels[f]) st.kernels[f] = [];
+      for (let c = 0; c < st.C; c++){
+        let idx = st.kernels[f][c];
+        if (idx == null || idx < 0 || idx >= lib.length) idx = (st.seed + f) % lib.length;
+        st.kernels[f][c] = idx;
+      }
+    }
+
+    Wt = []; B = []; SC = []; st.names = [];
+    for (let f = 0; f < st.F; f++){
+      const kf = [], sf = [];
+      const first = st.kernels[f][0];
+      let allSame = true;
+      for (let c = 0; c < st.C; c++){
+        if (st.kernels[f][c] !== first) allSame = false;
+        const p = lib[st.kernels[f][c]];
+        kf.push(p.v.map(row => row.slice()));
+        sf.push(p.s || 1);
+      }
+      Wt.push(kf); SC.push(sf);
+      const presetB = allSame ? lib[first].b : 0;
+      B.push((st.bias && st.bias[f] != null) ? st.bias[f] : presetB);
+      const nm = allSame ? lib[first].name : "混合";
+      const sc = (allSame && (lib[first].s || 1) > 1) ? " ÷" + lib[first].s : "";
+      st.names.push(nm + sc);
+    }
+    compute();
+  }
+
+  function compute(){
+    OH = Math.floor((st.N + 2 * st.P - st.K) / st.S) + 1;
+    OW = OH;
+    O = [];
+    if (OH <= 0) return;
+    for (let f = 0; f < st.F; f++){
+      const mat = [];
+      for (let i = 0; i < OH; i++){
+        const row = [];
+        for (let j = 0; j < OW; j++){
+          let acc = 0;
+          for (let c = 0; c < st.C; c++){
+            let csum = 0;
+            for (let u = 0; u < st.K; u++){
+              const ii = i * st.S - st.P + u;
+              for (let v = 0; v < st.K; v++){
+                const jj = j * st.S - st.P + v;
+                if (ii < 0 || ii >= st.N || jj < 0 || jj >= st.N) continue;
+                csum += X[c][ii][jj] * Wt[f][c][u][v];
+              }
+            }
+            acc += csum / (SC[f][c] || 1);
+          }
+          row.push(acc + B[f]);
+        }
+        mat.push(row);
+      }
+      O.push(mat);
+    }
+  }
+
+  function shade(col, val, max, thr){
+    const t = max ? Math.min(1, Math.abs(val) / max) : 0;
+    if (val === 0) return "#ffffff";
+    if (thr && t < thr) return "#ffffff";
+    const a = 0.12 + t * 0.82;
+    return "rgba(" + (val > 0 ? col[0] : col[1]) + "," + a.toFixed(3) + ")";
+  }
+
+  /* ---------- 输入照片 ---------- */
+  function renderPhoto(){
+    const host = $("photoHost");
+    host.innerHTML = "";
+    for (let i = 0; i < st.N; i++){
+      for (let j = 0; j < st.N; j++){
+        const px = PHOTO[i][j];
+        let r, g, b;
+        if (st.C === 1){
+          const y = Math.round(0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2]);
+          r = g = b = y;
+        } else if (st.C === 2){
+          r = px[0]; g = px[1]; b = 0;
+        } else {
+          r = px[0]; g = px[1]; b = px[2];
+        }
+        const el = document.createElement("div");
+        el.className = "px";
+        el.dataset.i = i; el.dataset.j = j;
+        el.style.background = "rgb(" + r + "," + g + "," + b + ")";
+        el.title = "(" + i + "," + j + ")  " + r + "," + g + "," + b;
+        host.appendChild(el);
+      }
+    }
+  }
+
+  /* ---------- 感受野 3×3 数值 ---------- */
+  function renderPatch(f, i, j){
+    const host = $("patchHost");
+    host.innerHTML = "";
+    if (OH <= 0) return;
+    for (let c = 0; c < st.C; c++){
+      const box = document.createElement("div");
+      box.className = "patch-ch";
+      const lab = document.createElement("div");
+      lab.className = "cl";
+      lab.textContent = "c" + c;
+      box.appendChild(lab);
+
+      const cell = st.K >= 5 ? 30 : (st.K === 4 ? 34 : 40);
+      const g = document.createElement("div");
+      g.className = "grid-k";
+      g.style.gridTemplateColumns = "repeat(" + st.K + "," + cell + "px)";
+      for (let u = 0; u < st.K; u++){
+        const ii = i * st.S - st.P + u;
+        for (let v = 0; v < st.K; v++){
+          const jj = j * st.S - st.P + v;
+          const inR = !(ii < 0 || ii >= st.N || jj < 0 || jj >= st.N);
+          const val = inR ? X[c][ii][jj] : 0;
+          const el = document.createElement("div");
+          el.className = "pc";
+          el.style.width = cell + "px"; el.style.height = cell + "px";
+          el.style.fontSize = (cell >= 38 ? 12 : 11) + "px";
+          el.textContent = inR ? minus(val) : "0";
+          el.style.background = shade(["43,92,158", "178,59,59"], val, 255);
+          if (!inR) el.style.opacity = ".45";
+          g.appendChild(el);
+        }
+      }
+      box.appendChild(g);
+      host.appendChild(box);
+    }
+    $("patchWhere").textContent = "i=" + i + ", j=" + j + " · patch = x[" +
+      minus(i * st.S - st.P) + ".." + minus(i * st.S - st.P + st.K - 1) + "][" +
+      minus(j * st.S - st.P) + ".." + minus(j * st.S - st.P + st.K - 1) + "]";
+  }
+
+  /* ---------- 滤波器 ---------- */
+  function renderFilters(f){
+    const lib = LIB[st.K] || LIB[3];
+    const host = $("filterHost");
+    host.innerHTML = "";
+    for (let k = 0; k < st.F; k++){
+      const card = document.createElement("div");
+      card.className = "fcard" + (k === f ? " on" : "");
+      card.dataset.f = k;
+
+      const head = document.createElement("div");
+      head.className = "fh";
+      head.innerHTML = "<b>" + (st.names[k] || ("filter " + k)) + "</b>";
+      card.appendChild(head);
+
+      const meta = document.createElement("div");
+      meta.className = "fmeta";
+      meta.innerHTML = "b<input class='bias' type='number' step='10' data-f='" + k + "' value='" + B[k] + "'>" +
+        "<span class='sc'>可改</span>";
+      card.appendChild(meta);
+
+      for (let c = 0; c < st.C; c++){
+        const row = document.createElement("div");
+        row.className = "krow2";
+        const tag = document.createElement("span");
+        tag.textContent = "c" + c;
+        row.appendChild(tag);
+
+        const sel = document.createElement("select");
+        sel.dataset.f = k; sel.dataset.c = c;
+        lib.forEach((p, idx) => {
+          const o = document.createElement("option");
+          o.value = idx; o.textContent = p.name;
+          if (st.kernels[k][c] === idx) o.selected = true;
+          sel.appendChild(o);
+        });
+        row.appendChild(sel);
+        card.appendChild(row);
+
+        const g = document.createElement("div");
+        g.className = "grid-k";
+        g.style.gridTemplateColumns = "repeat(" + st.K + ",30px)";
+        for (let u = 0; u < st.K; u++){
+          for (let v = 0; v < st.K; v++){
+            const val = Wt[k][c][u][v];
+            const el = document.createElement("div");
+            el.className = "kn" + (k === f ? " hl" : "");
+            el.textContent = minus(val);
+            el.style.background = shade(["178,59,59", "43,92,158"], val, 2);
+            g.appendChild(el);
+          }
+        }
+        card.appendChild(g);
+      }
+      host.appendChild(card);
+    }
+  }
+
+  /* ---------- 输出热力图 ---------- */
+  function renderOut(){
+    const host = $("outHost");
+    host.innerHTML = "";
+    if (OH <= 0){
+      host.innerHTML = "<div class='empty'>核比填充后的输入还大，没有输出。</div>";
+      return;
+    }
+    const vals = [];
+    O.forEach(m => m.forEach(row => row.forEach(v => vals.push(Math.abs(v)))));
+    vals.sort((a, b) => a - b);
+    const max = vals.length ? Math.max(1, vals[Math.floor(vals.length * 0.97)]) : 1;
+    $("cbNeg").textContent = minus(Math.round(max));
+    $("cbPos").textContent = "+" + Math.round(max);
+
+    for (let f = 0; f < st.F; f++){
+      const wrap = document.createElement("div");
+      wrap.style.marginBottom = "8px";
+      const lab = document.createElement("div");
+      lab.className = "cl";
+      lab.style.cssText = "font:600 11px/1 ui-monospace,Menlo,monospace;color:#8b98a7;margin-bottom:4px";
+      lab.textContent = "f=" + f;
+      wrap.appendChild(lab);
+
+      const g = document.createElement("div");
+      g.className = "grid-px";
+      g.style.gridTemplateColumns = "repeat(" + OW + ",var(--px))";
+      for (let i = 0; i < OH; i++){
+        for (let j = 0; j < OW; j++){
+          const v = O[f][i][j];
+          const el = document.createElement("div");
+          el.className = "px out";
+          el.dataset.f = f; el.dataset.i = i; el.dataset.j = j;
+          const t = Math.min(1, Math.abs(v) / max);
+          const a = 0.14 + Math.sqrt(t) * 0.80;
+          el.style.background = v === 0 ? "#ffffff"
+            : "rgba(" + (v > 0 ? "47,125,79" : "178,59,59") + "," + a.toFixed(3) + ")";
+          el.title = "o[" + i + "," + j + "," + f + "] = " + fmt(v);
+          g.appendChild(el);
+        }
+      }
+      wrap.appendChild(g);
+      host.appendChild(wrap);
+    }
+  }
+
+  /* ---------- 计算面板 ---------- */
+  function buildCalc(f, i, j){
+    if (OH <= 0) return "";
+    const parts = [], subs = [];
+    let sum = 0;
+    for (let c = 0; c < st.C; c++){
+      const terms = [];
+      let sub = 0;
+      for (let u = 0; u < st.K; u++){
+        const ii = i * st.S - st.P + u;
+        for (let v = 0; v < st.K; v++){
+          const jj = j * st.S - st.P + v;
+          const inR = !(ii < 0 || ii >= st.N || jj < 0 || jj >= st.N);
+          const xv = inR ? X[c][ii][jj] : 0;
+          const wv = Wt[f][c][u][v];
+          sub += xv * wv;
+          terms.push("<span class='term'>" + xv + "×" + (wv < 0 ? "(" + minus(wv) + ")" : wv) + "</span>");
+        }
+      }
+      const sc = SC[f][c] || 1;
+      const val = sub / sc;
+      subs.push(val); sum += val;
+      const subTxt = sc === 1 ? minus(sub) : minus(sub) + " ÷ " + sc + " = " + minus(fmt(val));
+      parts.push("<div class='cline'><span class='ctag c" + c + "'>c=" + c + "</span>" +
+        "<span class='expr'>" + terms.join(" + ") + "<b class='eq'>= " + subTxt + "</b></span></div>");
+    }
+    const total = sum + B[f];
+    const sumLine = subs.length > 1
+      ? "Σ 各通道 = " + subs.map(v => minus(fmt(v))).join(" + ") + " = " + minus(fmt(sum))
+      : "小计 = " + minus(fmt(sum));
+    const i0 = i * st.S - st.P, j0 = j * st.S - st.P;
+    const outOfRange = (i0 < 0 || j0 < 0 || i0 + st.K > st.N || j0 + st.K > st.N);
+
+    return "<div class='calc-h'><h3>这一格怎么算</h3>" +
+        "<span class='where'>i=" + i + ", j=" + j + ", f=" + f + "</span>" +
+        "<span class='pin" + (st.pinned ? " on" : "") + "'>" +
+          (st.pinned ? "已钉住 · 悬停不再改变 · 点同一格取消" : "点击该格可钉住") + "</span></div>" +
+      "<div class='calc-b'>" +
+        "<div class='sym'>o[" + i + "," + j + "," + f + "] = Σ<sub>c=0.." + (st.C - 1) +
+          "</sub> Σ<sub>u,v</sub> x[" + minus(i0) + ".." + minus(i0 + st.K - 1) + "][" +
+          minus(j0) + ".." + minus(j0 + st.K - 1) + "][c] · w + b[" + f + "]</div>" +
+        (outOfRange ? "<div class='cnote'>感受野有一部落到输入之外，越界位置按 0 计。</div>" : "") +
+        parts.join("") +
+        "<div class='total'>" + sumLine + "； b[" + f + "] = " + minus(B[f]) + " → <b>" + minus(fmt(total)) + "</b></div>" +
+      "</div>";
+  }
+
+  function emptyCalc(){
+    return "<div class='calc-h'><h3>这一格怎么算</h3><span class='pin'>把鼠标移到右边任意输出格上</span></div>" +
+      "<div class='calc-b'><p class='empty'>悬停看逐项展开；点击可钉住。</p></div>";
+  }
+
+  function clearHighlight(){
+    document.querySelectorAll(".px.hl").forEach(e => e.classList.remove("hl"));
+    document.querySelectorAll(".px.active").forEach(e => e.classList.remove("active"));
+    document.querySelectorAll(".px.frozen").forEach(e => e.classList.remove("frozen"));
+  }
+
+  function setActive(f, i, j){
+    clearHighlight();
+    if (f === null || f === undefined){ $("calc").innerHTML = emptyCalc(); return; }
+    st.active = { f:f, i:i, j:j };
+
+    for (let u = 0; u < st.K; u++){
+      const ii = i * st.S - st.P + u;
+      for (let v = 0; v < st.K; v++){
+        const jj = j * st.S - st.P + v;
+        const el = document.querySelector(".px[data-i='" + ii + "'][data-j='" + jj + "']");
+        if (el) el.classList.add("hl");
+      }
+    }
+    const out = document.querySelector(".out[data-f='" + f + "'][data-i='" + i + "'][data-j='" + j + "']");
+    if (out) out.classList.add("active");
+    if (st.pinned){
+      document.querySelectorAll(".out").forEach(function(el){
+        if (el !== out) el.classList.add("frozen");
+      });
+    }
+
+    renderPatch(f, i, j);
+    renderFilters(f);
+    $("calc").innerHTML = buildCalc(f, i, j);
+  }
+
+  /* ---------- 形状与参数 ---------- */
+  function refreshShapes(){
+    $("shapeIn").textContent = st.N + "×" + st.N + "×" + st.C;
+    $("shapePatch").textContent = st.K + "×" + st.K + "×" + st.C;
+    $("shapeW").textContent = st.K + "×" + st.K + "×" + st.C;
+    $("shapeOut").textContent = (OH > 0 ? OH + "×" + OW : "—") + "×" + st.F;
+    $("vC").textContent = st.C;
+    $("vK").textContent = st.K + " × " + st.K;
+    $("vS").textContent = st.S;
+    $("vP").textContent = st.P;
+    $("vF").textContent = st.F;
+
+    const H = Math.floor((st.N + 2 * st.P - st.K) / st.S) + 1;
+    $("numSize").textContent = (H > 0 ? H : "—") + " = ⌊(" + st.N + "+2×" + st.P + "−" + st.K + ")/" + st.S + "⌋+1";
+    $("numParam").textContent = (st.K * st.K * st.C + 1) * st.F +
+      " = (" + st.K + "×" + st.K + "×" + st.C + "+1)×" + st.F;
+
+    $("warnHost").innerHTML = H > 0 ? "" :
+      "<div class='warn'>卷积核比填充后的输入还大，请调小 K 或调大 P。</div>";
+  }
+
+  function pickDefault(){
+    let bi = OH >> 1, bj = OW >> 1, bs = -1;
+    for (let i = 0; i < OH; i++){
+      for (let j = 0; j < OW; j++){
+        if (i * st.S - st.P < 0 || j * st.S - st.P < 0 ||
+            i * st.S - st.P + st.K > st.N || j * st.S - st.P + st.K > st.N) continue;
+        if (i < st.N * 0.3 || i > st.N * 0.7 || j < st.N * 0.3 || j > st.N * 0.7) continue;
+        let mean = 0, cnt = 0;
+        for (let c = 0; c < st.C; c++){
+          for (let u = 0; u < st.K; u++){
+            const ii = i * st.S - st.P + u;
+            for (let v = 0; v < st.K; v++){
+              const jj = j * st.S - st.P + v;
+              mean += X[c][ii][jj]; cnt++;
+            }
+          }
+        }
+        mean /= cnt;
+        let ss = 0;
+        for (let c = 0; c < st.C; c++){
+          for (let u = 0; u < st.K; u++){
+            const ii = i * st.S - st.P + u;
+            for (let v = 0; v < st.K; v++){
+              const jj = j * st.S - st.P + v;
+              const d = X[c][ii][jj] - mean;
+              ss += d * d;
+            }
+          }
+        }
+        if (ss > bs){ bs = ss; bi = i; bj = j; }
+      }
+    }
+    return { i: bi, j: bj };
+  }
+
+  function renderAll(){
+    renderPhoto();
+    renderOut();
+    refreshShapes();
+    if (OH > 0){
+      if (st.pinned && st.pinned.i < OH && st.pinned.j < OW && st.pinned.f < st.F){
+        setActive(st.pinned.f, st.pinned.i, st.pinned.j);
+      } else {
+        st.pinned = null;
+        const p0 = pickDefault();
+        setActive(0, p0.i, p0.j);
+      }
+    } else {
+      $("calc").innerHTML = emptyCalc();
+    }
+  }
+
+  function rebuild(){ build(); renderAll(); }
+
+  /* ---------- 事件 ---------- */
+  const bind = (id, key) => {
+    const el = $(id);
+    el.addEventListener("input", () => { st[key] = parseInt(el.value, 10); rebuild(); });
+  };
+  bind("cC", "C"); bind("cK", "K"); bind("cS", "S"); bind("cP", "P"); bind("cF", "F");
+
+  const PRESETS = {
+    basic:{ C:3, K:3, S:1, P:1, F:2 },
+    single:{ C:1, K:3, S:1, P:1, F:2 },
+    stride:{ C:3, K:3, S:2, P:0, F:2 },
+    big:{ C:3, K:5, S:1, P:2, F:2 }
+  };
+
+  function syncControls(){
+    $("cC").value = st.C; $("cK").value = st.K;
+    $("cS").value = st.S; $("cP").value = st.P; $("cF").value = st.F;
+  }
+
+  $("preset").addEventListener("change", e => {
+    const cfg = PRESETS[e.target.value];
+    if (!cfg) return;
+    Object.assign(st, cfg);
+    syncControls(); st.pinned = null; rebuild();
+  });
+
+  $("filterHost").addEventListener("change", e => {
+    if (e.target.matches("input.bias")){
+      const f = parseInt(e.target.dataset.f, 10);
+      const v = parseInt(e.target.value, 10);
+      if (!st.bias) st.bias = [];
+      st.bias[f] = isNaN(v) ? 0 : v;
+      rebuild();
+      return;
+    }
+    const sel = e.target.closest("select");
+    if (!sel) return;
+    const f = parseInt(sel.dataset.f, 10);
+    st.kernels[f][parseInt(sel.dataset.c, 10)] = parseInt(sel.value, 10);
+    if (st.bias) st.bias[f] = null;
+    rebuild();
+  });
+
+  $("btnShuffle").addEventListener("click", () => {
+    st.seed = (st.seed * 31 + 17) % 100000;
+    st.kernels = null; st.bias = null;
+    st.pinned = null; rebuild();
+  });
+
+  const btnPlay = $("btnPlay");
+  btnPlay.addEventListener("click", () => {
+    if (st.timer){ stopPlay(); return; }
+    if (OH <= 0) return;
+    const cells = Array.prototype.slice.call(document.querySelectorAll(".out"));
+    let k = 0;
+    btnPlay.textContent = "停止播放";
+    st.timer = setInterval(() => {
+      if (k >= cells.length){ stopPlay(); return; }
+      const el = cells[k++];
+      setActive(parseInt(el.dataset.f, 10), parseInt(el.dataset.i, 10), parseInt(el.dataset.j, 10));
+    }, 260);
+  });
+  function stopPlay(){
+    if (st.timer){ clearInterval(st.timer); st.timer = null; }
+    btnPlay.textContent = "逐格播放";
+  }
+
+  $("outHost").addEventListener("mouseover", e => {
+    if (st.pinned) return;   // 已钉住：悬停不再改变右侧计算
+    const el = e.target.closest(".out");
+    if (!el) return;
+    setActive(parseInt(el.dataset.f, 10), parseInt(el.dataset.i, 10), parseInt(el.dataset.j, 10));
+  });
+
+  $("outHost").addEventListener("click", e => {
+    const el = e.target.closest(".out");
+    if (!el) return;
+    const f = parseInt(el.dataset.f, 10), i = parseInt(el.dataset.i, 10), j = parseInt(el.dataset.j, 10);
+    if (st.pinned && st.pinned.f === f && st.pinned.i === i && st.pinned.j === j){
+      st.pinned = null;
+    } else {
+      st.pinned = { f:f, i:i, j:j };
+    }
+    setActive(f, i, j);
+  });
+
+  $("photoHost").addEventListener("click", e => {
+    const el = e.target.closest(".px");
+    if (!el) return;
+    const i = parseInt(el.dataset.i, 10), j = parseInt(el.dataset.j, 10);
+    const px = PHOTO[i][j];
+    for (let c = 0; c < 3; c++) px[c] = Math.min(255, px[c] + 60);
+    rebuild();
+  });
+
+  (function initFromUI(){
+    const v = $("preset").value;
+    if (PRESETS[v]) Object.assign(st, PRESETS[v]);
+    syncControls();
+  })();
+  rebuild();
+})();
+</script>
+</body>
+</html>
