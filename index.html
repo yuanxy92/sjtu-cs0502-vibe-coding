@@ -767,11 +767,11 @@
           <span class="course-project-card__main">
             <span class="course-project-card__meta"><span data-language-heading="nn-tools" data-zh="计算机科学导论 · 神经网络" data-en="Introduction to CS · Neural networks">Introduction to CS · Neural networks</span></span>
             <strong data-language-heading="nn-tools" data-zh="神经网络游乐场与讲解器" data-en="Neural Network Playground &amp; Explainers">Neural Network Playground &amp; Explainers</strong>
-            <span class="course-project-card__summary" data-language-content="nn-tools" data-language="zh" hidden>一个入口，四件动手的事：自己调一个多层感知机，再逐层打开卷积网络、Transformer 与循环网络的反向传播。</span>
-            <span class="course-project-card__summary" data-language-content="nn-tools" data-language="en">One card, four hands-on tools: tune a multilayer perceptron yourself, then open up convolutional networks, Transformers and the backward pass of a recurrent network.</span>
+            <span class="course-project-card__summary" data-language-content="nn-tools" data-language="zh" hidden>一个入口，六件动手的事：自己调一个多层感知机，逐层打开卷积网络、Transformer 与循环网络的反向传播，再用两个自研小页把卷积与池化的每一步算清楚。</span>
+            <span class="course-project-card__summary" data-language-content="nn-tools" data-language="en">One card, six hands-on tools: tune a multilayer perceptron yourself, open up convolutional networks, Transformers and the backward pass of a recurrent network, then walk through convolution and pooling step by step in two course-built pages.</span>
           </span>
           <span class="course-project-card__action" aria-hidden="true">
-            <span class="course-project-card__action-copy course-project-card__action-copy--open" data-language-heading="nn-tools" data-zh="展开四个工具" data-en="Open the four tools">Open the four tools</span>
+            <span class="course-project-card__action-copy course-project-card__action-copy--open" data-language-heading="nn-tools" data-zh="展开六个工具" data-en="Open the six tools">Open the six tools</span>
             <span class="course-project-card__action-copy course-project-card__action-copy--close" data-language-heading="nn-tools" data-zh="收起" data-en="Close">Close</span>
             <span class="course-project-card__chevron"><i class="fas fa-chevron-down"></i></span>
           </span>
@@ -783,8 +783,8 @@
           </div>
           <div class="course-project-note">
             <i class="fas fa-project-diagram" aria-hidden="true"></i>
-            <p data-language-content="nn-tools" data-language="zh" hidden>游乐场用课程自研引擎（中文、离线可用）；三个讲解器分别改编自 poloclub 的 CNN Explainer 与 Transformer Explainer（MIT），以及 RNN Dynamics Visualizer（Apache-2.0）。均为本地部署、去统计与加载稳定性处理：交互部分保留，讲解文字未译。</p>
-            <p data-language-content="nn-tools" data-language="en">The playground runs on the course's own engine (in Chinese, works offline). The three explainers are adapted from poloclub's CNN Explainer and Transformer Explainer (MIT licence) and from RNN Dynamics Visualizer (Apache-2.0). All are locally deployed with analytics removed and a more robust model download: the interaction is kept, the prose is not translated.</p>
+            <p data-language-content="nn-tools" data-language="zh" hidden>游乐场用课程自研引擎（中文、离线可用）；三个讲解器分别改编自 poloclub 的 CNN Explainer 与 Transformer Explainer（MIT），以及 RNN Dynamics Visualizer（Apache-2.0）。均为本地部署、去统计与加载稳定性处理：交互部分保留，讲解文字未译。最后两个是课程自研的卷积 / 池化可视化：逐格展开乘积累加与偏置，还能钉住某一格对照参数变化。</p>
+            <p data-language-content="nn-tools" data-language="en">The playground runs on the course's own engine (in Chinese, works offline). The three explainers are adapted from poloclub's CNN Explainer and Transformer Explainer (MIT licence) and from RNN Dynamics Visualizer (Apache-2.0). All are locally deployed with analytics removed and a more robust model download: the interaction is kept, the prose is not translated. The last two are course-built convolution and pooling visualizers: per-cell products and bias, with a pin-to-freeze mode.</p>
           </div>
           <div class="course-video-chapters" aria-label="Neural network tools">
             <a class="course-video-chapter" href="./projects/playground-mlp/index.html">
@@ -824,6 +824,26 @@
                 <strong data-language-content="nn-tools" data-language="en">RNN Explainer</strong>
                 <small data-language-content="nn-tools" data-language="zh" hidden>把 BPTT 摊开：看梯度往回传时怎么衰减或爆炸，谱半径 ρ 一眼看懂</small>
                 <small data-language-content="nn-tools" data-language="en">Unroll BPTT: watch gradients decay or explode as they travel back, with the spectral radius ρ as the verdict</small>
+              </span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a class="course-video-chapter" href="./demos/cnn/cnn-conv-visualizer.html">
+              <span class="course-video-chapter__number">05</span>
+              <span class="course-video-chapter__content">
+                <strong data-language-content="nn-tools" data-language="zh" hidden>卷积可视化</strong>
+                <strong data-language-content="nn-tools" data-language="en">Convolution Visualizer</strong>
+                <small data-language-content="nn-tools" data-language="zh" hidden>悬停任一输出格，27 项乘积与偏置一步步展开；每个通道可单独选核，偏置可改</small>
+                <small data-language-content="nn-tools" data-language="en">Hover any output cell: 27 products plus the bias, step by step; pick a kernel per channel, bias editable</small>
+              </span>
+              <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a class="course-video-chapter" href="./demos/cnn/cnn-pooling-visualizer.html">
+              <span class="course-video-chapter__number">06</span>
+              <span class="course-video-chapter__content">
+                <strong data-language-content="nn-tools" data-language="zh" hidden>池化可视化</strong>
+                <strong data-language-content="nn-tools" data-language="en">Pooling Visualizer</strong>
+                <small data-language-content="nn-tools" data-language="zh" hidden>最大 / 平均池化，窗口与步长可调，窗口覆盖与算式同步展开</small>
+                <small data-language-content="nn-tools" data-language="en">Max or average pooling with adjustable window and stride; the window and the arithmetic stay in sync</small>
               </span>
               <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
