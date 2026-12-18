@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 exam-review/ 下的 14 讲拼成一份可一次打印 / 导出 PDF 的合订本 print-all.html。
+"""把 exam-review/ 下的 15 讲拼成一份可一次打印 / 导出 PDF 的合订本 print-all.html。
 
 用法（在任意目录执行均可）：
     python3 assets/build_print_all.py
@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "print-all.html"
 
-BOOK_TITLE = "计算机科学导论 2026 Fall · 期末复习重点（全 14 讲）"
+BOOK_TITLE = "计算机科学导论 2026 Fall · 期末复习重点（全 15 讲）"
 
 
 def read_index_groups():
@@ -75,7 +75,7 @@ def build():
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%(title)s</title>
-<meta name="description" content="上海交通大学计算机科学导论 2026 Fall 期末复习重点合订本：全 14 讲，一键打印或导出 PDF。">
+<meta name="description" content="上海交通大学计算机科学导论 2026 Fall 期末复习重点合订本：全 15 讲，一键打印或导出 PDF。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
@@ -85,7 +85,7 @@ def build():
 <div class="topbar book-bar">
   <a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a>
   <span class="sep">/</span>
-  <span class="title">全 14 讲合订本</span>
+  <span class="title">全 15 讲合订本</span>
   <div class="topbar-actions">
     <button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button>
   </div>
@@ -94,7 +94,7 @@ def build():
   <section class="book-cover">
     <div class="kicker">SJTU · CS0502 · 2026 FALL</div>
     <h1>期末复习重点 · 合订本</h1>
-    <p class="book-sub">全 14 讲 · 开卷考打印版</p>
+    <p class="book-sub">全 15 讲 · 开卷考打印版</p>
     <p class="book-tip">点击右上角「导出 PDF」，在打印窗口中选择「另存为 PDF」或直接打印；每讲自动另起一页。</p>
     <nav class="book-toc">
       <h2>目录</h2>

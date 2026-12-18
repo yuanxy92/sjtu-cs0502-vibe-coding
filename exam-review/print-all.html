@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>计算机科学导论 2026 Fall · 期末复习重点（全 14 讲）</title>
-<meta name="description" content="上海交通大学计算机科学导论 2026 Fall 期末复习重点合订本：全 14 讲，一键打印或导出 PDF。">
+<title>计算机科学导论 2026 Fall · 期末复习重点（全 15 讲）</title>
+<meta name="description" content="上海交通大学计算机科学导论 2026 Fall 期末复习重点合订本：全 15 讲，一键打印或导出 PDF。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
@@ -12,7 +12,7 @@
 <div class="topbar book-bar">
   <a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a>
   <span class="sep">/</span>
-  <span class="title">全 14 讲合订本</span>
+  <span class="title">全 15 讲合订本</span>
   <div class="topbar-actions">
     <button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button>
   </div>
@@ -21,10 +21,14 @@
   <section class="book-cover">
     <div class="kicker">SJTU · CS0502 · 2026 FALL</div>
     <h1>期末复习重点 · 合订本</h1>
-    <p class="book-sub">全 14 讲 · 开卷考打印版</p>
+    <p class="book-sub">全 15 讲 · 开卷考打印版</p>
     <p class="book-tip">点击右上角「导出 PDF」，在打印窗口中选择「另存为 PDF」或直接打印；每讲自动另起一页。</p>
     <nav class="book-toc">
       <h2>目录</h2>
+      <div class="grp">计算机导论</div>
+      <ol>
+        <li><a href="#c00"><span class="num">00</span>计算机导论</a><em>重点 16 · 配图 6</em></li>
+      </ol>
       <div class="grp">编程与算法</div>
       <ol>
         <li><a href="#c01"><span class="num">01</span>程序设计语言</a><em>重点 20 · 配图 6</em></li>
@@ -50,6 +54,35 @@
       </ol>
     </nav>
   </section>
+<section class="chapter" id="c00">
+<div class="ch-no">第 00 讲 · 计算机导论</div>
+<h1>计算机导论</h1>
+<p class="meta">Slide02-IntroToCS-2026.pdf（72 页） | 重点 16 条 · 细节 24 条 · 公式 1 处 · 配图 6 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c00-sec-00-知识地图">00 知识地图</a></li><li><a href="#c00-sec-01-计算机起源-从计算工具到机械计算机">01 计算机起源：从计算工具到机械计算机</a></li><li><a href="#c00-sec-02-机电计算机与电子计算机的诞生">02 机电计算机与电子计算机的诞生</a></li><li><a href="#c00-sec-03-四代计算机与摩尔定律">03 四代计算机与摩尔定律</a></li><li><a href="#c00-sec-04-计算机分类-趋势与第五代">04 计算机分类、趋势与第五代</a></li><li><a href="#c00-sec-05-著名科学家与-EDVAC-方案">05 著名科学家与 EDVAC 方案</a></li><li><a href="#c00-sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide02-IntroToCS-2026.pdf（72 页） | 重点 16 条 · 细节 24 条 · 公式 1 处 · 配图 6 张</blockquote>
+<h2 id="c00-sec-00-知识地图">00 知识地图</h2>
+<ul><li>历史线：早期计算工具 → 机械计算机 → 机电计算机 → 电子计算机，驱动力始终是计算需求。</li><li>人物线：巴贝奇（差分机/分析机）、爱达（第一位程序员）、图灵（图灵机/图灵测试）、冯·诺依曼（EDVAC 方案）。</li><li>代际线：四代计算机按核心逻辑器件划分——电子管 → 晶体管 → 中小规模集成电路 → 大规模/超大规模集成电路。</li></ul>
+<h2 id="c00-sec-01-计算机起源-从计算工具到机械计算机">01 计算机起源：从计算工具到机械计算机</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：计算工具随人类实践需求演进而发展：早期计算工具 → 机械计算机 → 机电计算机 → 电子计算机。</p><ul class="subs"><li>早期工具：手指（十进制计数）、结绳（结之多少，随物众寡）、算筹（祖冲之用于计算圆周率）、算盘（从唐代沿用）。</li><li>机械计算机：加法器（齿轮式，可加减）→ 乘法器（可四则运算）→ 提花织布机（穿孔卡控制）→ 差分机/分析机（复杂运算）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：帕斯卡与莱布尼茨把计算从手工推进到齿轮机械。</p><ul class="subs"><li>1642 年，法国人<b>布莱斯·帕斯卡</b>制成手摇齿轮进位加法器 <b>Pascaline</b>，帮助父亲计算税款。</li><li>1673 年，<b>莱布尼茨</b>改进加法器，制成能进行四则运算的<b>步进计算器</b>（乘法器），提出阶梯轴/莱布尼茨轮。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：1801 年雅卡尔发明<b>提花织布机</b>，用穿孔卡控制织花图样——可编程机器的里程碑，启发图灵机模型。</p><ul class="subs"><li>更换连串卡片即可改变图案而无需改动机械设计，是“用穿孔卡存储程序”的早期形态。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：<b>查尔斯·巴贝奇</b>设计差分机、提出分析机，被称为“<b>计算机之父</b>”。</p><ul class="subs"><li>差分机（Difference Engine，1822）：蒸汽驱动，计算精度达 6 位小数。</li><li>分析机（Analytical Engine，1833）：已包含<b>处理装置、存储装置、控制装置、输入装置、输出装置</b>五大部分，启发现代计算机系统；因超越当时科技水平未完成。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：<b>爱达·拉芙拉斯</b>（Ada Lovelace）被誉为世界上<b>第一位程序员</b>。</p><ul class="subs"><li>翻译巴贝奇早期的《分析机概论》，建议分析机采用二进制存储，预言机器能唱歌、绘画。</li><li>指出分析机可以编程，发现编程的基本要素（如循环、子程序）；美国国防部以她的名字命名编程语言 Ada。</li></ul></li></ul>
+<figure><img src="images/00/15-page.jpg" alt="巴贝奇、差分机与分析机" loading="lazy"><figcaption>图：查尔斯·巴贝奇——差分机（1822，蒸汽驱动，6 位小数）与分析机（1833，处理/存储/控制/输入/输出五装置），被称为计算机之父（课件 P15）</figcaption></figure>
+<figure><img src="images/00/16-page.jpg" alt="世界上第一位程序员爱达" loading="lazy"><figcaption>图：爱达·拉芙拉斯——翻译《分析机概论》、建议二进制存储、发现循环与子程序等编程要素，被誉为世界上第一位程序员（课件 P16）</figcaption></figure>
+<h2 id="c00-sec-02-机电计算机与电子计算机的诞生">02 机电计算机与电子计算机的诞生</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：机电计算机用<b>电磁继电器</b>替代机械元件，是机械向电子的过渡。</p><ul class="subs"><li>霍勒瑞斯：借鉴提花织布机的穿孔卡，制成<b>制表机</b>；1896 年创办 TMC，1911 年合并为 CTR，后改名 <b>IBM</b>。</li><li>德国康拉德·祖斯：1939–1941 年完成 <b>Z-3</b>，第一台完全由程序控制的机电计算机。</li><li>美国艾肯（哈佛大学）：受分析机启发，在 IBM 赞助下研制 <b>Mark-I / Mark-II</b>，全部使用继电器。</li><li>格瑞斯·霍普：团队记录了程序中的第一个 Bug；实现第一个编译语言和编译器；创造第一种商业编程语言 <b>COBOL</b>，被称为“编程语言之母”。</li><li>阿塔诺索夫与贝瑞：1939 年起研制 <b>ABC 机</b>，1942 年完成，第一台电子数字计算机的原型机，被称为“被遗忘的计算机之父”。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：<b>ENIAC</b> 是世界上第一台电子数字计算机（1946 年 2 月 15 日，美国宾夕法尼亚大学）。</p><ul class="subs"><li>全称 Electronic Numerical Integrator and Computer；莫奇利提出总体设计，埃克特负责工程技术，戈尔斯坦组织协调。</li><li>规模：占地约 170 平方米，使用 17468 只电子管、7200 个二极管、70000 只电阻，重达 30 吨（约），耗资近 49 万美元。</li><li>用途：计算非常复杂的弹道非线性方程组（军事与科学计算）。</li><li>局限：采用插线板和开关硬接线编程，改变任务需重新接线；程序与数据分离，没有“存储程序”。</li></ul></li><li class="point"><p class="pt"><span class="badge">8</span>：<b>UNIVAC</b> 是第一台批量生产、作为商品出售的电子计算机（1951 年，埃克特—莫奇利公司交付美国人口统计局）。</p><ul class="subs"><li>用于公众数据处理，不再只用于军事；1951 年美国大选中曾预告艾森豪威尔当选。</li></ul></li></ul>
+<figure><img src="images/00/24-page.jpg" alt="ENIAC 计算机" loading="lazy"><figcaption>图：ENIAC——1946 年 2 月 15 日在美国宾夕法尼亚大学诞生，世界上第一台电子数字计算机（课件 P24）</figcaption></figure>
+<h2 id="c00-sec-03-四代计算机与摩尔定律">03 四代计算机与摩尔定律</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">9</span>：计算机四代按<b>核心逻辑器件</b>划分，代际更替带来体积、速度、可靠性全面提升。</p></li></ul>
+<table><tr><th>代际</th><th>时间</th><th>逻辑元器件</th><th>主存 / 外存</th><th>软件与应用特点</th></tr><tr><td>第一代</td><td>1946—1958</td><td>电子管</td><td>水银延迟线、阴极射线管 / 穿孔卡</td><td>机器语言、汇编语言；体积大、速度低、可靠性差；军事与科学计算</td></tr><tr><td>第二代</td><td>1959—1964</td><td>晶体管</td><td>磁芯存储器 / 磁鼓、磁盘</td><td>出现高级语言和编译程序；体积、功耗、发热量大大降低；科学计算、数据处理、实时控制</td></tr><tr><td>第三代</td><td>1964—1971</td><td>中、小规模集成电路</td><td>半导体存储器 / 磁带、磁盘</td><td>引入操作系统、结构化程序设计语言；广泛应用各领域</td></tr><tr><td>第四代</td><td>1971 年至今</td><td>大规模、超大规模集成电路</td><td>存储容量进一步扩大</td><td>微处理器；1981 年 IBM PC5150，1984 年图形界面操作系统，1985 年起局域网/广域网兴起；高级语言广泛使用</td></tr></table>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">10</span>：<b>摩尔定律</b>（Moore’s Law，1965）：集成电路上可容纳的晶体管数<b>每隔 18 个月左右</b>增加一倍，性能提高一倍，价格同比下降一倍。</p><ul class="subs"><li>不是“每隔一年翻一倍”——2024 补考判断题即在此设坑。</li><li>今天受物理极限与制造成本制约，计算范式转向多核、云计算、专用处理器（AI）等。</li></ul></li></ul>
+<figure><img src="images/00/29-page.jpg" alt="计算机四代发展历程" loading="lazy"><figcaption>图：计算机的发展历程——第一代电子管、第二代晶体管、第三代集成电路、第四代大规模集成电路（课件 P29）</figcaption></figure>
+<h2 id="c00-sec-04-计算机分类-趋势与第五代">04 计算机分类、趋势与第五代</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">11</span>：计算机可按用途、处理对象与综合性能分类。</p><ul class="subs"><li>按用途：通用计算机、专用计算机；按处理对象：模拟计算机、数字计算机、混合型计算机。</li><li>按综合性能指标：巨型机、大型机、小型机、微型机、工作站和服务器。</li></ul></li><li class="point"><p class="pt"><span class="badge">12</span>：发展趋势：巨型化、微型化、多元化、智能化、专业化。</p><ul class="subs"><li>巨型化面向高性能计算（如天河一号、神威·太湖之光、Frontier）；微型化体现为台式机、笔记本、掌上电脑、嵌入式与智能终端。</li></ul></li><li class="point"><p class="pt"><span class="badge">13</span>：<b>第五代计算机</b>仍处于设想和研制阶段：把信息采集、存储处理、通信和人工智能结合在一起，从以处理数据信息为主转向以处理知识信息为主。</p><ul class="subs"><li>研究方向：量子计算机、光子计算机、神经网络计算机、生物计算机等。</li></ul></li></ul>
+<h2 id="c00-sec-05-著名科学家与-EDVAC-方案">05 著名科学家与 EDVAC 方案</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">14</span>：<b>阿兰·图灵</b>（Alan Turing，1912—1954），英国数学家、逻辑学家，计算机之父、人工智能之父。</p><ul class="subs"><li>1936 年发表《论可计算数及其在判定问题中的应用》，奠定计算机理论基础，提出计算模型“<b>图灵机</b>”。</li><li>1950 年 10 月发表《计算机器与智能》，提出“<b>图灵测试</b>”。</li><li>曾破解德军密码，提出“仿真系统”概念；图灵奖由美国计算机学会（ACM）设立，被称为计算机界的诺贝尔奖。</li></ul></li><li class="point"><p class="pt"><span class="badge">15</span>：<b>冯·诺依曼</b>总结的 <b>EDVAC 方案</b>（1945 年 6 月 30 日发布）奠定了现代计算机的基本结构。</p><ul class="subs"><li>三大要点：明确计算机由<b>五个部分组成</b>（运算器、控制器、存储器、输入设备、输出设备）；采用<b>二进制</b>计数和计算；采用<b>存储程序</b>方式。</li><li>存储程序：程序和数据存放在同一内存中，通过软件修改程序，而不是像 ENIAC 那样靠硬件重布线。</li><li>易混：ENIAC（1946）是第一台电子数字计算机，但奠定现代结构的是 EDVAC 方案（冯·诺依曼）。</li></ul></li><li class="point"><p class="pt"><span class="badge">16</span>：中国计算机事业：吴文俊提出“吴方法”，王选在汉字激光照排领域贡献突出，金怡濂等获国家最高科学技术奖；1958 年我国第一台通用数字电子计算机 103 机诞生。</p></li></ul>
+<figure><img src="images/00/58-page.jpg" alt="著名计算机科学家" loading="lazy"><figcaption>图：著名的计算机科学家——计算机理论和结构奠基人图灵、冯·诺依曼，以及吴文俊、王选、金怡濂等中国科学家（课件 P58）</figcaption></figure>
+<figure><img src="images/00/61-page.jpg" alt="冯·诺依曼与 EDVAC 方案" loading="lazy"><figcaption>图：冯·诺依曼 1945 年总结的 EDVAC 方案——明确五大部分、采用二进制计数和计算、采用存储程序方式，奠定现代计算机基本结构（课件 P61）</figcaption></figure>
+<h2 id="c00-sec-易错速查">易错速查</h2>
+<ul><li>世界第一台电子数字计算机是 ENIAC（1946，宾夕法尼亚大学）；ABC 只是原型机；第一台批量生产商品化计算机是 UNIVAC（1951）。</li><li>奠定现代计算机基本结构的是 EDVAC 方案（冯·诺依曼），不是 ENIAC。</li><li>“计算机之父”= 巴贝奇（差分机、分析机）；“第一位程序员”= 爱达；“人工智能之父/计算机之父”= 图灵；现代计算机结构 = 冯·诺依曼。</li><li>四代核心器件：电子管 → 晶体管 → 中小规模集成电路 → 大规模/超大规模集成电路；当前计算机属于第四代。</li><li>摩尔定律：约 18 个月翻一倍，1965 年提出，不是“每隔一年”。</li><li>存储程序 = 程序和数据同放一个内存、靠软件修改；ENIAC 是硬接线编程。</li><li>EDVAC 五部件 = 运算器、控制器、存储器、输入设备、输出设备；CPU 只包含运算器、控制器与寄存器。</li></ul>
+</section>
 <section class="chapter" id="c01">
 <div class="ch-no">第 01 讲 · 编程与算法</div>
 <h1>程序设计语言</h1>
@@ -91,10 +124,11 @@
 <h2 id="c02-sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：数据结构研究非数值计算问题中操作对象及其关系与运算，三要素答题须写全。</p><ul class="subs"><li>对象：存储的基本单元，要处理的「东西」或「实体」。</li><li>关系：对象间的联系与组织方式，即如何关联与排列。</li><li>运算：对数据对象可施加的处理动作。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：数据是能输入程序并被计算机程序处理的符号的总称；数据元素是组成数据的基本单位，数据项是构成元素的最小单位。</p><ul class="subs"><li>数据元素常作整体处理，又称结点或记录；数据项不可分割，又称字段或域。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：逻辑结构决定算法怎么设计，存储结构决定算法怎么实现；三方面内容＝逻辑结构＋存储结构＋数据的运算。</p><ul class="subs"><li>逻辑结构指出结点排列顺序；存储结构是物理表示；运算包括查找、插入、删除、修改、合并、排序与统计。</li><li>术语约定：为免混淆，逻辑结构统称数据结构，物理结构统称存储结构。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：非数值问题各有数学模型，常见三类对应线性、树、图结构。</p></li></ul>
 <h2 id="c02-sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：线性表由 n（n≥0）个性质相同的数据元素构成的有限序列；非空表中每个元素有唯一直接前驱与直接后继。</p><ul class="subs"><li>元素个数 n 即线性表的长度，n 为 0 时称空表。</li><li>记法：(a1,…,ai-1,ai,ai+1,…an)，ai 的位序即它在线性表中的位置。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：顺序存储把逻辑相邻的结点放在物理相邻的存储单元，关系由邻接体现——只存结点的值，不存结点之间的关系。</p><ul class="subs"><li>地址公式：第 i 个结点的存储地址可由基地址一次算出（见本节末公式块），关键在每结点占用量相同。</li><li>前提：同类型元素占空间相同，故后继与前驱相隔一个常量。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：地址连续换来随机存取——只要确定基地址即可任取第 i 个元素，故顺序表是随机存取结构。</p><ul class="subs"><li>优势：可随机定位任意元素；通常用数组表示，与顺序表结构类似，便于程序设计。</li><li>劣势：须预先确定数据元素最大个数并分配空间，不便于扩充表。</li><li>劣势：插入与删除效率很低，往往要成批移动后续元素；适于不常插删、元素相对稳定的线性表。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：基本运算包括初始化、求表长、存取、查找、插入、删除。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：顺序表操作可分两类：按位序存取与按值查找靠地址公式 O(1) 直达；插删要移动其后元素，位置越靠前搬得越多。</p></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：线性表由 n（n≥0）个性质相同的数据元素构成的有限序列；非空表中每个元素有唯一直接前驱与直接后继。</p><ul class="subs"><li>元素个数 n 即线性表的长度，n 为 0 时称空表。</li><li>记法：(a1,…,ai-1,ai,ai+1,…an)，ai 的位序即它在线性表中的位置。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：顺序存储把逻辑相邻的结点放在物理相邻的存储单元，关系由邻接体现——只存结点的值，不存结点之间的关系。</p><ul class="subs"><li>地址公式：第 i 个结点的存储地址可由基地址一次算出（见本节末公式块），关键在每结点占用量相同。</li><li>0 下标写法：\(\mathrm{LOC}(A[i])=\mathrm{base}+i\cdot L\)（i 从 0 起）；2025 真题：A[5]=1032、每元素 4 单元 → base = 1032 − 5×4 = 1012。</li><li>前提：同类型元素占空间相同，故后继与前驱相隔一个常量。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：地址连续换来随机存取——只要确定基地址即可任取第 i 个元素，故顺序表是随机存取结构。</p><ul class="subs"><li>优势：可随机定位任意元素；通常用数组表示，与顺序表结构类似，便于程序设计。</li><li>劣势：须预先确定数据元素最大个数并分配空间，不便于扩充表。</li><li>劣势：插入与删除效率很低，往往要成批移动后续元素；适于不常插删、元素相对稳定的线性表。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：基本运算包括初始化、求表长、存取、查找、插入、删除。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：顺序表操作可分两类：按位序存取与按值查找靠地址公式 O(1) 直达；插删要移动其后元素，位置越靠前搬得越多。</p></li></ul>
 <figure><img src="images/02/14-alt.jpg" alt="计算机内存与地址" loading="lazy"><figcaption>图：计算机内存与地址——内存条上的连续存储单元与地址编号（课件 P14）</figcaption></figure>
 <figure><img src="images/02/22-fig.jpg" alt="顺序表可视化实验室" loading="lazy"><figcaption>图：顺序表·可视化实验室界面，可逐格演示 base 与 i 指针的移动（<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-structure/sequential-list-lab/index.html">顺序表实验室</a> · <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-structure/sorting-lab/index.html">顺序表排序实验室</a>）</figcaption></figure>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{LOC}(a_i)=\mathrm{LOC}(a_1)+(i-1)\cdot L\) —— 由基地址直接算出第 i 个元素位置，L 为每个元素所占存储量</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{LOC}(A[i])=\mathrm{base}+i\cdot L\) —— 下标从 0 起时；2025 填空：A[5]=1032、L=4 → base=1012</blockquote>
 <h2 id="c02-sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：链表把结点离散地放在内存各处，靠结点里的指针串出逻辑先后次序。</p><ul class="subs"><li>对比：顺序表靠地址相邻体现相邻关系，链表靠 next 指针体现。</li><li>代价是失去了「随机存取」：顺序表只要算出地址就能一步取到第 i 个元素（像按门牌号找房），链表不知道第 i 个结点在哪，只能从头顺着 next 一个个走过去。</li></ul></li></ul>
 <figure><img src="images/02/50-embed.jpg" alt="顺序表与链表的访问方式对比" loading="lazy"><figcaption>图：顺序表靠记住座位号定位，链表靠记住后面那个人是谁（课件 P50）</figcaption></figure>
@@ -138,7 +172,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：算法五性——输入（0 或多个）、输出（至少一个）、明确、有限、有效。</p><ul class="subs"><li>明确：每一步都不含糊；有限：有限步内结束；有效：每步能在当前机器上执行。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：判断算法看两问：能不能解决、多快能解决；规模一大，差距被放大。</p><ul class="subs"><li>结论：硬件升级救得了一时，救不了规模爆炸。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：复杂度只关注资源随输入规模增长的速率，代码与硬件只影响常数。</p><ul class="subs"><li>两类：时间复杂度与空间复杂度。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：O 是增长上界「屋顶」，Ω 是增长下界「地板」，Θ 表示上下界一致。</p><ul class="subs"><li>f(n)=O(g(n)) 当且仅当 g(n)=Ω(f(n))；断言 Θ(n²) 须同时给出下界。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：快慢顺序 O(1)＜O(log n)＜O(n)＜O(n log n)＜O(n²)＜O(2ⁿ)、O(n!)。</p><ul class="subs"><li>对应：O(1) 哈希、O(log n) 二分查找、O(n) 线性查找、O(n log n) 快排归并堆排、O(n²) 选择排序。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两种查找的代价——线性查找逐一比对为 O(n)，二分查找折半排除区间为 O(log n)；选择排序每轮遍历未排序部分，总比较数固定为 n(n−1)/2，故为 Θ(n²)。</p></li></ul>
 <figure><img src="images/02/96-fig.jpg" alt="不同复杂度级别的增长曲线" loading="lazy"><figcaption>图：复杂度级别随规模增长的曲线对比</figcaption></figure>
 <h2 id="c02-sec-易错速查">易错速查</h2>
-<ul><li>数据元素是基本单位，数据项才是最小单位</li><li>顺序表随机存取，链表不随机存取</li><li>栈顶是唯一插删端，队头是删除端、队尾是插入端</li><li>递归压栈出栈</li><li>二叉堆插入是向上调整，删除最小是向下调整</li><li>O 只是上界，断言 Θ(n²) 须同时给出下界</li></ul>
+<ul><li>数据元素是基本单位，数据项才是最小单位</li><li>顺序表随机存取，链表不随机存取</li><li>数组地址公式看清下标起点：1 下标乘 (i−1)，0 下标乘 i</li><li>栈顶是唯一插删端，队头是删除端、队尾是插入端</li><li>递归压栈出栈</li><li>二叉堆插入是向上调整，删除最小是向下调整</li><li>O 只是上界，断言 Θ(n²) 须同时给出下界</li></ul>
 </section>
 <section class="chapter" id="c03">
 <div class="ch-no">第 03 讲 · 编程与算法</div>
@@ -151,7 +185,7 @@
 <h2 id="c03-sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：图是二元组 G=(V,E)，V 是非空有限顶点集，E 是 V 中元素的无序对所组成的集合。</p><ul class="subs"><li>无向图的边记作无序对 {vᵢ,vⱼ}，故不分方向；有向图的边改由有序对组成，(u,v) 与 (v,u) 是两条不同的边。</li><li>有向图的边有起点与终点：u 是 e 的起点（尾），v 是 e 的终点（头）。</li><li>关联与端点：称 e 与 vᵢ、vⱼ 关联，e 连接 vᵢ 和 vⱼ，vᵢ、vⱼ 是 e 的端点。</li><li>相邻：vᵢ 和 vⱼ 互称相邻（adjacent 或 neighbors），彼此的边称邻边。</li></ul></li></ul>
 <figure><img src="images/03/08-alt.jpg" alt="现实中的图：地铁、社会网络与师承树" loading="lazy"><figcaption>图：现实中的图——地铁线路图、社会网络与学者师承树（课件 P8）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：度是与顶点关联的边数；无向图直接数，有向图须分开数出度与入度。</p><ul class="subs"><li>无向图：d(v) 就是与 v 关联的边数，一条边对其两个端点各计一次。</li><li>握手定理：全体顶点的度数之和等于边数的两倍——Σ d(v) = 2|E|。</li><li>有向图：出度 d⁺(v) 是 v 的出边数，入度 d⁻(v) 是 v 的入边数；d(v)=d⁺(v)+d⁻(v)。</li><li>两者关系：无向图中每条边给两个端点各记一次，故 d⁺(v)=d⁻(v)=d(v)/2；问度先问方向。</li><li>完全图是极端情形：任意两顶点间都有边的简单图，n 个顶点的完全图记作 Kₙ，边数为 n(n−1)/2。</li><li>两种存储：邻接表按顶点列出其邻接边，省空间、宜稀疏图；邻接矩阵用矩阵记顶点间是否相邻，判边 O(1)、宜稠密图。同一张图两种存法都成立（课件 P19–P20）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：子图要求顶点集与边集两方面的包含同时成立。</p><ul class="subs"><li>若 V(H)⊆V(G) 且 E(H)⊆E(G)，则 H 是 G 的子图；若 H≠G 则称真子图。</li><li>两条包含缺一不可，只保留其中一条就不成立。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：生成子图保留全部顶点、边可自选；导出子图的边则由顶点集强制决定。</p><ul class="subs"><li>生成子图：H⊆G 且 V(H)=V(G)，边集可任意删减，只要仍满足 E(H)⊆E(G)。</li><li>导出子图：H 包含 G 在 V(H) 中的所有边，两端点都在 V(H) 内的边一条都不能少。</li><li>判据只有两条——顶点是否全留、边是自选还是被强制。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：度是与顶点关联的边数；无向图直接数，有向图须分开数出度与入度。</p><ul class="subs"><li>无向图：d(v) 就是与 v 关联的边数，一条边对其两个端点各计一次。</li><li>握手定理：全体顶点的度数之和等于边数的两倍——Σ d(v) = 2|E|。</li><li>有向图：出度 d⁺(v) 是 v 的出边数，入度 d⁻(v) 是 v 的入边数；d(v)=d⁺(v)+d⁻(v)。</li><li>两者关系：无向图中每条边给两个端点各记一次，故 d⁺(v)=d⁻(v)=d(v)/2；问度先问方向。</li><li>完全图是极端情形：任意两顶点间都有边的简单图，n 个顶点的完全图记作 Kₙ，边数为 n(n−1)/2。</li><li>保证连通的最少边数：n 个顶点的无向图，最多可有 C(n−1,2) 条边仍不连通（孤立一个点、其余构成完全图）；因此保证连通的边数至少为 C(n−1,2)+1。例：n=7 → C(6,2)+1 = 16 条（2024 补考真题）。</li><li>两种存储：邻接表按顶点列出其邻接边，省空间、宜稀疏图；邻接矩阵用矩阵记顶点间是否相邻，判边 O(1)、宜稠密图。同一张图两种存法都成立（课件 P19–P20）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：子图要求顶点集与边集两方面的包含同时成立。</p><ul class="subs"><li>若 V(H)⊆V(G) 且 E(H)⊆E(G)，则 H 是 G 的子图；若 H≠G 则称真子图。</li><li>两条包含缺一不可，只保留其中一条就不成立。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：生成子图保留全部顶点、边可自选；导出子图的边则由顶点集强制决定。</p><ul class="subs"><li>生成子图：H⊆G 且 V(H)=V(G)，边集可任意删减，只要仍满足 E(H)⊆E(G)。</li><li>导出子图：H 包含 G 在 V(H) 中的所有边，两端点都在 V(H) 内的边一条都不能少。</li><li>判据只有两条——顶点是否全留、边是自选还是被强制。</li></ul></li></ul>
 <figure><img src="images/03/15-alt.jpg" alt="树的定义：树叶、分枝点与两种根" loading="lazy"><figcaption>图：树的定义——树叶、分枝点，以及以不同顶点为根得到的两棵有根树（课件 P15）</figcaption></figure>
 <figure><img src="images/03/14-alt.jpg" alt="子图、生成子图与导出子图" loading="lazy"><figcaption>图：子图的三种身份——G′ 是导出子图，G″ 是生成子图（课件 P14）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：树是无回路的连通无向图；森林则是每个连通分支都是树的图——图、树、森林是层层收紧的关系。</p><ul class="subs"><li>图：顶点集与边集的任意结构，边可以随意连、可以不连通、可以有回路。</li><li>树 = 无回路 + 连通：在图的基础上加这两个限制；常记作 T；树中最长路的长度称树的高，度为 1 的顶点称树叶，其余称分枝点，树的边称树枝。</li><li>森林 = 把「连通」这一条放宽，但要求每个连通分支（最大可达的连通子图）都无回路；若只有一个分支，它就是一棵树。</li><li>包含关系：树 ⊂ 森林 ⊂ 图——树是只有一个连通分支的森林，森林是每个分支都无回路的图。</li><li>根可任选：任意指定一个顶点为根，就把无根树转成有根树；选择不同的根会产生不同的有根树，同一顶点在不同根下可能在树叶与分枝点之间变化。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：G 的树与 G 的生成树只差「顶点是否全留」。</p><ul class="subs"><li>T 是 G 的子图并且为树，则称 T 为 G 的树；T 既是 G 的树又是 G 的生成子图，则称 T 为 G 的生成树。</li><li>生成树必覆盖 G 的全部顶点，恰含 n−1 条边；连通图的生成树不唯一。</li><li>原因：只要还能加进一条不成环的边，就存在另一棵生成树。</li></ul></li></ul>
@@ -161,6 +195,7 @@
 <blockquote class="formula"><span class="fl">公式</span>\(G=(V,E)\) —— V 为非空有限顶点集，E 为 V 中元素的无序对所组成的集合（课件 P12）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(d(v)=d^{+}(v)+d^{-}(v)\) —— 有向图中顶点 v 的关联边数等于其出度加入度（课件 P13）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(\sum_{v} d(v)=2|E|\) —— 握手定理，全体顶点度数之和为边数的两倍（无向图）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(|E|_{\min}=C(n-1,2)+1=\frac{(n-1)(n-2)}{2}+1\) —— n 个顶点无向图保证连通的最少边数</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(H\subseteq G \iff V(H)\subseteq V(G)\ \text{且}\ E(H)\subseteq E(G)\) —— 子图判定式；再取 \(V(H) = V(G)\) 即得生成子图（课件 P14）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(T 为 G 的生成树 ⟺ T 是 G 的树且为 G 的生成子图\) —— 生成树定义式（课件 P16）</blockquote>
 <h2 id="c03-sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</h2>
@@ -179,7 +214,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：dist 的层数在等权图上就是最短距离，这是 BFS 与 DFS 的本质差别。</p><ul class="subs"><li>语义：dist 记录顶点到起点的边数距离，即 BFS 的层号。</li><li>理由：按层推进，每层顶点都经上一层首次到达，故层号即最少边数。</li><li>边界：边权不等时层数不等于最优代价，带权图不适用此结论。</li><li>例：以 K 为起点，B=1、D=2、E=3、G=4（课件 P34）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：邻接顺序不定，BFS 生成树就不唯一。</p><ul class="subs"><li>课件原话：未说明顺序（如字母序）时，有些地方边可任意选取。</li><li>后果：不同的选择导致不同的生成树——以 K 为起点，顺序不同会得到两棵不同的 BFS 生成树。</li></ul></li></ul>
 <figure><img src="images/03/34-alt.jpg" alt="不同访问顺序生成不同的 BFS 树" loading="lazy"><figcaption>图：同一图两种访问顺序得到两棵不同的 BFS 生成树，节点旁标出访问层级（课件 P34）</figcaption></figure>
 <h2 id="c03-sec-易错速查">易错速查</h2>
-<ul><li>有向图中 (u,v) 与 (v,u) 是两条不同的边</li><li>有向图问度先问方向，d(v)=d⁺(v)+d⁻(v)</li><li>Kₙ 的边数是 n(n−1)/2，不是 n²</li><li>生成子图边可自选，导出子图边被强制</li><li>生成树须覆盖全部顶点，边数恰为 n−1</li><li>DFS 只找到通路，BFS 才给无权图最短距离</li><li>BFS 顶点入队前必须先赋值 dist(v)=dist(u)+1</li></ul>
+<ul><li>有向图中 (u,v) 与 (v,u) 是两条不同的边</li><li>有向图问度先问方向，d(v)=d⁺(v)+d⁻(v)</li><li>Kₙ 的边数是 n(n−1)/2，不是 n²</li><li>n 个顶点保证连通至少 C(n−1,2)+1 条边，不是 n−1 条（n−1 是已连通图生成树的边数）</li><li>生成子图边可自选，导出子图边被强制</li><li>生成树须覆盖全部顶点，边数恰为 n−1</li><li>DFS 只找到通路，BFS 才给无权图最短距离</li><li>BFS 顶点入队前必须先赋值 dist(v)=dist(u)+1</li></ul>
 </section>
 <section class="chapter" id="c04">
 <div class="ch-no">第 04 讲 · 编程与算法</div>
@@ -282,13 +317,14 @@
 <h2 id="c06-sec-03-性能度量与指令执行">03 性能度量与指令执行</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 时间由三个因子决定——指令数、CPI、时钟频率。</p><ul class="subs"><li>公式：CPU 时间 = 指令数 × CPI × 时钟周期 = 指令数 × CPI ÷ 时钟频率。</li><li>指令数：执行该程序所需的总指令数量。</li><li>CPI（每条指令的时钟周期数）：执行某个程序时每条指令所需时钟周期的平均数。</li><li>口径：每秒周期数（cycles per second）就是时钟频率；「每秒执行多少条指令」这类口径由指令数与 CPU 时间算出，与上式等价——答题以课件的三因子为准。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：执行一条指令包含取指、译码、执行、访存、写回五个步骤。</p><ul class="subs"><li>取指 IF 从指令存储器读指令；译码 ID 同时读寄存器；执行 EXE 执行操作或算地址；访存 MEM 读操作数；写回 WB 把结果写回寄存器。</li></ul></li></ul>
 <figure><img src="images/06/40-alt.jpg" alt="指令执行过程与数据通路" loading="lazy"><figcaption>图：五个处理步骤与数据通路——PC、指令存储器、寄存器文件、ALU 与数据存储器之间的信号流（课件 P40）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：实现方式有三档——单周期、多周期、流水线，差别在一条指令要占几个时钟周期。</p><ul class="subs"><li>单周期：一条指令占一个时钟周期，简单但慢——周期由最慢的指令定，一条执行完才取下一条，五步中四步硬件闲置（图中标 waste）。</li><li>多周期：一条指令跨多个周期、周期数可变，周期只需覆盖最慢一步，频率更高、功能单元可复用；代价是要加内部状态寄存器与更复杂的控制。</li><li>流水线：在多周期基础上，利用各阶段电路可并行执行的特点，让五个阶段在时间上重叠；无气泡时速度是原来的 5 倍。</li><li>上限与代价：继续加深流水会抬高分支误判代价与功耗，现代 CPU 不再一味堆长流水。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：实现方式有三档——单周期、多周期、流水线，差别在一条指令要占几个时钟周期。</p><ul class="subs"><li>单周期：一条指令占一个时钟周期，简单但慢——周期由最慢的指令定，一条执行完才取下一条，五步中四步硬件闲置（图中标 waste）。</li><li>多周期：一条指令跨多个周期、周期数可变，周期只需覆盖最慢一步，频率更高、功能单元可复用；代价是要加内部状态寄存器与更复杂的控制。</li><li>流水线：在多周期基础上，利用各阶段电路可并行执行的特点，让五个阶段在时间上重叠；无气泡时速度是原来的 5 倍。</li><li>上限与代价：继续加深流水会抬高分支误判代价与功耗，现代 CPU 不再一味堆长流水。</li><li>多作业流水排程：各阶段可重叠时，最短总时间 = 各阶段时间之和 + (作业数−1) × 最慢阶段时间。例：3 个作业各经过输入 2 ms、计算 3 ms、输出 4 ms，总时间 = (2+3+4)+(3−1)×4 = 17 ms（2024 正考真题）。</li></ul></li></ul>
 <figure><img src="images/06/48-alt.jpg" alt="单周期实现的时序与硬件浪费" loading="lazy"><figcaption>图：单周期实现——一个周期走完五步，其余时间与硬件被闲置（课件 P48）</figcaption></figure>
 <figure><img src="images/06/49-alt.jpg" alt="多周期实现的时序展开" loading="lazy"><figcaption>图：多周期实现——五个步骤分摊到不同周期，功能单元可跨指令复用（课件 P49）</figcaption></figure>
 <figure><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
 <p class="warn">⚠ 注意：加速比 ≠ 恒为 5，5 倍是无气泡重叠的上限；级数更多 ≠ 性能更好。</p>
 <blockquote class="formula"><span class="fl">公式</span>\(T_{\text{CPU}}=\text{指令数}\times CPI\times T_{\text{clk}}=\frac{\text{指令数}\times CPI}{f}\) —— 课件 P42、P108 原文</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(f=\frac{1}{T_{\text{clk}}}\) —— 500 ps ↔ 2 GHz，250 ps ↔ 4 GHz（课件 P41）</blockquote>
+<blockquote class="formula"><span class="fl">公式</span>\(T_{\text{新}}=\frac{T_{\text{CPU}}}{k}+T_{\text{I/O}}\) —— 仅 CPU 提速 k 倍；2024 补考：150 s 中 CPU 120 s、I/O 30 s，CPU 提速 50% → 120/1.5+30=110 s</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(S\leq k=5\) —— 五级重叠的上限（课件 P51）</blockquote>
 <h2 id="c06-sec-04-CPU-与-GPU">04 CPU 与 GPU</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 与 GPU 的分工由结构决定——一个靠控制与缓存，一个靠并行运算单元。</p><ul class="subs"><li>CPU：核心少但单核强，控制单元与 Cache 占比大，擅长分支多、串行性强的通用计算。</li><li>GPU：控制单元很小，绝大部分面积是密集排列的 ALU 阵列，擅长图形与大规模并行计算，单核弱但吞吐高。</li><li>现代芯片把两者集成在同一颗 SoC 上（GPU、NPU、基带、ISP 等模块并存），按任务性质分配给不同单元。</li></ul></li></ul>
@@ -315,7 +351,7 @@
 <figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
 <p class="warn">⚠ 注意：互斥 ≠ 死锁，互斥时进程仍能推进；死锁四条件 ≠ 死锁成因，还需等待关系真正成环。</p>
 <h2 id="c06-sec-易错速查">易错速查</h2>
-<ul><li>五部件说整机，CPU 只含控制器、运算器、寄存器</li><li>哈佛结构只分离指令与数据，不是冯氏的升级版</li><li>机器语言是 0/1 码，汇编须经汇编程序转换</li><li>课件里的 MIPS 是 RISC 指令集，不是性能指标</li><li>单周期等一条指令走完五步，其余四步硬件闲置</li><li>流水线加速上限是级数 5，遇误判要打折</li><li>Cache 是 SRAM、内存是 DRAM，前者纳秒级且只有 KB～MB</li><li>同一个符号的含义可由状态决定（进程三态、临界区判定）</li></ul>
+<ul><li>五部件说整机，CPU 只含控制器、运算器、寄存器</li><li>哈佛结构只分离指令与数据，不是冯氏的升级版</li><li>机器语言是 0/1 码，汇编须经汇编程序转换</li><li>课件里的 MIPS 是 RISC 指令集，不是性能指标</li><li>单周期等一条指令走完五步，其余四步硬件闲置</li><li>流水线加速上限是级数 5，遇误判要打折；多作业排程总时间 = 各阶段时间之和 + (n−1)×最慢阶段</li><li>CPU 局部加速只缩短 CPU 时间，I/O 时间不变，总时间要分段算完再相加</li><li>Cache 是 SRAM、内存是 DRAM，前者纳秒级且只有 KB～MB</li><li>同一个符号的含义可由状态决定（进程三态、临界区判定）</li></ul>
 </section>
 <section class="chapter" id="c07">
 <div class="ch-no">第 07 讲 · 系统与网络</div>
@@ -369,7 +405,7 @@
 <figure><img src="images/08/22-alt.jpg" alt="路由器拓扑与下一跳路由表" loading="lazy"><figcaption>图：R1–R5 拓扑与 R2 的路由表——三个条目 D→R3、E→R3、F→R5，所以去 D 和 E 都先交给 R3、去 F 交给 R5；绿色分组正从主机 C 进入 R2，棕箭头表示按分组头里的目的地址查表、再送往下一跳（课件 P22）</figcaption></figure>
 <figure><img src="images/08/24-alt.jpg" alt="在线路由实验平台界面" loading="lazy"><figcaption>图：routing-lab 首屏——顶部为 Dijkstra 链路状态与轮次选择，中部 H1–H6 终端与 R1–R5 拓扑、链路标权重（课件 P24）—— <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/routing-lab/">点击打开路由实验平台</a></figcaption></figure>
 <h2 id="c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：网络协议是为数据交换建立的规则、标准或约定，由语法、语义、时序三要素构成，双方须共同遵守、互相理解。</p><ul class="subs"><li>语法管数据的格式（如何讲），语义管要完成的功能，时序管各种操作的顺序。</li><li>设计目的五项：可靠性、资源分配、拥塞问题、自适应性、安全问题。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：分层是为降低设计复杂性；同层实体称对等实体，层与协议的集合称协议栈。</p><ul class="subs"><li>相邻层之间的接口，定义下层向上层提供哪些原语操作与服务。</li><li>层次栈每层都在下一层基础上建立，故障定位与协议演进都更容易。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：OSI 七层是理想模型，TCP/IP 四层是现实协议栈，合层只在两处。</p><ul class="subs"><li>OSI 七层：物理传 0/1、链路装帧、网络选路、传输保正确并屏蔽硬件，会话、表示、应用管上层服务。</li><li>TCP/IP 四层：网络接口层、互联网层（IPv4/IPv6）、传输层（TCP/UDP）、应用层。</li><li>对照：应用层并 OSI 表示层与会话层，网络接口层并链路层与物理层。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：网络协议是为数据交换建立的规则、标准或约定，由语法、语义、时序三要素构成，双方须共同遵守、互相理解。</p><ul class="subs"><li>语法管数据的格式（如何讲），语义管要完成的功能，时序管各种操作的顺序。</li><li>设计目的五项：可靠性、资源分配、拥塞问题、自适应性、安全问题。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：分层是为降低设计复杂性；同层实体称对等实体，层与协议的集合称协议栈。</p><ul class="subs"><li>相邻层之间的接口，定义下层向上层提供哪些原语操作与服务。</li><li>层次栈每层都在下一层基础上建立，故障定位与协议演进都更容易。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：OSI 七层是理想模型，TCP/IP 四层是现实协议栈，合层只在两处。</p><ul class="subs"><li>OSI 七层：物理传 0/1、链路装帧、网络选路、传输保正确并屏蔽硬件，会话、表示、应用管上层服务。</li><li>TCP/IP 四层：网络接口层、互联网层（IPv4/IPv6）、传输层（TCP/UDP）、应用层。</li><li>对照：应用层并 OSI 表示层与会话层，网络接口层并链路层与物理层。</li><li>服务关系：直接为会话层提供服务的是<b>传输层</b>；自下而上第一个提供端到端服务的层次也是<b>传输层</b>（网络层主机到主机，链路层/物理层点到点）。</li></ul></li></ul>
 <figure><img src="images/08/34-alt.jpg" alt="OSI 七层与 TCP/IP 四层对照" loading="lazy"><figcaption>图：OSI 七层与 TCP/IP 四层左右并排，层数 7 对 4，合层发生在应用层与网络接口层两处（课件 P34）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：设备看层——交换机工作在链路层，路由器工作在网络层，差别在「拆到哪一层」。</p><ul class="subs"><li>判据：交换机只认 MAC 帧头、按帧转发，不看 IP；路由器要拆到 IP 头、查路由表选路，再重新封装成新帧发出。</li><li>对上 P37 的封装路径：主机→交换机→路由器→交换机→主机，每过一台交换机只剥到帧，每过一台路由器剥到分组。</li></ul></li></ul>
 <h2 id="c08-sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</h2>
@@ -379,7 +415,7 @@
 <h2 id="c08-sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：终端从计算机、手机扩展到物；5G 用 eMBB、mMTC、URLLC 三类场景支撑万物互联。</p><ul class="subs"><li>三段演进：计算机为终端的互联网 → 手机为终端的移动通信网 → 终端扩展到物（物联网）。</li><li>1G 模拟语音、2G 数字提容量、3G 移动宽带 MBB、4G 更大容量；5G 再升速率、降时延、扩容量。</li><li>判据：eMBB（大带宽）、mMTC（海量连接）、URLLC（低时延高可靠）是同一代 5G 的三种场景，不是三代技术。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：物联网把物品连网，实现 4A 的识别、交换与管理；感知层靠 RFID 与 WSN。</p><ul class="subs"><li>4A：任何物体、任何人、任何时间、任何地点；1999 年 MIT 提出，2005 年 ITU 定义。</li><li>RFID 靠射频非接触识别（电子标签），按供电分无源、有源、半有源。</li><li>WSN 由大量传感器节点自组织成网，三要素为传感器、感知对象、观察者，特点是以数据为中心。</li></ul></li></ul>
 <h2 id="c08-sec-易错速查">易错速查</h2>
-<ul><li>边缘路由器是路径第一跳，不等于核心中任意一台路由器。</li><li>路由是全局算路，转发是逐分组查表，两者不能互换。</li><li>传输用比特、10^3 进制；存储用字节、2^10 进制，1 B = 8 bit。</li><li>OSI 七层与 TCP/IP 四层只在应用层、网络接口层两处合层。</li><li>OSI 网络层兼有无连接与面向连接，IP 只支持无连接。</li><li>交换机止于链路层，路由器止于网络层。</li><li>物联网主体是物，WSN 以数据为中心。</li></ul>
+<ul><li>边缘路由器是路径第一跳，不等于核心中任意一台路由器。</li><li>路由是全局算路，转发是逐分组查表，两者不能互换。</li><li>传输用比特、10^3 进制；存储用字节、2^10 进制，1 B = 8 bit。</li><li>OSI 七层与 TCP/IP 四层只在应用层、网络接口层两处合层。</li><li>直接为会话层提供服务的是传输层；第一个端到端层次是传输层。</li><li>OSI 网络层兼有无连接与面向连接，IP 只支持无连接。</li><li>交换机止于链路层，路由器止于网络层。</li><li>物联网主体是物，WSN 以数据为中心。</li></ul>
 </section>
 <section class="chapter" id="c09">
 <div class="ch-no">第 09 讲 · 系统与网络</div>
@@ -419,7 +455,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：小实例手算一遍就懂：p=3、q=11 → 模数 N=33、φ=20，取公钥指数 E=7、私钥指数 D=3。</p><ul class="subs"><li>m=4 加密：4^7=16384，mod 33 得 16；解密：16^3=4096，mod 33 回到 4。</li><li>再看一组：p=47、q=71 → N=3337、φ=3220，取公钥 E=79、私钥 D=1019；m=688 加密得 1570，解密回 688。</li><li>公钥 E 与私钥 D 只是互为模 φ(N) 的逆元，谁当公钥都行：P77 取 E=3、D=7，P78 实例取 E=7、D=3，3×7=21≡1 (mod 20)，两页是同一对。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：模数 N 取 2048、3072、4096 位二进制；已知 N 求 p、q 就是破解 RSA，目前无多项式算法。</p></li></ul>
 <figure><img src="images/09/77-alt.jpg" alt="RSA 造钥匙五步与破解难度" loading="lazy"><figcaption>图：p=3、q=11 走一遍造钥匙五步——两质数、相乘得 N=33、欧拉函数 T=20（即 φ(N)）、选公钥 E=3（质数、1&lt;E&lt;T、不是 T 的因子）、算私钥 D=7（D×E mod T=1）；底部标注现代 N 为 2048/3072/4096 位，破解即已知 N 求 p 和 q（课件 P77）</figcaption></figure>
 <h2 id="c09-sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：公钥体制的正面用法是用接收者的公钥加密——谁都能加密，只有收件人私钥能解。</p><ul class="subs"><li>常用公钥算法：RSA、椭圆曲线算法（如国密 SM2）；公钥可在公开信道分发，正好解掉对称的密钥分发难题。</li><li>代价是慢：实际方案用公钥协商会话密钥，数据仍交回对称密钥加密。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：散列函数把任意长度消息压成定长摘要，两条性质是单向与抗碰撞。</p><ul class="subs"><li>单向：由摘要难以反推原文，故不能替代加密；抗碰撞：难以找到摘要相同的两条消息。</li><li>王小云以模差分比特分析法破解 MD5、SHA-1 的强碰撞性，两者逐步淘汰。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：三重方案＝散列 + 私钥签名 + 公钥加密，一次给出完整性、真实性、不可否认与保密性。</p><ul class="subs"><li>发送方三步：① 对明文算散列 H(m) 得定长摘要；② 用自己的私钥加密摘要，得到签名；③ 把「明文 + 签名」用接收者公钥加密，再发出。</li><li>接收方反向三步：① 用自己的私钥解密，拿回明文与签名；② 用发送者公钥解开签名，还原摘要；③ 对收到的明文重算散列，与摘要比对，一致才收。</li><li>谁用哪把钥匙：加密用收件人公钥（只有收件人解得开），签名用发件人私钥（只有发件人签得出），两把钥匙方向相反，不能混。</li><li>各管一项：散列保完整性、私钥签名保真实性与不可否认、公钥加密保保密性；单纯加密给不出不可否认性，因对称密钥双方都有。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：公钥体制的正面用法是用接收者的公钥加密——谁都能加密，只有收件人私钥能解。</p><ul class="subs"><li>常用公钥算法：RSA、椭圆曲线算法（如国密 SM2）；公钥可在公开信道分发，正好解掉对称的密钥分发难题。</li><li>代价是慢：实际方案用公钥协商会话密钥，数据仍交回对称密钥加密。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：散列函数把任意长度消息压成定长摘要，两条性质是单向与抗碰撞。</p><ul class="subs"><li>单向：由摘要难以反推原文，故不能替代加密；抗碰撞：难以找到摘要相同的两条消息。</li><li>王小云以模差分比特分析法破解 MD5、SHA-1 的强碰撞性，两者逐步淘汰。</li><li>散列把任意长消息压成定长摘要，数字签名只需对摘要签名，因此能<b>缩短签名长度</b>并减少计算量。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：三重方案＝散列 + 私钥签名 + 公钥加密，一次给出完整性、真实性、不可否认与保密性。</p><ul class="subs"><li>发送方三步：① 对明文算散列 H(m) 得定长摘要；② 用自己的私钥加密摘要，得到签名；③ 把「明文 + 签名」用接收者公钥加密，再发出。</li><li>接收方反向三步：① 用自己的私钥解密，拿回明文与签名；② 用发送者公钥解开签名，还原摘要；③ 对收到的明文重算散列，与摘要比对，一致才收。</li><li>谁用哪把钥匙：加密用收件人公钥（只有收件人解得开），签名用发件人私钥（只有发件人签得出），两把钥匙方向相反，不能混。</li><li>各管一项：散列保完整性、私钥签名保真实性与不可否认、公钥加密保保密性；单纯加密给不出不可否认性，因对称密钥双方都有。</li></ul></li></ul>
 <figure><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：欺骗攻击分侦听与重放两步，靠时间戳堵死伪造的密文。</p><ul class="subs"><li>攻击者用小赵公钥加密篡改信息替换真密文；真信息带时间戳 T1 并由小李私钥签名，与实际时间 T2 对不上，造不出。</li></ul></li></ul>
 <figure><img src="images/09/91-alt.jpg" alt="课件演示平台的两个实验入口" loading="lazy"><figcaption>图：课件「演示平台」页——左边列 RSA 与数字签名两个实验室网址，右边是 RSA 实验室界面，分「造钥匙 / 加密与解密 / 破解 RSA」三个标签页，造钥匙第 5 步求 D = 7⁻¹ mod 20 = 3（课件 P91）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/rsa-lab/index.html">RSA 实验室</a> · <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">数字签名实验室</a></figcaption></figure>
@@ -430,7 +466,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：恶意代码是未经授权破坏系统完整性的程序，两个特点是非授权性与破坏性。</p><ul class="subs"><li>种类：病毒、蠕虫、木马、逻辑炸弹、后门、RootKit、僵尸、间谍软件、钓鱼软件等。</li><li>病毒是能自我复制的一组指令，四特征为复制性、感染性、隐蔽性、破坏性；防治以防为主、病毒库是关键。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：社会工程学直接骗人，绕开的是人的判断而非密码强度。</p><ul class="subs"><li>常见手段：恐吓借权威、伪装改网址（o 换 0）、恭维套话、说服收买内部员工。</li><li>防范：及时更新系统、各站不同密码、学习案例、检查社交网站泄露。</li></ul></li></ul>
 <p class="warn">⚠ 注意：病毒必须寄生宿主并能自我复制，只是恶意代码的一个子集。</p>
 <h2 id="c09-sec-易错速查">易错速查</h2>
-<ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
+<ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰；摘要定长可缩短数字签名。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
 </section>
 <section class="chapter" id="c10">
 <div class="ch-no">第 10 讲 · 数据与智能</div>
@@ -486,7 +522,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：数据按「数据项之间有没有依赖」分两类，处理方式完全不同。</p><ul class="subs"><li>非依赖型：多维数据由记录与字段组成；定量型连续、可算均值方差，类别型离散无次序（性别、邮编），二元与集合是特例，文本按文档术语矩阵存会很稀疏。</li><li>依赖型：隐式依赖来自时间空间——时序是长 n、维 d 的矩阵，含时间戳与读数两类属性，空间数据以经纬度为上下文属性；显式依赖用图 G=(N,A) 的边标明，轨迹是移动对象运动的采样。</li></ul></li></ul>
 <p class="warn">⚠ 注意：「文本是依赖型」只在字符串表示下成立，换成文档术语矩阵就归入非依赖型。</p>
 <h2 id="c11-sec-02-数据准备-预处理与四大任务">02 数据准备：预处理与四大任务</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：预处理四步：清洗补缺失去噪声、集成合并多源、归约缩小表示、变换做规范化。</p><ul class="subs"><li>清洗：缺失值五法（删除、人工填、常量、均值/众数/中位数、回归推断），噪声用分箱、回归光滑、领域约束、统计检测处理。</li><li>集成：合并多源、消解冗余与冲突；归约：维归约（小波、主成分）、数量归约（参数法存模型参数，非参数法用直方图/聚类/抽样）、压缩（能从压缩数据重构才算无损）。</li><li>变换：min-max 与 z-score 规范化——值域大的属性对距离的影响也大，不规范化就会喧宾夺主。</li><li>判据：低质量数据必致低质量结果；质量看准确性、完整性、一致性、时效性、可信性、可解释性。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：预处理四步：清洗补缺失去噪声、集成合并多源、归约缩小表示、变换做规范化。</p><ul class="subs"><li>清洗：缺失值五法（删除、人工填、常量、均值/众数/中位数、回归推断），噪声用分箱、回归光滑、领域约束、统计检测处理。</li><li>集成：合并多源、消解冗余与冲突；归约：维归约（小波、主成分）、数量归约（参数法存模型参数，非参数法用直方图/聚类/抽样）、压缩（能从压缩数据重构才算无损）。</li><li>变换：min-max 与 z-score 规范化——值域大的属性对距离的影响也大，不规范化就会喧宾夺主。</li><li>判据：低质量数据必致低质量结果；质量看准确性、完整性、一致性、时效性、可信性、可解释性。</li><li>易错：<b>分箱光滑</b>用于平滑噪声，属于噪声处理/数据变换，<b>不是数据规范化方法</b>；规范化是 min-max、z-score。</li><li>预处理四步是清洗、集成、归约、变换；<b>数据可视化属于分析与展示，不是预处理步骤</b>。</li></ul></li></ul>
 <figure><img src="images/11/16-alt.jpg" alt="数据预处理的原因与四步示意" loading="lazy"><figcaption>图：预处理动因与清洗、集成、归约、变换四步示意（课件 P16）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：四大任务按「行—列」关系划分。</p><ul class="subs"><li>列关系：关联找频繁共现，分类预测特殊列的缺失值。</li><li>行关系：聚类分组、异常找偏离行；异常分全局、情境、集体，输出异常分或二元标签。</li></ul></li></ul>
 <h2 id="c11-sec-03-关联模式挖掘">03 关联模式挖掘</h2>
@@ -533,7 +569,7 @@
 <h2 id="c11-sec-06-参数速查">06 参数速查</h2>
 <table><tr><th>算法</th><th>参数</th><th>作用</th><th>调大 / 调小的后果</th></tr><tr><td>Apriori</td><td>minsup</td><td>最小支持度</td><td>调大：项集与规则变少、跑得快；调小：项集爆炸、混入偶然共现</td></tr><tr><td>Apriori</td><td>minconf</td><td>最小置信度</td><td>调高：规则少而可靠；调低：规则多而杂</td></tr><tr><td>K-Means</td><td>K</td><td>簇数</td><td>必须预先给定；K 越大簇越细</td></tr><tr><td>K-Means</td><td>初始中心</td><td>随机起点</td><td>不同初值结果不同，对初值敏感</td></tr><tr><td>K-Means</td><td>最大迭代代数</td><td>停机上限</td><td>太小未收敛，太大费时</td></tr><tr><td>K-Means</td><td>距离函数</td><td>默认欧氏</td><td>改曼哈顿/余弦会改变簇形状</td></tr><tr><td>层次聚类</td><td>距离阈值 / 簇数阈值</td><td>凝聚的停止条件</td><td>阈值大：簇少而粗；阈值小：簇多而细</td></tr><tr><td>层次聚类</td><td>树高 / 节点样本数</td><td>分裂的停止条件</td><td>值大：树深；值小：树浅</td></tr><tr><td>DBSCAN</td><td>Eps</td><td>邻域半径</td><td>调大：簇少、噪点少；调小：簇碎、噪点多</td></tr><tr><td>DBSCAN</td><td>τ</td><td>邻域内最少点数</td><td>调大：核心点少、更多点判噪声</td></tr><tr><td>决策树</td><td>划分准则</td><td>错误率 / 基尼</td><td>两者可能给出不同属性</td></tr><tr><td>决策树</td><td>样本量阈值</td><td>停止条件 3</td><td>调大：树浅欠拟合；调小：树深过拟合</td></tr><tr><td>K-NN</td><td>k</td><td>邻居数</td><td>调小：对噪声敏感、过拟合；调大：平滑、欠拟合</td></tr><tr><td>K-NN</td><td>距离度量</td><td>欧氏/曼哈顿/余弦</td><td>改变「最近」的定义</td></tr></table>
 <h2 id="c11-sec-易错速查">易错速查</h2>
-<ul><li>流程三段：收集、预处理、分析，终点才是洞察。</li><li>支持度对称，置信度有方向；频繁只过 minsup 一关，强规则还要过 minconf。</li><li>K-Means 先给 K，DBSCAN 不必；DBSCAN 的两个参数是 Eps 与 τ。</li><li>聚类前先看量纲：数值差几个数量级时，不做规范化距离就失真。</li><li>决策树三个停止条件；错误率与基尼不一定给同一结论。</li><li>K-NN 的 k 越小越容易过拟合。</li></ul>
+<ul><li>流程三段：收集、预处理、分析，终点才是洞察。</li><li>预处理四步不含数据可视化；分箱是平滑噪声，不是归一化方法。</li><li>支持度对称，置信度有方向；频繁只过 minsup 一关，强规则还要过 minconf。</li><li>K-Means 先给 K，DBSCAN 不必；DBSCAN 的两个参数是 Eps 与 τ。</li><li>聚类前先看量纲：数值差几个数量级时，不做规范化距离就失真。</li><li>决策树三个停止条件；错误率与基尼不一定给同一结论。</li><li>K-NN 的 k 越小越容易过拟合。</li></ul>
 </section>
 <section class="chapter" id="c12">
 <div class="ch-no">第 12 讲 · 数据与智能</div>
@@ -548,6 +584,7 @@
 <figure><img src="images/12/05-alt.jpg" alt="疫情数据的多种图形表达" loading="lazy"><figcaption>图：同一批疫情数据的六种表达——年龄分布、总数排名、治愈率-死亡率、每日新增、类型比例与疫情地图（课件 P5）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：按数据类型把图表分五族，族看的是数据形态（课件 P7）。</p></li></ul>
 <table><tr><th>族</th><th>代表图</th></tr><tr><td>数据对比图</td><td>折线、柱状、杆图、堆叠</td></tr><tr><td>数据统计图</td><td>饼图、环图、雷达、南丁格尔玫瑰、旭日</td></tr><tr><td>数据分布图</td><td>箱型、直方、小提琴、蜜蜂</td></tr><tr><td>离散数据图</td><td>散点、气泡、热力、矩阵视图</td></tr><tr><td>文本可视化</td><td>词云、文档卡片、新闻地图</td></tr></table>
+<blockquote>图表选型补充：<b>雷达图</b>用多条从中心发散的轴表示多个指标，适合<b>多维数据对比</b>（如能力画像），<b>不表示随时间的变化趋势</b>；看时间趋势用折线图。</blockquote>
 <figure><img src="images/12/07-alt.jpg" alt="可视化图表类型分类总览" loading="lazy"><figcaption>图：五族图表总览——每族列出图型名，并各配两张实例（课件 P7）</figcaption></figure>
 <figure><img src="images/12/31-alt.jpg" alt="词云" loading="lazy"><figcaption>图：词云——高频词「曹操」「孔明」「将军」被放大突出，低频词缩小，一眼看出文本主旨（课件 P31）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：另一维度按分析目的分五类，与五族交叉使用（课件 P8）。</p><ul class="subs"><li>地理可视化：散点、区域、热力、气泡、统计地图。</li><li>信息关联图：桑基、主题河流、弦图、弧图、圆装箱图。</li><li>层次、函数与示意：树图、网络图、金字塔；极坐标、三维曲线；流程图、思维导图。</li></ul></li></ul>
@@ -590,7 +627,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：“可视化，为有精度地观察疫情而设计”，疫情可视化包含 95% 以上的图表类型（课件 P40）。</p><ul class="subs"><li>基本图形之外还有网络关系图、日历图、南丁格尔玫瑰图，覆盖病例、人口流动、措施与影响。</li><li>作用：辨出更广阔的疫情背景与情景，辅助检验政策是否合理，跟踪进度、发现趋势、给出战略决定。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：选型没有普适最优，须按问题与读者倒推：先定问题类型，再定图型，最后才谈工具（课件 P39）。</p><ul class="subs"><li>判据：图能让人一眼看出该问题的答案，才算选对。</li></ul></li></ul>
 <blockquote>实验：同一份数据可以怎么变——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-visualization-lab/index.html">第 1 页：8 句话、8 张图</a> · <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/data-visualization-lab/dashboard.html">第 2 页：变成一个能钻取的界面</a></blockquote>
 <h2 id="c12-sec-易错速查">易错速查</h2>
-<ul><li>饼图只显示一个数据系列，且要求无负值、几乎无零值。</li><li>百分比堆叠掩盖绝对量，占比大可能只是基数小。</li><li>折线图横轴须等间隔且均匀，否则斜率不可比。</li><li>箱体高度是四分位距，不是标准差。</li><li>散点图显示相关，不能推出因果。</li><li>网络图不能出现循环路线。</li><li>直方图面积是总量，柱高只是频数。</li></ul>
+<ul><li>饼图只显示一个数据系列，且要求无负值、几乎无零值。</li><li>百分比堆叠掩盖绝对量，占比大可能只是基数小。</li><li>折线图横轴须等间隔且均匀，否则斜率不可比。</li><li>箱体高度是四分位距，不是标准差。</li><li>散点图显示相关，不能推出因果。</li><li>网络图不能出现循环路线。</li><li>雷达图适合多维对比，不看时间趋势；时间趋势用折线图。</li><li>直方图面积是总量，柱高只是频数。</li></ul>
 </section>
 <section class="chapter" id="c13">
 <div class="ch-no">第 13 讲 · 数据与智能</div>
@@ -603,7 +640,7 @@
 <h2 id="c13-sec-01-定义与强-弱人工智能">01 定义与强 / 弱人工智能</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：五种候选定义，前四种各缺一环，课件采纳第五种。</p></li></ul>
 <table><tr><th>候选定义</th><th>缺陷</th></tr><tr><td>让人「觉得不可思议」的计算机程序</td><td>主观唯经验论，无法反映智能</td></tr><tr><td>与人类<strong>思考方式</strong>相似的计算机程序</td><td>仿生学定义，人类尚不能解释自身的思考方式</td></tr><tr><td>与人类<strong>行为</strong>相似的计算机程序</td><td>实用主义，只从最终结果出发，忽视达成结果的手段</td></tr><tr><td><strong>会学习</strong>的计算机程序</td><td>几乎把人工智能等同于机器学习</td></tr></table>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：第五种是课件采纳的定义——「根据对环境的感知，做出合理的行动，并获得最大收益的计算机程序」。</p><ul class="subs"><li>出处：《人工智能：一种现代的方法》。</li><li>三点改进：强调依据环境感知做出主动反应；强调反应必须达致目标；不再要求模仿人类的思维方式或思维法则。</li><li>判据：它把「有没有智能」落成可观察的行为——感知到没有、行动合不合理、收益大不大。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：强弱之分看通用性与自我意识，不看聪明程度。</p><ul class="subs"><li>强人工智能：像人一样感知交互，靠自我学习对所有领域记忆、推理、求解——判据是通用性，换领域不必重写程序。</li><li>弱人工智能：只解决特定领域问题，没有自我意识，也不能理解、思考、计划。</li><li>弱 AI 的实例：人脸识别、淘宝推荐广告；计算机视觉里，分类先给「是什么」、检测再给「在哪里」。</li><li>推荐系统的冷启动：新用户没有历史行为，先用热门排行等非个性化推荐兜底。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：第五种是课件采纳的定义——「根据对环境的感知，做出合理的行动，并获得最大收益的计算机程序」。</p><ul class="subs"><li>出处：《人工智能：一种现代的方法》。</li><li>三点改进：强调依据环境感知做出主动反应；强调反应必须达致目标；不再要求模仿人类的思维方式或思维法则。</li><li>判据：它把「有没有智能」落成可观察的行为——感知到没有、行动合不合理、收益大不大。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：强弱之分看通用性与自我意识，不看聪明程度。</p><ul class="subs"><li>强人工智能：像人一样感知交互，靠自我学习对所有领域记忆、推理、求解——判据是通用性，换领域不必重写程序。</li><li>弱人工智能：只解决特定领域问题，没有自我意识，也不能理解、思考、计划。</li><li>弱 AI 的实例：人脸识别、淘宝推荐广告；计算机视觉里，分类先给「是什么」、检测再给「在哪里」。</li><li>目标检测流程：不是先做整图分类再找候选框；而是在图像中定位候选区域/回归边界框，再判断类别并修正位置，最终输出<b>类别 + 位置</b>。</li><li>图像分辨率越高不一定识别效果越好：识别效果还取决于模型、数据质量与特征表示，不能只看分辨率。</li><li>推荐系统的冷启动：新用户没有历史行为，先用热门排行等非个性化推荐兜底。</li></ul></li></ul>
 <table><tr><th>维度</th><th>强人工智能</th><th>弱人工智能</th></tr><tr><td>适用范围</td><td>所有领域</td><td>特定领域</td></tr><tr><td>自我意识</td><td>有（设想中）</td><td>无</td></tr><tr><td>理解与计划</td><td>能</td><td>不能，只做模式匹配</td></tr></table>
 <h2 id="c13-sec-02-图灵测试">02 图灵测试</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：图灵测试是可操作的判据：人隔着设备与对象聊天，若 30% 的评判者以为对方是真人，机器即通过。</p><ul class="subs"><li>出处：1950 年图灵发表《计算机器与智能》，开篇提问「机器能思考吗？」。</li><li>形式：文字或语音皆可，评判者看不到对方，只凭对话内容判断。</li></ul></li></ul>
@@ -611,7 +648,8 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：图灵测试的贡献是把「机器能否思考」换成「行为能否区分」，代价是它测不出意识。</p><ul class="subs"><li>通过只说明对话行为与真人不可区分，不说明机器真的理解或有意识。</li><li>它至今仍是衡量人工智能水平的一把尺子，因为它给出了可执行、可复现的判定标准。</li></ul></li></ul>
 <p class="warn">⚠ 注意：图灵测试判行为不可区分，不判意识；门槛是 30%，不是 100%。</p>
 <h2 id="c13-sec-03-发展简史">03 发展简史</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：AI 的历史是「表达力与算力能否匹配任务」的往复——每一次热潮都伴随一次寒冬。</p><ul class="subs"><li>问世：1950 年图灵测试，1956 年达特茅斯会议确立学科。</li><li>形成期走符号路线，落地物是感知机与专家系统；暗淡期因异或线性不可分、算力不足与莱特希尔报告而爆发。</li><li>应用期靠知识工程兑现商业价值（XCON-R1 每年为 DEC 省数百万美元），催生知识获取、表示、利用三大问题。</li><li>发展期三件套：大数据、互联网、云计算；2012 年 AlexNet 夺 ImageNet 冠军，深度学习全面铺开。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：AI 的历史是「表达力与算力能否匹配任务」的往复——每一次热潮都伴随一次寒冬。</p><ul class="subs"><li>问世：1950 年图灵测试；1956 年夏，约翰·麦卡锡、马文·明斯基、纳撒尼尔·罗切斯特、克劳德·香农等发起<b>达特茅斯会议</b>，首次提出“人工智能”一词并确立学科；参会者还有奥利弗·塞尔弗里奇、赫伯特·西蒙、艾伦·纽厄尔等，<b>图灵没有参加</b>（2024 补考真题）。</li><li>形成期走符号路线，落地物是感知机与专家系统；暗淡期因异或线性不可分、算力不足与莱特希尔报告而爆发。</li><li>应用期靠知识工程兑现商业价值（XCON-R1 每年为 DEC 省数百万美元），催生知识获取、表示、利用三大问题。</li><li>发展期三件套：大数据、互联网、云计算；2012 年 AlexNet 夺 ImageNet 冠军，深度学习全面铺开。</li></ul></li></ul>
+<p class="warn">⚠ 注意：图灵测试判行为不判意识；达特茅斯会议（1956）图灵未参加；目标检测＝定位 + 分类，不是先整图分类再找框；分辨率高 ≠ 计算机视觉效果好。</p>
 <h2 id="c13-sec-04-人工智能-机器学习-深度学习">04 人工智能 ⊃ 机器学习 ⊃ 深度学习</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：三层是包含关系而非并列，答题时不能画成三个并排的圈。</p><ul class="subs"><li>人工智能：让机器像人一样与世界交互，软硬件结合执行任务。</li><li>机器学习：AI 的子集，用算法从数据中找模式并预测，不必人预先写指令。</li><li>深度学习：机器学习的子集，用大数据与算力模拟深度神经网络，模仿大脑的连通性。</li></ul></li></ul>
 </section>
@@ -626,7 +664,7 @@
 <h2 id="c14-sec-01-基本概念与学习类型">01 基本概念与学习类型</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：机器学习让计算机从数据中自动改进任务表现，无需被显式编程。</p><ul class="subs"><li>工作链条：从以往经验中得到数据 → 学习构建模型 → 预测新数据或对问题做决策（课件 P3）。</li><li>三要素 T/E/P：T 定做什么，E 定从哪学，P 定怎么算好坏，缺 P 就无法判断是否改进（课件 P3）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：做机器学习要凑齐四件东西：数据、模型、目标、算法。</p><ul class="subs"><li>数据：输入数据点与预期输出的示例；模型：对输入输出关系的假设空间。</li><li>目标：衡量模型好坏的方法；算法：优化模型参数，使输出逼近目标（课件 P4）。</li><li>一句话：给定带答案的示例，让机器自己发现执行该任务的规则。</li></ul></li></ul>
 <figure><img src="images/14/04-alt.jpg" alt="机器学习的基础范式" loading="lazy"><figcaption>图：基础范式——左侧列出数据、模型、目标、算法四要素，右侧用「数据 → 模型 → 输出」的流程示意四者如何串起来（课件 P4）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：监督学习的数据带标签，按输出类型二分。</p><ul class="subs"><li>分类：输出离散（人脸识别等模式识别），目标是找一条把类别分开的决策边界。</li><li>回归：输出连续（价格预测），目标是找到使误差最小的拟合曲线（课件 P6）。</li><li>半监督＝海量未标记＋少量标记；迁移＝把任务 A 的模型复用到任务 B（课件 P11）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：监督学习的数据带标签，按输出类型二分。</p><ul class="subs"><li>分类：输出离散（人脸识别等模式识别），目标是找一条把类别分开的决策边界。</li><li>回归：输出连续（价格预测），目标是找到使误差最小的拟合曲线（课件 P6）。</li><li>半监督＝海量未标记＋少量标记；<b>迁移学习</b>＝把源任务/源域学到的模型或知识复用到目标任务，通常假设训练集与目标测试集存在<b>数据分布差异</b>（课件 P11，2024 正考判断）。</li></ul></li></ul>
 <figure><img src="images/14/06-alt.jpg" alt="分类与回归的区别" loading="lazy"><figcaption>图：监督学习按输出二分——右上表格对比分类与回归（离散/连续、找决策边界/找最优拟合），下方左为回归的拟合曲线、右为分类的分界线（课件 P6）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：无监督学习没有标签，只能从类别未知的样本中找结构。</p><ul class="subs"><li>两条路线：数据降维表示与恢复（传统用 PCA、深度用 AutoEncoder）、聚类（K-means）（课件 P10）。</li><li>典型应用：异常检测、推荐系统、用户细分、无监督预训练，都没有标签可用（课件 P10）。</li></ul></li></ul>
 <figure><img src="images/14/10-alt.jpg" alt="无监督学习的两条路线" loading="lazy"><figcaption>图：无监督学习——右侧上方是自动编码器的编码-解码流程，下方是原始高维点到低维表示的降维示意（课件 P10）</figcaption></figure>
@@ -677,6 +715,7 @@
 <p class="demo-note">（交互演示需在网页中操作，打印版此处略去。）</p>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：卷积输出尺寸由输入宽 W、核 F、步长 S、填充 P 四个量决定，一条通式通吃。</p><ul class="subs"><li>通式：输出边长 = ⌊(W − F + 2P) / S⌋ + 1，通道数等于卷积核个数。</li><li>例：32×32×3 输入、4×4 核、S=2、P=2 → ⌊(32−4+4)/2⌋+1 = 17，输出 17×17×16。</li><li>例：511×511 输入、3×3 核、S=2、无填充 → 255；再接 5×5、S=1 → 251（真题原题）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F+2P}{S}\right\rfloor+1\)，通道数等于卷积核个数（课件 P72）</blockquote>
+<ul><li>易错：卷积核<b>大小</b>（如 3×3）是固定的超参数，但核内<b>权重数值</b>通过训练学习得到，不是固定不变。</li><li>CNN 逐层特征图空间尺寸通常变小，但各层卷积核的参数量大小关系<b>不确定</b>，取决于输入/输出通道数与核大小。</li></ul>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：池化只降分辨率不改变通道，参数为 0，最常用 2×2、步长 2。</p><ul class="subs"><li>最大池化取窗口内最大值，保留最强响应（纹理）；平均池化取均值，保留整体背景。</li><li>输出尺寸同样用 ⌊(W − F)/S⌋ + 1：2×2 步长 2 时宽高减半，4×4 输入得 2×2 输出。</li><li>作用：减少计算量与参数、扩大后续卷积的感受野、对小幅平移更鲁棒。</li></ul></li></ul>
 <figure><img src="images/14/78-alt.jpg" alt="池化示意：最大池化与平均池化" loading="lazy"><figcaption>图：4×4 特征切片按 2×2、步长 2 切成四块——最大池化取每块最大值（留纹理），平均池化取每块均值（留背景），输出都是 2×2；左侧列出四条作用：增大感受野、抑制噪声降冗余、降低计算量、对位置变化更鲁棒（课件 P78）</figcaption></figure>
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F}{S}\right\rfloor+1\)，池化的 F 常取 2、S 常取 2（课件 P78）</blockquote>
@@ -696,7 +735,7 @@
 <figure><img src="images/14/104-alt.jpg" alt="RNN 逐帧识别语音" loading="lazy"><figcaption>图：语音识别的逐帧展开——红色波形是输入，x₁ 是一帧特征；h₁ 同时接收 x₁ 与上一时刻的 h₀，输出 y₁ 是该帧对应的字；一直推到句子结束（课件 P104）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：输入输出长度不同时，用「编码器—解码器」：先读完整句压成一个状态，再由它逐步生成译文。</p><ul class="subs"><li>编码器逐个读入源句，最后只把 h_T 交给解码器；解码器从 h_T 出发，一个字一个字往外吐。</li><li>生成到 <code>&lt;EOS&gt;</code> 就停，所以输出长度不必等于输入（「我喜欢吃苹果」6 字 →「I like eating apples」4 词）。</li><li>判据：等长对齐用普通多到多，长度不定就得上编码器—解码器（课件 P116）。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：LSTM 用「细胞状态 + 三个门」解决 RNN 记不住长距离的问题。</p><ul class="subs"><li>病根：RNN 反向传播时梯度连乘，序列一长就消失，前面信息传不到后面。</li><li>处方：细胞状态 C 像一条信息传送带；遗忘门决定丢哪些旧信息、输入门决定加哪些新信息、输出门决定这一刻输出什么。</li><li>效果：几十上百步之前的指代关系仍能保住，长文本建模才可用（课件 P117）。</li></ul></li></ul>
 <figure><img src="images/14/117-alt.jpg" alt="LSTM 的细胞状态与门控" loading="lazy"><figcaption>图：普通 RNN 单元与 LSTM 单元的对比——LSTM 多出细胞状态 C 与遗忘门、输入门、输出门，右侧文字说明三者各管什么（课件 P117）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">7</span>：Transformer 用自注意力取代循环，正面解决 RNN 的两个软肋。</p><ul class="subs"><li>软肋一：RNN 必须串行；自注意力把整段序列一次性乘算，训练可完全并行。</li><li>软肋二：RNN 的长依赖要靠链式传递；自注意力让任意两位置的路径长度都是 1，多长都能直接关联。</li><li>代价：注意力矩阵是 n×n，序列越长算得越贵；且本身不含顺序信息，必须补位置编码。</li><li>结构演进：最早的 Transformer 用 encoder-decoder 做翻译，现在 decoder-only 更灵活，可做多类任务（课件 P118、P119）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">7</span>：Transformer 用自注意力取代循环，正面解决 RNN 的两个软肋。</p><ul class="subs"><li>软肋一：RNN 必须串行；自注意力把整段序列一次性乘算，训练可完全并行。</li><li>软肋二：RNN 的长依赖要靠链式传递；自注意力让任意两位置的路径长度都是 1，多长都能直接关联。</li><li>代价：注意力矩阵是 n×n，序列越长算得越贵；且本身不含顺序信息，必须补位置编码。</li><li>结构演进：最早的 Transformer 用 encoder-decoder 做翻译，现在 decoder-only 更灵活，可做多类任务（课件 P118、P119）。</li><li><b>预训练 + 迁移</b>：先在大规模通用数据上预训练，再把模型参数迁移到下游任务微调（2025 多选考点）。</li></ul></li></ul>
 <figure><img src="images/14/118-alt.jpg" alt="Transformer 的三项机制" loading="lazy"><figcaption>图：自注意力（直接关注不同位置）、多头注意力（多个子空间并行）、位置编码（给每个位置编码）三项机制并列说明（课件 P118）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：自注意力一次算完所有权重，靠 Q、K、V 三个矩阵分工。</p><ul class="subs"><li>每个位置生成 query、key、value 三个向量；Q 与 K 点积得相关度，除以 √d_k 防止数值过大，softmax 归一化成权重，再对 V 加权求和。</li><li>结果：任意两个位置的路径长度都是 1，长依赖不用过链；所有位置的权重可一次矩阵乘算完，天然并行。</li><li>多头：把 Q、K、V 投影到 h 组低维子空间各算一遍，再拼接投影回去，让不同头分别关注语法、指代等关系。</li><li>位置编码：自注意力本身对顺序不敏感，必须把位置信息加进输入（用 sin/cos 或可学习向量），否则打乱词序结果不变。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V\) —— 缩放点积注意力（课件 P118）</blockquote>
@@ -704,7 +743,7 @@
 <blockquote class="formula"><span class="fl">公式</span>\(PE_{(pos,2i)}=\sin\!\left(\frac{pos}{10000^{2i/d}}\right)\)，\(PE_{(pos,2i+1)}=\cos\!\left(\frac{pos}{10000^{2i/d}}\right)\) —— 位置编码（课件 P118）</blockquote>
 <figure><img src="images/14/120-alt.jpg" alt="Transformer 解码器与自注意力计算" loading="lazy"><figcaption>图：Transformer 解码器一层与自注意力的算法——输入序列经 embedding 得到 X，分别投影出 Q、K、V，算权重后对 V 加权；左侧是 Decoder layer l 的整体数据流（课件 P120）</figcaption></figure>
 <h2 id="c14-sec-易错速查">易错速查</h2>
-<ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>RNN 的参数不随序列长度增长，但计算必须串行。</li><li>LSTM 治的是梯度消失导致的长距离遗忘，不是参数量太大。</li><li>自注意力本身不分先后，必须靠位置编码补次序。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li></ul>
+<ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>RNN 的参数不随序列长度增长，但计算必须串行。</li><li>LSTM 治的是梯度消失导致的长距离遗忘，不是参数量太大。</li><li>自注意力本身不分先后，必须靠位置编码补次序。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li><li>迁移学习通常假设源域与目标域数据分布不同；卷积核大小固定但数值可学习；CNN 空间尺寸变小不代表各层参数量单调变化。</li><li>Transformer 可先预训练再迁移下游任务，不是只能从零训练单一任务。</li></ul>
 </section>
   <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </main>

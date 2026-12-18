@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """重新生成首页「下载合订本 PDF」所指向的 PDF：
 
-    pdf/cs0502-review-book.pdf          含配图全 14 讲合订本
+    pdf/cs0502-review-book.pdf          含配图全 15 讲合订本
 
 用法（在任意目录执行均可）：
     python3 assets/build_pdfs.py
