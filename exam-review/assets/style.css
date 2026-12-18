@@ -57,9 +57,11 @@ body {
 
 .topbar .brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 8px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .cn-mark {
   width: 24px; height: 24px; border-radius: 6px;
@@ -69,7 +71,48 @@ body {
 }
 
 .topbar .sep {
+  flex: none;
   color: var(--muted);
+}
+
+.topbar .title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.print-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 5px 13px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.print-btn:hover {
+  background: #0d5960;
+}
+
+.topbar > .print-btn {
+  margin-left: auto;
 }
 
 .meta {
@@ -78,6 +121,7 @@ body {
   color: var(--muted);
   font-size: 14px;
   border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- 标题 ---------- */
@@ -324,7 +368,8 @@ th {
 
 .toc ol {
   margin: 6px 0;
-  padding-left: 22px;
+  padding-left: 0;
+  list-style: none;
 }
 
 /* ---------- 首页卡片 ---------- */
@@ -375,27 +420,8 @@ footer {
   font-size: 13px;
 }
 
-/* ---------- 打印 ---------- */
-
-@media print {
-  .topbar {
-    display: none;
-  }
-
-  body {
-    font-size: 12pt;
-  }
-
-  h2 {
-    page-break-after: avoid;
-  }
-
-  figure {
-    page-break-inside: avoid;
-  }
-}
-
 /* ---------- 交互演示 iframe ---------- */
+
 iframe.demo {
   display: block;
   width: 100%;
@@ -403,4 +429,214 @@ iframe.demo {
   border-radius: 10px;
   background: #fff;
   margin: 12px 0;
+}
+
+.demo-note {
+  display: none;
+}
+
+/* ---------- 窄屏页头 ---------- */
+
+@media (max-width: 560px) {
+  .topbar {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .topbar .brand {
+    font-size: 13px;
+  }
+
+  .topbar .sep,
+  .topbar .title {
+    display: none;
+  }
+}
+
+/* ---------- 打印 / 导出 PDF ---------- */
+
+@page {
+  size: A4;
+  margin: 12mm 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.6;
+  }
+
+  .topbar,
+  .toc,
+  .print-btn,
+  .no-print,
+  iframe.demo {
+    display: none !important;
+  }
+
+  .wrap {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 紧跟在目录后的「源课件」行与 .meta 重复，打印时只保留 .meta */
+  .toc + blockquote {
+    display: none;
+  }
+
+  h1 {
+    margin: 0 0 2pt;
+    font-size: 20pt;
+  }
+
+  .meta {
+    margin-bottom: 8pt;
+    padding-bottom: 6pt;
+    font-size: 8.5pt;
+  }
+
+  h2 {
+    margin: 13pt 0 5pt;
+    padding-bottom: 3pt;
+    font-size: 13.5pt;
+    break-after: avoid;
+  }
+
+  h3 {
+    margin: 9pt 0 4pt;
+    font-size: 11.5pt;
+    break-after: avoid;
+  }
+
+  h4 {
+    margin: 6pt 0 3pt;
+    font-size: 10.5pt;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 4pt 0;
+  }
+
+  ul {
+    margin: 4pt 0;
+    padding-left: 16pt;
+  }
+
+  li {
+    margin: 2pt 0;
+  }
+
+  ul.points {
+    margin: 5pt 0;
+  }
+
+  ul:not(.points):not(.subs) {
+    break-inside: avoid;
+  }
+
+  ul.points > li.point {
+    margin: 0 0 5pt;
+    padding: 5pt 9pt;
+    border-radius: 6px;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  ul.points > li.point:not(:has(.subs)) {
+    padding: 4pt 9pt;
+  }
+
+  ul.points > li.point > p.pt {
+    font-size: 10.5pt;
+    line-height: 1.6;
+  }
+
+  ul.points ul.subs {
+    margin: 3pt 0 0;
+  }
+
+  ul.points ul.subs > li {
+    margin: 2pt 0;
+    font-size: 9pt;
+    line-height: 1.5;
+  }
+
+  ul.points ul.subs > li::before {
+    top: 6pt;
+  }
+
+  .badge {
+    font-size: 8pt;
+  }
+
+  figure {
+    margin: 6pt 0;
+    break-inside: avoid;
+  }
+
+  figcaption {
+    margin-top: 3pt;
+    font-size: 8pt;
+  }
+
+  table {
+    margin: 6pt 0;
+    font-size: 9pt;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+
+  th,
+  td {
+    padding: 3pt 5pt;
+  }
+
+  blockquote {
+    margin: 5pt 0;
+    padding: 5pt 9pt;
+    break-inside: avoid;
+  }
+
+  blockquote.formula {
+    margin: 4pt 0;
+    padding: 4pt 9pt;
+    font-size: 9pt;
+    overflow: visible;
+    break-inside: avoid;
+  }
+
+  p.warn {
+    margin: 6pt 0;
+    padding: 4pt 9pt;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+
+  .demo-note {
+    display: block;
+    margin: 4pt 0;
+    color: var(--muted);
+    font-size: 9pt;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  footer {
+    margin-top: 12pt;
+    padding-top: 6pt;
+    font-size: 8pt;
+  }
 }

@@ -8,12 +8,12 @@
 
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
-<div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span>机器学习</span></div>
+<div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">机器学习</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>机器学习</h1>
 <p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 99 条 · 公式 15 处 · 配图 27 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#sec-02-发展简史">02 发展简史</a></li><li><a href="#sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#sec-06-卷积网络-CNN">06 卷积网络（CNN）</a></li><li><a href="#sec-07-循环网络与-Transformer">07 循环网络与 Transformer</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 98 条 · 公式 15 处 · 配图 27 张</blockquote>
+<blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 34 条 · 细节 99 条 · 公式 15 处 · 配图 27 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
 <h2 id="sec-01-基本概念与学习类型">01 基本概念与学习类型</h2>
@@ -67,6 +67,7 @@
 <figure><img src="images/14/71-alt.jpg" alt="卷积核维度与感受野" loading="lazy"><figcaption>图：5×5×3 卷积核在感受野上与局部图像块做点积，右侧为核维度 [k, k, c_in, c_out] 的含义（课件 P71）</figcaption></figure>
 <p>下面这个可以自己拖：改 Input Size、Padding、Kernel、Stride，输出尺寸实时跟着变；改输入通道 C_in 与卷积核个数 C_out，参数量也实时重算。把鼠标移到右侧格子上，能看见卷积核落在输入的哪一块。</p>
 <iframe class="demo" src="assets/conv-demo.html" height="462" loading="lazy" title="交互演示"></iframe>
+<p class="demo-note">（交互演示需在网页中操作，打印版此处略去。）</p>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：卷积输出尺寸由输入宽 W、核 F、步长 S、填充 P 四个量决定，一条通式通吃。</p><ul class="subs"><li>通式：输出边长 = ⌊(W − F + 2P) / S⌋ + 1，通道数等于卷积核个数。</li><li>例：32×32×3 输入、4×4 核、S=2、P=2 → ⌊(32−4+4)/2⌋+1 = 17，输出 17×17×16。</li><li>例：511×511 输入、3×3 核、S=2、无填充 → 255；再接 5×5、S=1 → 251（真题原题）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F+2P}{S}\right\rfloor+1\)，通道数等于卷积核个数（课件 P72）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：池化只降分辨率不改变通道，参数为 0，最常用 2×2、步长 2。</p><ul class="subs"><li>最大池化取窗口内最大值，保留最强响应（纹理）；平均池化取均值，保留整体背景。</li><li>输出尺寸同样用 ⌊(W − F)/S⌋ + 1：2×2 步长 2 时宽高减半，4×4 输入得 2×2 输出。</li><li>作用：减少计算量与参数、扩大后续卷积的感受野、对小幅平移更鲁棒。</li></ul></li></ul>
@@ -98,4 +99,6 @@
 <h2 id="sec-易错速查">易错速查</h2>
 <ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>RNN 的参数不随序列长度增长，但计算必须串行。</li><li>LSTM 治的是梯度消失导致的长距离遗忘，不是参数量太大。</li><li>自注意力本身不分先后，必须靠位置编码补次序。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li></ul>
 <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
-</div></body></html>
+</div>
+<script src="assets/app.js"></script>
+</body></html>

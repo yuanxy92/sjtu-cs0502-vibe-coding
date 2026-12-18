@@ -1,0 +1,210 @@
+/* 全 14 讲合订本（print-all.html）：封面、目录、章分隔与打印分页 */
+
+.book-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 24px 96px;
+}
+
+.book-bar .print-btn {
+  margin-left: 0;
+}
+
+.load-note {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 99;
+  padding: 10px 18px;
+  background: var(--fg);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+/* ---------- 封面 ---------- */
+
+.book-cover {
+  padding: 40px 0 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.book-cover .kicker {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.book-cover h1 {
+  margin: 10px 0 8px;
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+.book-sub {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.book-tip {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.book-toc {
+  padding: 16px 22px;
+  background: #f7fafc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.book-toc h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 17px;
+}
+
+.book-toc .grp {
+  margin: 10px 0 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.book-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-toc li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+.book-toc a {
+  color: var(--fg);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.book-toc a:hover {
+  color: var(--accent);
+}
+
+.book-toc .num {
+  display: inline-block;
+  width: 1.7em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.book-toc em {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ---------- 每讲 ---------- */
+
+.chapter {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.chapter .ch-no {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.chapter .ch-no + h1 {
+  margin-top: 2px;
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  .book-bar {
+    display: none !important;
+  }
+
+  .book-wrap {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .book-cover {
+    padding: 10mm 0 0;
+    border: 0;
+  }
+
+  .book-cover .kicker {
+    font-size: 10pt;
+  }
+
+  .book-cover h1 {
+    margin: 6pt 0 4pt;
+    font-size: 32pt;
+  }
+
+  .book-sub {
+    font-size: 14pt;
+  }
+
+  .book-tip {
+    margin-bottom: 14pt;
+    font-size: 9pt;
+  }
+
+  .book-toc {
+    padding: 10pt 12pt;
+    break-inside: avoid;
+  }
+
+  .book-toc h2 {
+    font-size: 13pt;
+  }
+
+  .book-toc .grp {
+    margin: 6pt 0 1pt;
+    font-size: 8.5pt;
+  }
+
+  .book-toc li {
+    padding: 2.5pt 0;
+  }
+
+  .book-toc a {
+    font-size: 11pt;
+  }
+
+  .book-toc em {
+    font-size: 8.5pt;
+  }
+
+  .chapter {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    break-before: page;
+  }
+
+  .chapter .ch-no {
+    font-size: 9.5pt;
+  }
+}
