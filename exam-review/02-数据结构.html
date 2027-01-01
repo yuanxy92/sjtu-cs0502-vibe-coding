@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">数据结构</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>数据结构</h1>
-<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 63 条 · 公式 2 处 · 配图 20 张</p>
+<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 64 条 · 公式 2 处 · 配图 20 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</a></li><li><a href="#sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</a></li><li><a href="#sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</a></li><li><a href="#sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</a></li><li><a href="#sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</a></li><li><a href="#sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</a></li><li><a href="#sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 63 条 · 公式 2 处 · 配图 20 张</blockquote>
+<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 64 条 · 公式 2 处 · 配图 20 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：数据结构＝对象＋关系＋运算，逻辑结构决定算法怎么设计，存储结构决定算法怎么实现。</li><li>结构层：线性表（顺序表／链表）、栈、队列、树与二叉树、优先队列（二叉堆）各把代价压在不同的运算上。</li><li>评价层：一切取舍最终用复杂度量表，算法五性与 O／Ω／Θ 是同一套判断语言。</li></ul>
 <h2 id="sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</h2>
@@ -39,7 +39,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：算符优先法用两个栈求值：StackR 存算符、StackD 存操作数。</p><ul class="subs"><li>前提：两个相继算符的优先关系只有 θ1&gt;θ2、θ1=θ2、θ1&lt;θ2 三种。</li><li>步骤与终止：操作数进 StackD；运算符与栈顶比优先级，θ1&lt;θ2 则进栈，否则弹栈顶取两个操作数运算；StackR 栈顶与当前字符均为「#」时求值完毕。</li></ul></li></ul>
 <figure><img src="images/02/29-page.jpg" alt="算符之间的优先关系表" loading="lazy"><figcaption>图：算符优先关系表，θ1 与 θ2 三种关系</figcaption></figure>
 <figure><img src="images/02/31-embed.jpg" alt="双栈求值过程" loading="lazy"><figcaption>图：算符优先法求 5+(6-4/2)×3 的双栈逐步推演（课件 P31）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：递归是栈的典型应用——调用压栈、返回弹帧。</p><ul class="subs"><li>递推建模三步：先定义 F(n) 表示规模为 n 的方案数 → 看最后一步分成哪几种互斥情况，把 F(n) 写成前面若干项之和 → 写清边界值（F(0)、F(1)）。</li><li>例：上楼梯每次可跨 1 级或 2 级，走到第 n 级的走法数满足 F(n)=F(n−1)+F(n−2)，边界 F(1)=1、F(2)=2；伪代码先判边界，再返回两种情况的递归调用之和。</li><li>注意：边界值要按定义数清（「什么都不做/空方案」有时算一种），不要把 F(0) 一律写成 0。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：递归是栈的典型应用——调用压栈、返回弹帧。</p><ul class="subs"><li>递推建模三步：先定义 F(n) 表示规模为 n 的方案数 → 看最后一步分成哪几种互斥情况，把 F(n) 写成前面若干项之和 → 写清边界值（F(0)、F(1)）。</li><li>例：上楼梯每次可跨 1 级或 2 级，走到第 n 级的走法数满足 F(n)=F(n−1)+F(n−2)，边界 F(1)=1、F(2)=2；伪代码先判边界，再返回两种情况的递归调用之和。</li><li>注意：边界值要按定义数清（「什么都不做/空方案」有时算一种），不要把 F(0) 一律写成 0。</li><li>带约束的计数：先按约束把必须选或必须不选的位置固定，再把剩余可自由选择的区间化归为规模更小的同类问题。</li></ul></li></ul>
 <figure><img src="images/02/38-embed.jpg" alt="递归的调用栈展开与回归" loading="lazy"><figcaption>图：Fib(4) 的递归调用栈展开与逐层返回（课件 P38）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：队列（Queue）是限定一端插入、另一端删除的线性表：允许插入的一端称队尾 rear，允许删除的一端称队头 front。</p><ul class="subs"><li>不允许插队：新来的只能排在队尾，最先进入队列的最早离开，故称 FIFO（First In First Out）表。</li><li>命名：插入称进队或入队，删除称出队；队列中无数据元素时称空队列。</li><li>变体：一端插入两端删除（或两端都能插删）称双端队列，合法出队序列同样用「随时可弹」模拟判定。</li></ul></li></ul>
 <figure><img src="images/02/41-alt.jpg" alt="队列的队头队尾与先进先出" loading="lazy"><figcaption>图：队列的队头、队尾与先进先出（课件 P41）</figcaption></figure>
