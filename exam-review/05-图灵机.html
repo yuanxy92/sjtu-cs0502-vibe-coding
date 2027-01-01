@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">图灵机</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>图灵机</h1>
-<p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 16 条 · 细节 40 条 · 公式 2 处 · 配图 5 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#sec-02-基础图灵机">02 基础图灵机</a></li><li><a href="#sec-03-扩展图灵机">03 扩展图灵机</a></li><li><a href="#sec-04-可计算极限与邱奇-图灵论题">04 可计算极限与邱奇-图灵论题</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 16 条 · 细节 40 条 · 公式 2 处 · 配图 5 张</blockquote>
+<p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 25 条 · 公式 1 处 · 配图 4 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#sec-02-基础图灵机">02 基础图灵机</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 25 条 · 公式 1 处 · 配图 4 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：图灵机是统一解释计算过程的抽象模型——设计理念模拟纸笔运算，五部件把「算」拆成改写一格与挪一步。</li><li>判据层：指令只看「当前状态 + 当前格符号」，单步次序固定；一元加法实例展示状态如何兼任程序计数器与进位标志。</li><li>应用层：多符号、多带、单向三类变体都可归约到单带单向 {0,1} 图灵机，能力不变只差步数；可计算范围与模型选择无关。</li></ul>
 <h2 id="sec-01-图灵机概念">01 图灵机概念</h2>
@@ -31,18 +31,6 @@
 <figure><img src="images/05/26-alt.jpg" alt="五条指令集与首步配置" loading="lazy"><figcaption>图：五条指令集与初始纸带 0 1 1 1 0 1 1 1 1 0（课件 P26）</figcaption></figure>
 <figure><img src="images/05/34-alt.jpg" alt="终态纸带上的 7 个连续的 1" loading="lazy"><figcaption>图：终态纸带上的 7 个连续的 1（课件 P34）</figcaption></figure>
 <p class="warn">⚠ 注意：同一个 0 的含义由当前状态决定——q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束」，机器不能只看符号。</p>
-<h2 id="sec-03-扩展图灵机">03 扩展图灵机</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：多符号模型与 {0,1} 模型能力等价，编码只是换写法。</p><ul class="subs"><li>复杂语言图灵机把符号集换成英文字符、中文字符等任意有限字符集。</li><li>做法：把复杂符号逐个替换成 0/1 串，例 ASCII 编码 A=0100 0001(65)、Z=0101 1010(90)。</li><li>边界：编码会拉长纸带，故步数变多而能力不变。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：多带图灵机是另一套部件配置——输入纸带、工作纸带、输出纸带各有读写头。</p><ul class="subs"><li>多条纸带共用单个寄存器，但有多个读写头。</li><li>记号：<code>#</code> 代表分隔不同纸带，不同读写头位置也分别标出。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：k 条纸带可归约为 1 条纸带，方法是把各带内容交错写入同一带。</p><ul class="subs"><li>做法：把多条带的内容交错写入同一条带，用 1 2 3 1 2 3… 标出来源。</li><li>例：completely / replaced / machines 三段交错写进一条带。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：单向纸带同样等价——走到尽头即折返，反复回扫来模拟双向移动。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：等价性只看「能算什么」，「算得多快」属效率，不进入等价性判断。</p><ul class="subs"><li>三条结论共用同一模板：原模型能算 f ⇒ 存在一台单带单向 {0,1} 机也能算同一个 f。</li><li>三个方向分别改变符号集、纸带条数、移动方向，能力都不变。</li></ul></li></ul>
-<blockquote class="formula"><span class="fl">公式</span>\(f 可由 M 用 Γ / k 条纸带 / 双向纸带计算 ⇒ f 可由 M 用 {0,1} 单条单向纸带计算\) —— 多符号、多带、单向三种等价结论的共同模板</blockquote>
-<figure><img src="images/05/55-alt.jpg" alt="多带、复杂语言、双向三种模型收敛为单带单向 01 机" loading="lazy"><figcaption>图：多带 / 复杂语言 / 双向三种模型收敛为单带单向 01 图灵机（课件 P55）</figcaption></figure>
-<p class="warn">⚠ 注意：多符号、多带、单向 ≠ 更强或更弱：与原模型可计算的问题集完全相同，差别只在步数多少。</p>
-<h2 id="sec-04-可计算极限与邱奇-图灵论题">04 可计算极限与邱奇-图灵论题</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：可计算范围与计算模型的选择无关——邱奇-图灵论题。</p><ul class="subs"><li>表述：各类计算模型均可由图灵机来表示。</li><li>含义：选图灵机作基准，不同模型之间互为可归约。</li><li>推论：可计算问题的范围不随计算模型选择而改变。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：图灵机至今仍是现代计算机的理论模型。</p><ul class="subs"><li>应用：在可计算理论、形式化方法中广泛应用。</li><li>标准：分析新计算机器、编程语言能力的重要标准。</li><li>复习框架：概念与理念 — 建模（五部件、工作原理、一元加法与指令集）— 变种（多带、复杂语言、单向）— 结论（可计算极限与等价性）。</li></ul></li></ul>
-<p class="warn">⚠ 注意：图灵机 ≠ 现代计算机——前者是抽象形式化模型（无限纸带、无时钟约束），后者是工程实现（有限存储、有时钟周期）。</p>
 <h2 id="sec-易错速查">易错速查</h2>
 <ul><li>状态记进度，数据写在纸带上</li><li>指令里的 S 是原地不动，停机靠进入 qh</li><li>单步次序是读→改写→移动→换状态，改写落在移动前那格</li><li>读写头只看当前格，不能扫视整条纸带</li><li>同一个 0 的含义由当前状态决定</li><li>一元加法数的是 1 的个数，不是按位相加</li><li>扩展模型只改步数，不改可计算范围</li></ul>
 <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>

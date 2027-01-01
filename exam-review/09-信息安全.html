@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">信息安全</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>信息安全</h1>
-<p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 22 条 · 细节 48 条 · 公式 4 处 · 配图 4 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li><li><a href="#sec-05-安全保障体系与评估-了解">05 安全保障体系与评估（了解）</a></li><li><a href="#sec-06-恶意代码-病毒与社会工程-简单">06 恶意代码、病毒与社会工程（简单）</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 22 条 · 细节 48 条 · 配图 4 张</blockquote>
+<p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 42 条 · 公式 4 处 · 配图 4 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 42 条 · 配图 4 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：保密性、完整性、可用性三目标，对应中断、窃听、修改、伪造四类攻击，伪造落在金三角之外。</li><li>机制层：对称快却卡在密钥分发，非对称免分发但慢；RSA 把安全性压在大数分解的困难性上。</li><li>应用层：公钥加密求保密、私钥签名求不可否认，散列补上完整性，恶意代码与社工绕开技术防线。</li></ul>
 <h2 id="sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</h2>
@@ -51,11 +51,6 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：欺骗攻击分侦听与重放两步，靠时间戳堵死伪造的密文。</p><ul class="subs"><li>攻击者用小赵公钥加密篡改信息替换真密文；真信息带时间戳 T1 并由小李私钥签名，与实际时间 T2 对不上，造不出。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：公钥加密 ≠ 数字签名——前者收件人公钥加密、私钥解密求保密，后者发送人私钥签名、任何人公钥验证。</p>
-<h2 id="sec-05-安全保障体系与评估-了解">05 安全保障体系与评估（了解）</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：ISO/OSI 先做威胁分析，再规定五种安全服务与两类安全机制。</p><ul class="subs"><li>五服务：对象认证、访问控制、数据保密性、数据完整性、防抵赖性（非否认性）。</li><li>机制分基本（加密、数字签名、访问控制等）与普遍（可信功能、安全审计追踪等）；服务是功能、机制是实现。</li><li>两个尺度别混：风险评估量影响程度（有限轻微 / 严重 / 巨大灾难性），TCSEC 量可信度等级（A、B、C、D 四类七级）。</li></ul></li></ul>
-<h2 id="sec-06-恶意代码-病毒与社会工程-简单">06 恶意代码、病毒与社会工程（简单）</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：恶意代码是未经授权破坏系统完整性的程序，两个特点是非授权性与破坏性。</p><ul class="subs"><li>种类：病毒、蠕虫、木马、逻辑炸弹、后门、RootKit、僵尸、间谍软件、钓鱼软件等。</li><li>病毒是能自我复制的一组指令，四特征为复制性、感染性、隐蔽性、破坏性；防治以防为主、病毒库是关键。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：社会工程学直接骗人，绕开的是人的判断而非密码强度。</p><ul class="subs"><li>常见手段：恐吓借权威、伪装改网址（o 换 0）、恭维套话、说服收买内部员工。</li><li>防范：及时更新系统、各站不同密码、学习案例、检查社交网站泄露。</li></ul></li></ul>
-<p class="warn">⚠ 注意：病毒必须寄生宿主并能自我复制，只是恶意代码的一个子集。</p>
 <h2 id="sec-易错速查">易错速查</h2>
 <ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰；摘要定长可缩短数字签名。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
 <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>

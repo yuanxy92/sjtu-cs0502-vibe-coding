@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">计算机系统与体系结构</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>计算机系统与体系结构</h1>
-<p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 73 条 · 公式 3 处 · 配图 6 张</p>
+<p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 75 条 · 公式 4 处 · 配图 6 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#sec-05-存储结构">05 存储结构</a></li><li><a href="#sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 73 条 · 公式 3 处 · 配图 6 张</blockquote>
+<blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 75 条 · 公式 4 处 · 配图 6 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>结构层：体系结构描述「功能与组织」，冯·诺依曼五部件与存储程序方式确立整机形态，CPU 恒为控制器、运算器、寄存器。</li><li>度量层：指令集分 CISC 与 RISC，时钟频率与 CPI 决定 CPU 时间，五级流水线让指令在时间上重叠。</li><li>运行层：存储层次逼近理想存储器；操作系统用进程、调度与同步互斥把裸机组织成可共享的资源池。</li></ul>
 <h2 id="sec-01-体系结构与整机结构">01 体系结构与整机结构</h2>
@@ -48,7 +48,7 @@
 <h2 id="sec-05-存储结构">05 存储结构</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：存储层次自寄存器到辅存共四层，逐层更快、更小、更贵。</p><ul class="subs"><li>四层：寄存器、高速缓存（L1/L2/L3）、主存、辅存。</li><li>规律：每层较下一层速度更高、延迟更低、容量更小；存储系统 = 存储设备 + 控制部件 + 调度算法（硬件与软件配合）。</li></ul></li></ul>
 <figure><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：SRAM、DRAM、磁盘在速度与成本上差着数量级。</p><ul class="subs"><li>SRAM：通电即可保持数据，0.5–2.5 ns，用作 Cache。</li><li>DRAM：数据需周期性刷新，50–70 ns，用作主存。</li><li>磁盘：非易失，5–20 ms，容量最大成本最低；闪存比磁盘快 100～1000 倍。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：理想存储器只是速度与容量的合成上限，现实中并不存在。</p><ul class="subs"><li>层次结构让速度、容量、成本各占一层，逼近这一理想器件。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：SRAM、DRAM、磁盘在速度与成本上差着数量级。</p><ul class="subs"><li>SRAM：通电即可保持数据，0.5–2.5 ns，用作 Cache。</li><li>DRAM：数据需周期性刷新，50–70 ns，用作主存。</li><li>磁盘：非易失，5–20 ms，容量最大成本最低；闪存比磁盘快 100～1000 倍。</li><li><b>L1 Cache 分离 ≠ 主存分离</b>：现代 CPU 常把 L1 Cache 分成指令缓存与数据缓存，但主存仍统一编址，指令和数据放在同一个主存里，并不需要配两个独立主存。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：理想存储器只是速度与容量的合成上限，现实中并不存在。</p><ul class="subs"><li>层次结构让速度、容量、成本各占一层，逼近这一理想器件。</li></ul></li></ul>
 <p class="warn">⚠ 注意：Cache ≠ 内存——前者 SRAM、纳秒级、KB～MB；后者 DRAM、几十纳秒、GB 级。</p>
 <h2 id="sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：操作系统是最靠近硬件的系统软件，管理资源并提供接口。</p><ul class="subs"><li>四条职责：有效管理软硬件资源、合理组织工作流程、控制程序执行、提供多种服务功能及界面。</li><li>五大模块：处理器管理、存储管理、设备管理、文件管理、用户接口。</li><li>系统软件 vs 应用软件：操作系统、编译程序、数据库管理系统属于系统软件；电子表格、浏览器、游戏等属于应用软件；CPU、内存、硬盘是硬件，不是软件。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：进程是程序的一次动态执行，线程是执行流的最小单元。</p><ul class="subs"><li>进程：程序在操作系统上的一次运行过程，是系统进行资源分配和调度的一个可并发执行的独立单位；三个特性为动态性、并发性、独立性（课件 P78、P79）。</li><li>进程与程序的关系：进程是程序的一次动态执行，程序是进程运行的静态描述；程序长期存在，进程只是一次执行；一个程序可对应多个进程，如编辑器开两个文件（课件 P79）。</li><li>并发 vs 并行：并发是多个任务在同一段时间内交替推进（单核也能做到，宏观上同时、微观上轮流）；并行是多个任务在同一时刻真正同时执行（需要多核）。课件说「一段时间内一个 CPU 核只能执行一个进程」，正是并发的基础（课件 P77、P79）。</li><li>线程：单一顺序控制流程，是处理器调度和分派的基本单位，共享所属进程的地址空间。</li></ul></li></ul>
