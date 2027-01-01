@@ -4461,3 +4461,296 @@ body.course-home .course-language-switcher button {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Homepage finishing layer — soft paper wash, quiet accents and depth
+   ========================================================================== */
+body.course-home {
+  background:
+    radial-gradient(900px 380px at 88% -90px, rgba(47, 104, 114, .10), transparent 68%),
+    linear-gradient(180deg, #edf5f6 0, #f7fafb 360px, #f4f7f8 100%);
+  background-color: #f5f8f9;
+}
+
+body.course-home .course-site-header {
+  background: rgba(255, 255, 255, .9);
+  box-shadow: inset 0 3px 0 #2f6872;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body.course-home .course-hero {
+  margin-top: 4px;
+  padding: 26px 30px;
+  border: 1px solid #d6e3e7;
+  border-radius: 8px;
+  background: linear-gradient(130deg, #ffffff 0%, #f8fbfb 58%, #edf5f5 100%);
+  box-shadow: 0 2px 10px rgba(19, 32, 51, .04);
+}
+
+body.course-home .course-back-link,
+body.course-home .course-code,
+body.course-home .course-title-vibe,
+body.course-home .course-site-brand span {
+  color: #2f6872;
+}
+
+body.course-home .course-hero h1 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: clamp(2.25rem, 3.4vw, 2.85rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+
+body.course-home .course-title-vibe {
+  font-family: inherit;
+  font-size: .47em;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+body.course-home .course-hero-art {
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(19, 32, 51, .1);
+  filter: saturate(.78) contrast(.97);
+}
+
+body.course-home .course-lede {
+  color: #536271;
+}
+
+body.course-home .course-section-heading > p {
+  color: #2f6872;
+  font-weight: 650;
+}
+
+body.course-home .course-section-heading > p::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: #6b969d;
+}
+
+body.course-home .course-section-heading h2 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: clamp(1.48rem, 2vw, 1.78rem);
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+
+/* Overview panels: soft white cards with restrained teal accents */
+body.course-home .course-overview__panel {
+  border: 1px solid #d5e2e7;
+  border-top: 2px solid #5b8790;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(19, 32, 51, .04);
+}
+
+body.course-home .course-overview__panel-heading p,
+body.course-home .course-overview__topics > p {
+  color: #2f6872;
+}
+
+body.course-home .course-overview__panel-heading h3 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+body.course-home .course-overview__grading {
+  gap: 8px;
+}
+
+body.course-home .course-overview__grading > div {
+  padding: 9px 11px 10px;
+  border: 1px solid #dce7ea;
+  border-radius: 5px;
+  background: #f7fafb;
+}
+
+body.course-home .course-overview__grading strong {
+  color: #2f6872;
+}
+
+body.course-home .course-overview__topics li::before {
+  background: #6b969d;
+}
+
+/* Tutorial jump chips */
+body.course-home .course-tutorial-index {
+  margin-bottom: 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+body.course-home .course-tutorial-index__links {
+  gap: 6px;
+}
+
+body.course-home .course-tutorial-index a {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #e8f1f2;
+  color: #315963;
+  font-size: .84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+body.course-home .course-tutorial-index a:hover {
+  color: #1f4d56;
+  background: #d9e9eb;
+  box-shadow: none;
+}
+
+body.course-home .course-tutorial-group__title {
+  padding-left: 10px;
+  border-left: 3px solid #6b969d;
+  line-height: 1.25;
+}
+
+/* Rows: subtle depth, tinted gutter and gentle hover */
+body.course-home .course-project-card {
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(19, 32, 51, .04), 0 0 0 1px #d5e2e6;
+  transition: box-shadow .16s ease;
+}
+
+body.course-home .course-project-card:hover {
+  box-shadow: 0 4px 12px rgba(19, 32, 51, .07), 0 0 0 1px rgba(47, 104, 114, .3);
+}
+
+body.course-home .course-project-card__number {
+  background: #f4f8f9;
+  border-right-color: #dde7eb;
+  color: #5d7f87;
+}
+
+body.course-home .course-project-card__action {
+  background: #fbfcfc;
+  color: #526a70;
+}
+
+body.course-home .course-project-card__chevron {
+  border-color: #cbdade;
+  background: #fff;
+  color: #355861;
+}
+
+body.course-home .course-project-card[open] .course-project-card__chevron {
+  border-color: #8cafb5;
+  background: #e7f1f2;
+  color: #20525c;
+}
+
+body.course-home .course-project-card__details {
+  background: #f8fbfb;
+}
+
+body.course-home .course-data-action--primary,
+body.course-home .course-feedback__action {
+  background: #203a42;
+}
+
+body.course-home .course-data-action--primary:hover,
+body.course-home .course-feedback__action:hover {
+  background: #2f6872;
+}
+
+/* Feedback */
+body.course-home .course-feedback__card {
+  border-color: #d5e2e7;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(19, 32, 51, .04);
+}
+
+body.course-home .course-feedback__icon {
+  color: #2f6872;
+  background: #e7f1f2;
+}
+
+body.course-home .course-feedback__heading h3 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-weight: 500;
+  letter-spacing: -.012em;
+}
+
+@media (max-width: 720px) {
+  body.course-home .course-hero {
+    padding: 18px 15px;
+    margin-top: 2px;
+  }
+
+  body.course-home .course-hero h1 {
+    font-size: 1.98rem;
+  }
+
+  body.course-home .course-title-vibe {
+    font-size: .47em;
+  }
+
+  body.course-home .course-hero-art {
+    margin-top: 14px;
+  }
+
+  body.course-home .course-section-heading > p {
+    font-size: .74rem;
+  }
+
+  body.course-home .course-section-heading > p::before {
+    width: 12px;
+    margin-right: 6px;
+  }
+
+  body.course-home .course-section-heading h2 {
+    font-size: 1.36rem;
+  }
+
+  body.course-home .course-overview__panel-heading h3 {
+    font-size: 1.13rem;
+  }
+
+  body.course-home .course-overview__grading {
+    gap: 7px;
+  }
+
+  body.course-home .course-overview__grading > div {
+    padding: 8px 9px 9px;
+  }
+
+  body.course-home .course-tutorial-index {
+    margin-bottom: 16px;
+  }
+
+  body.course-home .course-tutorial-index__links {
+    gap: 5px;
+  }
+
+  body.course-home .course-tutorial-index a {
+    padding: 3px 9px;
+    font-size: .82rem;
+  }
+
+  body.course-home .course-tutorial-group__title {
+    font-size: 1.06rem;
+    padding-left: 8px;
+  }
+
+  body.course-home .course-project-card__action {
+    background: transparent;
+  }
+
+  body.course-home .course-feedback__heading h3 {
+    font-size: 1.1rem;
+  }
+}
