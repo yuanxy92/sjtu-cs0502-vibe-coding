@@ -3970,3 +3970,494 @@ body.course-home .course-site-footer {
     font-size: .73rem;
   }
 }
+
+/* ==========================================================================
+   Homepage clarity pass — sentence-case labels, cleaner tutorial index,
+   and a more comfortable reading scale
+   ========================================================================== */
+body.course-home .course-site-brand {
+  font-size: .9rem;
+}
+
+body.course-home .course-site-header nav a {
+  font-size: .85rem;
+}
+
+body.course-home .course-back-link {
+  font-size: .84rem;
+}
+
+body.course-home .course-code {
+  font-size: .72rem;
+}
+
+body.course-home .course-hero h1 {
+  font-size: clamp(2.4rem, 3.7vw, 3.05rem);
+}
+
+body.course-home .course-title-vibe {
+  font-size: .46em;
+}
+
+body.course-home .course-lede {
+  max-width: 68ch;
+  font-size: 1.08rem;
+  line-height: 1.64;
+}
+
+/* Quiet sentence-case section labels rather than tiny all-caps eyebrows */
+body.course-home .course-section-heading > p {
+  color: #6d7a87;
+  font-size: .77rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+body.course-home .course-section-heading h2 {
+  font-size: clamp(1.5rem, 2.1vw, 1.82rem);
+}
+
+body.course-home .course-overview__panel-heading p,
+body.course-home .course-overview__topics > p {
+  color: #6d7a87;
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+body.course-home .course-overview__panel-heading h3 {
+  margin: 7px 0 14px;
+  font-size: 1.25rem;
+}
+
+body.course-home .course-overview__fact dt {
+  color: #6d7a87;
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+body.course-home .course-overview__fact dd {
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+body.course-home .course-overview__grading strong {
+  font-size: 1.44rem;
+}
+
+body.course-home .course-overview__grading span {
+  font-size: .9rem;
+  line-height: 1.42;
+}
+
+body.course-home .course-overview__topics ul {
+  margin-top: 10px;
+  font-size: .94rem;
+  line-height: 1.58;
+}
+
+body.course-home .course-overview__note {
+  margin-top: 13px;
+  font-size: .86rem;
+  line-height: 1.52;
+}
+
+/* Tutorial index: readable inline jump links anchored by a hairline */
+body.course-home .course-tutorial-index {
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d9e2e7;
+  gap: 12px;
+}
+
+body.course-home .course-tutorial-index__links {
+  gap: 6px 20px;
+}
+
+body.course-home .course-tutorial-index a {
+  padding: 3px 0;
+  color: #4f5f6f;
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+body.course-home .course-tutorial-index a [data-language="en"] {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.course-home .course-tutorial-index a:hover {
+  color: var(--course-ink);
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 currentColor;
+}
+
+body.course-home .course-language-switcher button {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: .73rem;
+}
+
+body.course-home .course-tutorial-group__heading {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+}
+
+body.course-home .course-tutorial-group__title {
+  font-size: 1.16rem;
+}
+
+body.course-home .course-tutorial-group__count {
+  font-size: .78rem;
+}
+
+/* Card metadata: readable title case instead of tiny tracked caps */
+body.course-home .course-project-card__meta {
+  gap: 3px 10px;
+  color: #6c7987;
+  font-size: .71rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.course-home .course-project-card__main > strong {
+  font-size: clamp(1.18rem, 1.55vw, 1.34rem);
+  line-height: 1.32;
+}
+
+body.course-home .course-project-card__summary {
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+body.course-home .course-project-card__action {
+  grid-template-columns: minmax(0, 1fr) 30px;
+  font-size: .77rem;
+}
+
+body.course-home .course-project-card__chevron {
+  width: 30px;
+  height: 30px;
+  font-size: .68rem;
+}
+
+body.course-home .course-project-note p {
+  font-size: .97rem;
+  line-height: 1.54;
+}
+
+body.course-home .course-requirement-list li,
+body.course-home .course-evidence-list li {
+  font-size: .98rem;
+}
+
+body.course-home .course-task-list li {
+  font-size: .96rem;
+}
+
+body.course-home .course-task-list strong {
+  font-size: .99rem;
+}
+
+body.course-home .course-task-list p {
+  font-size: .95rem;
+  line-height: 1.52;
+}
+
+body.course-home .course-brief-panel h4,
+body.course-home .course-subsection-heading h4,
+body.course-home .course-prompt-panel h4,
+body.course-home .course-task-panel h4,
+body.course-home .course-assessment h4 {
+  font-size: 1.2rem;
+}
+
+body.course-home .course-reference-link strong {
+  font-size: 1.02rem;
+}
+
+body.course-home .course-reference-link small {
+  font-size: .86rem;
+}
+
+body.course-home .course-data-action {
+  font-size: .87rem;
+}
+
+body.course-home .course-video-chapter strong {
+  font-size: 1.14rem;
+}
+
+body.course-home .course-video-chapter small {
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+body.course-home .course-feedback__heading h3 {
+  font-size: 1.22rem;
+}
+
+body.course-home .course-feedback__copy > p {
+  font-size: .98rem;
+}
+
+body.course-home .course-feedback__copy > .course-feedback__privacy {
+  font-size: .8rem;
+}
+
+body.course-home .course-feedback__action {
+  font-size: .87rem;
+}
+
+body.course-home .course-site-footer {
+  font-size: .82rem;
+}
+
+/* Keep the same scale logic on small screens */
+@media (max-width: 720px) {
+  body.course-home .course-site-brand {
+    font-size: .86rem;
+  }
+
+  body.course-home .course-back-link {
+    font-size: .81rem;
+  }
+
+  body.course-home .course-code {
+    font-size: .68rem;
+  }
+
+  body.course-home .course-hero h1 {
+    font-size: 1.98rem;
+  }
+
+  body.course-home .course-lede {
+    font-size: .98rem;
+    line-height: 1.6;
+  }
+
+  body.course-home .course-section-heading > p {
+    font-size: .71rem;
+  }
+
+  body.course-home .course-section-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  body.course-home .course-overview__panel-heading p,
+  body.course-home .course-overview__topics > p {
+    font-size: .69rem;
+  }
+
+  body.course-home .course-overview__panel-heading h3 {
+    font-size: 1.14rem;
+  }
+
+  body.course-home .course-overview__fact dt {
+    font-size: .68rem;
+  }
+
+  body.course-home .course-overview__fact dd {
+    font-size: .9rem;
+    line-height: 1.46;
+  }
+
+  body.course-home .course-overview__grading strong {
+    font-size: 1.26rem;
+  }
+
+  body.course-home .course-overview__grading span {
+    font-size: .82rem;
+  }
+
+  body.course-home .course-overview__topics ul {
+    font-size: .9rem;
+  }
+
+  body.course-home .course-overview__note {
+    font-size: .81rem;
+  }
+
+  body.course-home .course-tutorial-index {
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+  }
+
+  body.course-home .course-tutorial-index__links {
+    gap: 2px 14px;
+  }
+
+  body.course-home .course-tutorial-index a {
+    font-size: .8rem;
+  }
+
+  body.course-home .course-language-switcher button {
+    min-height: 26px;
+    font-size: .7rem;
+  }
+
+  body.course-home .course-tutorial-group__title {
+    font-size: 1.08rem;
+  }
+
+  body.course-home .course-project-card__meta {
+    font-size: .65rem;
+  }
+
+  body.course-home .course-project-card__main > strong {
+    font-size: 1.14rem;
+    line-height: 1.34;
+  }
+
+  body.course-home .course-project-card__summary {
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+
+  body.course-home .course-project-card__action {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    font-size: .72rem;
+  }
+
+  body.course-home .course-project-card__chevron {
+    width: 28px;
+    height: 28px;
+    font-size: .64rem;
+  }
+
+  body.course-home .course-project-note p {
+    font-size: .9rem;
+  }
+
+  body.course-home .course-requirement-list li,
+  body.course-home .course-task-list li,
+  body.course-home .course-task-list p,
+  body.course-home .course-evidence-list li {
+    font-size: .9rem;
+  }
+
+  body.course-home .course-task-list strong {
+    font-size: .93rem;
+  }
+
+  body.course-home .course-brief-panel h4,
+  body.course-home .course-subsection-heading h4,
+  body.course-home .course-prompt-panel h4,
+  body.course-home .course-task-panel h4,
+  body.course-home .course-assessment h4 {
+    font-size: 1.08rem;
+  }
+
+  body.course-home .course-reference-link strong {
+    font-size: .96rem;
+  }
+
+  body.course-home .course-reference-link small {
+    font-size: .82rem;
+  }
+
+  body.course-home .course-data-action {
+    font-size: .81rem;
+  }
+
+  body.course-home .course-video-chapter strong {
+    font-size: 1.08rem;
+  }
+
+  body.course-home .course-video-chapter small {
+    font-size: .88rem;
+  }
+
+  body.course-home .course-feedback__heading h3 {
+    font-size: 1.12rem;
+  }
+
+  body.course-home .course-feedback__copy > p {
+    font-size: .92rem;
+  }
+
+  body.course-home .course-feedback__copy > .course-feedback__privacy {
+    font-size: .76rem;
+  }
+
+  body.course-home .course-feedback__action {
+    font-size: .81rem;
+  }
+
+  body.course-home .course-site-footer {
+    font-size: .78rem;
+  }
+}
+
+/* Final readability tweaks */
+body.course-home .course-project-card__toggle {
+  grid-template-columns: 52px minmax(0, 1fr) 168px;
+}
+
+body.course-home .course-project-card__meta {
+  color: #5f6d7c;
+  font-size: .78rem;
+}
+
+body.course-home .course-project-card__action {
+  font-size: .79rem;
+}
+
+body.course-home .course-section-heading > p {
+  font-size: .8rem;
+}
+
+body.course-home .course-tutorial-index a {
+  font-size: .9rem;
+}
+
+body.course-home .course-language-switcher button {
+  font-size: .78rem;
+}
+
+@media (min-width: 721px) and (max-width: 940px) {
+  body.course-home .course-project-card__toggle {
+    grid-template-columns: 46px minmax(0, 1fr) 152px;
+  }
+}
+
+@media (max-width: 720px) {
+  body.course-home .course-section-heading > p {
+    font-size: .74rem;
+  }
+
+  body.course-home .course-tutorial-index a {
+    font-size: .84rem;
+  }
+
+  body.course-home .course-language-switcher button {
+    font-size: .75rem;
+  }
+
+  body.course-home .course-project-card__meta {
+    font-size: .73rem;
+  }
+
+  body.course-home .course-project-card__action {
+    font-size: .75rem;
+  }
+}
+
+@media (max-width: 720px) {
+  body.course-home .course-project-card__toggle {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  body.course-home .course-tutorial-group__heading {
+    align-items: flex-start;
+  }
+}
