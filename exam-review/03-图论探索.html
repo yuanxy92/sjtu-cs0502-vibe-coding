@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">图论探索</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>图论探索</h1>
-<p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 50 条 · 公式 5 处 · 配图 12 张</p>
+<p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 51 条 · 公式 5 处 · 配图 12 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 50 条 · 公式 5 处 · 配图 12 张</blockquote>
+<blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 51 条 · 公式 5 处 · 配图 12 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>定义层：图是顶点集与边集的二元组；度、子图、树、森林、生成树层层递进，判据只有「顶点留不留、边由谁定」。</li><li>算法层：DFS 用栈深入回溯，BFS 用队列按层推进，两者都生成一棵生成树，差别在结果性质不在快慢。</li></ul>
 <h2 id="sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</h2>
@@ -33,7 +33,7 @@
 <blockquote class="formula"><span class="fl">公式</span>\(H\subseteq G \iff V(H)\subseteq V(G)\ \text{且}\ E(H)\subseteq E(G)\) —— 子图判定式；再取 \(V(H) = V(G)\) 即得生成子图（课件 P14）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(T 为 G 的生成树 ⟺ T 是 G 的树且为 G 的生成子图\) —— 生成树定义式（课件 P16）</blockquote>
 <h2 id="sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：DFS 是不断深入、走不通就回溯的搜索。</p><ul class="subs"><li>推进：从当前顶点出发，持续寻找与之相邻且未被访问过的顶点。</li><li>回溯：找不到未访问的相邻顶点时，退回前一个顶点重复该步骤。</li><li>课件形容为「不断深入，搜索回溯」「不撞南墙不回头」。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：DFS 用递归实现，先标记再遍历邻边。</p><ul class="subs"><li>首步：visited(v) = true，把节点 v 标记为「已访问」。</li><li>循环：对每条边 (u,v)∈E 考虑与 v 相邻的所有节点；若 visited(u)=false 则递归调用 DFS(G,u)。</li><li>输出：visited(u)=true for all u∈V，每点只被访问一次。</li><li>递归即栈：每次调用压一层栈，返回时弹一层；「调用—返回」与「入栈—出栈」是同一件事。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：DFS 是不断深入、走不通就回溯的搜索。</p><ul class="subs"><li>推进：从当前顶点出发，持续寻找与之相邻且未被访问过的顶点。</li><li>回溯：找不到未访问的相邻顶点时，退回前一个顶点重复该步骤。</li><li>课件形容为「不断深入，搜索回溯」「不撞南墙不回头」。</li><li>怎么读搜索日志：DFS 只能沿边走到邻点，所以「访问 X 后紧接着访问 Y」说明边 XY 存在；「从 X 回溯到 Y」说明 X 当时已经没有未访问的邻点，所有还没访问的点都不能与 X 相邻；已经访问过的点仍可能与 X 有边，只是 DFS 不会再走它。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：DFS 用递归实现，先标记再遍历邻边。</p><ul class="subs"><li>首步：visited(v) = true，把节点 v 标记为「已访问」。</li><li>循环：对每条边 (u,v)∈E 考虑与 v 相邻的所有节点；若 visited(u)=false 则递归调用 DFS(G,u)。</li><li>输出：visited(u)=true for all u∈V，每点只被访问一次。</li><li>递归即栈：每次调用压一层栈，返回时弹一层；「调用—返回」与「入栈—出栈」是同一件事。</li></ul></li></ul>
 <figure><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：访问序列与栈变换同步，回溯就是出栈后再从栈顶找新邻居。</p><ul class="subs"><li>访问序列（A 起点）：A B D E D F D B A C A，共 11 次记录（课件 P25）。</li><li>栈变换：第 1 步压入 A，第 2 步 A 上叠 B，第 3 步再叠 D，随后 D 两次出栈。</li><li>观察：D、F 各出现两次，说明它们被回溯后又被重新展开——同一顶点可以多次进栈，但 visited 标记只让它被真正访问一次。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：DFS 的结果是一棵深度优先生成树，形态由起点与访问顺序共同决定。</p><ul class="subs"><li>生成树：算法结束时遍历全图，得到以起点为根的深度优先生成树（图中红线）。</li><li>以 A 为起点按字母序（P26）：访问序列 A-B-D-C-F-G-J-G-F-C-D-E-H-E-D-B-K-B-A，红线即生成树。</li><li>同一张图换成 K 为起点（P27）：访问序列 K, A, D, B, E, H, E, B, D, G, F, C, F, J, F, G, D, A, K，红线形态完全不同。</li><li>性质：DFS 只保证找到一条通路，找到的路径通常最长；与 BFS 遍历同一张图的工作量同级，差别在结果性质与访问次序，不在快慢。</li></ul></li></ul>
 <figure><img src="images/03/26-alt.jpg" alt="以 A 为起点的 DFS 生成树" loading="lazy"><figcaption>图：以 A 为起点按字母序访问的 DFS 结果与深度优先生成树（课件 P26）</figcaption></figure>

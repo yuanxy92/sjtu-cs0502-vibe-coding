@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">计算机系统与体系结构</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>计算机系统与体系结构</h1>
-<p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 70 条 · 公式 3 处 · 配图 19 张</p>
+<p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 71 条 · 公式 3 处 · 配图 19 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#sec-05-存储结构">05 存储结构</a></li><li><a href="#sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 70 条 · 公式 3 处 · 配图 19 张</blockquote>
+<blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 71 条 · 公式 3 处 · 配图 19 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>结构层：体系结构描述「功能与组织」，冯·诺依曼五部件与存储程序方式确立整机形态，CPU 恒为控制器、运算器、寄存器。</li><li>度量层：指令集分 CISC 与 RISC，时钟频率与 CPI 决定 CPU 时间，五级流水线让指令在时间上重叠。</li><li>运行层：存储层次逼近理想存储器；操作系统用进程、调度与同步互斥把裸机组织成可共享的资源池。</li></ul>
 <h2 id="sec-01-体系结构与整机结构">01 体系结构与整机结构</h2>
@@ -53,7 +53,7 @@
 <h2 id="sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：操作系统是最靠近硬件的系统软件，管理资源并提供接口。</p><ul class="subs"><li>四条职责：有效管理软硬件资源、合理组织工作流程、控制程序执行、提供多种服务功能及界面。</li><li>五大模块：处理器管理、存储管理、设备管理、文件管理、用户接口。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：进程是程序的一次动态执行，线程是执行流的最小单元。</p><ul class="subs"><li>进程：程序在操作系统上的一次运行过程，是系统进行资源分配和调度的一个可并发执行的独立单位；三个特性为动态性、并发性、独立性。</li><li>进程与程序的关系：进程是程序的一次动态执行，程序是进程运行的静态描述；程序长期存在，进程只是一次执行；一个程序可对应多个进程，如编辑器开两个文件。</li><li>线程：单一顺序控制流程，是处理器调度和分派的基本单位，共享所属进程的地址空间。</li></ul></li></ul>
 <figure><img src="images/06/77-alt.jpg" alt="进程在内存中的格式" loading="lazy"><figcaption>图：进程在内存中的格式——PCB、用户堆栈与地址空间（课件 P77）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：进程三态刻画生命周期——一个进程从创建、运行到消亡，至少经历运行、就绪、阻塞三种状态。</p><ul class="subs"><li>运行态（running）：占有处理器正在运行。</li><li>就绪态（ready）：具备运行条件，等待系统分配处理器以便运行。</li><li>阻塞态（blocked，又称等待态）：不具备运行条件，正在等待某个事件的发生。</li><li>四类转换：运行→阻塞（等外设或人工干预）、阻塞→就绪（资源到位）、运行→就绪（时间片到或更高优先级抢占）、就绪→运行（调度程序选一个就绪进程运行）。</li><li>判据：阻塞与就绪的分界是「是否具备运行条件」——不具备才叫阻塞；就绪与运行的分界是「是否占有处理器」。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：进程三态刻画生命周期——一个进程从创建、运行到消亡，至少经历运行、就绪、阻塞三种状态。</p><ul class="subs"><li>运行态（running）：占有处理器正在运行。</li><li>就绪态（ready）：具备运行条件，等待系统分配处理器以便运行。</li><li>阻塞态（blocked，又称等待态）：不具备运行条件，正在等待某个事件的发生。</li><li>四类转换：运行→阻塞（等外设或人工干预）、阻塞→就绪（资源到位）、运行→就绪（时间片到或更高优先级抢占）、就绪→运行（调度程序选一个就绪进程运行）。</li><li>判据：阻塞与就绪的分界是「是否具备运行条件」——不具备才叫阻塞；就绪与运行的分界是「是否占有处理器」。</li><li>顺着走一遍：进程发出磁盘读请求 → 运行态转阻塞态；磁盘读完、数据到位 → 阻塞态转就绪态（此时不一定立刻运行，因为 CPU 可能正在跑别的进程）；调度程序选中它 → 就绪态转运行态。</li></ul></li></ul>
 <figure><img src="images/06/84-alt.jpg" alt="进程的三种状态与转换" loading="lazy"><figcaption>图：进程三态——运行、就绪、阻塞三者的相互转换（课件 P84）</figcaption></figure>
 <figure><img src="images/06/85-alt.jpg" alt="状态转换的触发事件" loading="lazy"><figcaption>图：四类转换的触发事件——I/O 请求、I/O 完成、时间片完、进程调度（课件 P85）</figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：调度策略按选择函数与决策模式区分，RR 用时间片轮转处理进程。</p><ul class="subs"><li>调度方式分不可剥夺式与可剥夺式（抢占），准则分面向用户与面向系统。</li><li>选择函数：FCFS Max(w)、RR C、SPN Min(s)、SRT Min(s-e)、HRRN Max(R)；FCFS 对 IO 进程不利、SPN 与 SRT 对长进程不利可能饿死，RR 与 HRRN 无饿死。</li><li>RR 规则：轮流运行一个时间片，时间片用完未完成则放弃处理机重排队尾；新进程从队尾入队，t−1 时间片未完成的进程最后入队。</li><li>课件例子（P88）：五个进程 A–E 的到达时刻为 0、2、4、6、8，服务时间为 3、6、4、5、2；按 FIFO 队列轮转后，甘特图铺满 0–20 时刻，每个时刻都能看出当前在跑谁、队列里排着谁。</li></ul></li></ul>
