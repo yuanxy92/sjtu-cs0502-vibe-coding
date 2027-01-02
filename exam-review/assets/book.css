@@ -172,29 +172,36 @@
   }
 
   .book-toc {
-    padding: 10pt 12pt;
+    padding: 6pt 10pt;
     break-inside: avoid;
   }
 
   .book-toc h2 {
-    font-size: 13pt;
-  }
-
-  .book-toc .grp {
-    margin: 6pt 0 1pt;
-    font-size: 8.5pt;
-  }
-
-  .book-toc li {
-    padding: 2.5pt 0;
-  }
-
-  .book-toc a {
+    margin-bottom: 2pt;
     font-size: 11pt;
   }
 
+  .book-toc .grp {
+    margin: 3pt 0 0;
+    font-size: 7pt;
+  }
+
+  .book-toc ol {
+    column-count: 2;
+    column-gap: 16pt;
+  }
+
+  .book-toc li {
+    padding: 0.8pt 0;
+    break-inside: avoid;
+  }
+
+  .book-toc a {
+    font-size: 8.6pt;
+  }
+
   .book-toc em {
-    font-size: 8.5pt;
+    font-size: 6.8pt;
   }
 
   .chapter {
