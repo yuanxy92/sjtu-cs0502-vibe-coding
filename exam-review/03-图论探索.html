@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>图论探索</h1>
 <p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 0 处 · 配图 5 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li></ol></div>
 <blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 0 处 · 配图 5 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>定义层：图是顶点集与边集的二元组；度、子图、树、森林、生成树层层递进，判据只有「顶点留不留、边由谁定」。</li><li>算法层：DFS 用栈深入回溯，BFS 用队列按层推进，两者都生成一棵生成树，差别在结果性质不在快慢。</li></ul>
@@ -45,10 +45,7 @@
 <div class="fig-row">
 <figure><img src="images/03/30-alt.jpg" alt="BFS 的波状推进" loading="lazy"><figcaption>图：BFS 的层——从 A 出发，第 1 层 B 与 D、第 2 层 C 与 E、第 3 层 F 与 G（课件 P30）</figcaption></figure>
 <figure><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
-</div>
-<h2 id="sec-易错速查">易错速查</h2>
-<ul><li>有向图中 (u,v) 与 (v,u) 是两条不同的边</li><li>有向图问度先问方向，d(v)=d⁺(v)+d⁻(v)</li><li>Kₙ 的边数是 n(n−1)/2，不是 n²</li><li>n 个顶点保证连通至少 C(n−1,2)+1 条边，不是 n−1 条（n−1 是已连通图生成树的边数）</li><li>生成子图边可自选，导出子图边被强制</li><li>生成树须覆盖全部顶点，边数恰为 n−1</li><li>DFS 只找到通路，BFS 才给无权图最短距离</li><li>BFS 顶点入队前必须先赋值 dist(v)=dist(u)+1</li></ul>
-<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

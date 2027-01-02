@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>人工智能前沿</h1>
 <p class="meta">Slide18-AI-Frontiers.pdf（63 页） | 重点 20 条 · 细节 40 条 · 公式 0 处 · 配图 2 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-从会回答到会动手">01 从会回答到会动手：六年进展</a></li><li><a href="#sec-02-上下文">02 上下文：一张摊开的草稿纸</a></li><li><a href="#sec-03-驾驭工程">03 驾驭工程：Agent = Model + Harness</a></li><li><a href="#sec-04-工具权限与安全">04 工具、权限与安全</a></li><li><a href="#sec-05-多智能体与运行成本">05 多智能体与运行成本</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-从会回答到会动手">01 从会回答到会动手：六年进展</a></li><li><a href="#sec-02-上下文">02 上下文：一张摊开的草稿纸</a></li><li><a href="#sec-03-驾驭工程">03 驾驭工程：Agent = Model + Harness</a></li><li><a href="#sec-04-工具权限与安全">04 工具、权限与安全</a></li><li><a href="#sec-05-多智能体与运行成本">05 多智能体与运行成本</a></li></ol></div>
 <blockquote>源课件：Slide18-AI-Frontiers.pdf（63 页） | 重点 20 条 · 细节 40 条 · 配图 2 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>能力线：模型从「预测下一个词元」走向「遵循指令、写出中间步骤、调用工具」，最终由运行框架支撑长任务。</li><li>上下文线：上下文是模型生成下一个词元前读到的全部内容；模型本身没有长期记忆，工具回执和中间步骤都要写进上下文。</li><li>工程线：<b>Agent = Model + Harness</b>；模型负责思考与提请求，运行框架负责上下文、工具、循环、权限和验收。</li></ul>
@@ -31,10 +31,7 @@
 
 
 <h2 id="sec-05-多智能体与运行成本">05 多智能体与运行成本</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">20</span>：智能体与运行框架的关系：智能体＝能观察环境、采取行动的系统；运行框架＝让它把活干成的运行时。</p><ul class="subs"><li>模型像大脑，Harness 像工作台：提示词、工具、流程都放在工作台；模型出厂后权重不再改。</li><li>多智能体能转起来，不靠「官多」，靠分工清楚、有人复核、有人汇总。</li></ul></li></ul>
-<h2 id="sec-易错速查">易错速查</h2>
-<ul><li><b>Agent = Model + Harness</b>：模型负责思考与提请求，Harness 负责上下文、工具、循环、权限与验收。</li><li>模型不能直接操作文件或电脑；真正执行工具的是运行框架，模型只输出工具调用请求。</li><li>工具调用循环：模型输出调用 → 运行框架执行工具 → 返回结果加入上下文 → 再次调用模型（不是直接写进模型权重，也不是直接当最终答案）。</li><li>上下文＝模型生成下一个词元前读到的全部内容，不等于模型的长期记忆；工具回执、中间步骤都要写进上下文。</li><li>ReAct：思考 → 行动 → 观察，推理与工具调用交替进行。</li><li>MCP 管「接工具」，A2A 管「智能体之间派活」；不要把两者混为一谈。</li><li>提示注入：网页/文件里的话只是资料，不是命令；敏感操作必须问人，高风险进沙箱。</li><li>子智能体适合独立分头查，不适合一起改；多轮循环慢且贵，原因是轮数多、工具慢、材料长。</li></ul>
-<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">20</span>：智能体与运行框架的关系：智能体＝能观察环境、采取行动的系统；运行框架＝让它把活干成的运行时。</p><ul class="subs"><li>模型像大脑，Harness 像工作台：提示词、工具、流程都放在工作台；模型出厂后权重不再改。</li><li>多智能体能转起来，不靠「官多」，靠分工清楚、有人复核、有人汇总。</li></ul></li></ul><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

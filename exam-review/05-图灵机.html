@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>图灵机</h1>
 <p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 26 条 · 公式 1 处 · 配图 4 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#sec-02-基础图灵机">02 基础图灵机</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#sec-02-基础图灵机">02 基础图灵机</a></li></ol></div>
 <blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 26 条 · 公式 1 处 · 配图 4 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：图灵机是统一解释计算过程的抽象模型——设计理念模拟纸笔运算，五部件把「算」拆成改写一格与挪一步。</li><li>判据层：指令只看「当前状态 + 当前格符号」，单步次序固定；一元加法实例展示状态如何兼任程序计数器与进位标志。</li><li>应用层：多符号、多带、单向三类变体都可归约到单带单向 {0,1} 图灵机，能力不变只差步数；可计算范围与模型选择无关。</li></ul>
@@ -38,10 +38,7 @@
 <div class="fig-row">
 <figure><img src="images/05/26-alt.jpg" alt="五条指令集与首步配置" loading="lazy"><figcaption>图：五条指令集与初始纸带 0 1 1 1 0 1 1 1 1 0（课件 P26）</figcaption></figure>
 <figure><img src="images/05/34-alt.jpg" alt="终态纸带上的 7 个连续的 1" loading="lazy"><figcaption>图：终态纸带上的 7 个连续的 1（课件 P34）</figcaption></figure>
-</div>
-<h2 id="sec-易错速查">易错速查</h2>
-<ul><li>状态记进度，数据写在纸带上</li><li>指令里的 S 是原地不动，停机靠进入 qh</li><li>单步次序是读→改写→移动→换状态，改写落在移动前那格</li><li>读写头只看当前格，不能扫视整条纸带</li><li>同一个 0 的含义由当前状态决定</li><li>一元加法数的是 1 的个数，不是按位相加</li><li>扩展模型只改步数，不改可计算范围</li></ul>
-<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

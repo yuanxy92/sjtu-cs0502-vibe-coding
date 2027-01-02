@@ -87,7 +87,7 @@
 <div class="ch-no">第 02 讲 · 编程与算法</div>
 <h1>数据结构</h1>
 <p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 28 条 · 细节 54 条 · 公式 2 处 · 配图 10 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c02-sec-00-知识地图">00 知识地图</a></li><li><a href="#c02-sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</a></li><li><a href="#c02-sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</a></li><li><a href="#c02-sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</a></li><li><a href="#c02-sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</a></li><li><a href="#c02-sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</a></li><li><a href="#c02-sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</a></li><li><a href="#c02-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c02-sec-00-知识地图">00 知识地图</a></li><li><a href="#c02-sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</a></li><li><a href="#c02-sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</a></li><li><a href="#c02-sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</a></li><li><a href="#c02-sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</a></li><li><a href="#c02-sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</a></li><li><a href="#c02-sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</a></li></ol></div>
 <blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 28 条 · 细节 54 条 · 公式 2 处 · 配图 10 张</blockquote>
 <h2 id="c02-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：数据结构＝对象＋关系＋运算，逻辑结构决定算法怎么设计，存储结构决定算法怎么实现。</li><li>结构层：线性表（顺序表／链表）、栈、队列、树与二叉树、优先队列（二叉堆）各把代价压在不同的运算上。</li><li>评价层：一切取舍最终用复杂度量表，算法五性与 O／Ω／Θ 是同一套判断语言。</li></ul>
@@ -146,14 +146,12 @@
 <h2 id="c02-sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：算法五性——输入（0 或多个）、输出（至少一个）、明确、有限、有效。</p><ul class="subs"><li>明确：每一步都不含糊；有限：有限步内结束；有效：每步能在当前机器上执行。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：判断算法看两问：能不能解决、多快能解决；规模一大，差距被放大。</p><ul class="subs"><li>结论：硬件升级救得了一时，救不了规模爆炸。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：复杂度只关注资源随输入规模增长的速率，代码与硬件只影响常数。</p><ul class="subs"><li>两类：时间复杂度与空间复杂度（课件 P92）。</li><li>为什么要看增长速率：同一段算法换台更快的电脑、换门更快的语言，只是把时间乘上一个常数；输入规模变大时，增长级别才决定它还能不能算得动（课件 P92）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：O 是增长上界「屋顶」，Ω 是增长下界「地板」，Θ 表示上下界一致。</p><ul class="subs"><li>f(n)=O(g(n)) 当且仅当 g(n)=Ω(f(n))；断言 Θ(n²) 须同时给出下界。</li><li>定义（了解）：f(n)=O(g(n)) 指存在常数 c 和 n₀，当 n≥n₀ 时 f(n)≤c·g(n)；Ω 则要求 f(n)≥c·g(n)；两者都成立就是 Θ（课件 P93、P94、P95）。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：快慢顺序 O(1)＜O(log n)＜O(n)＜O(n log n)＜O(n²)＜O(2ⁿ)、O(n!)。</p><ul class="subs"><li>对应：O(1) 哈希、O(log n) 二分查找、O(n) 线性查找、O(n log n) 快排归并堆排、O(n²) 选择排序。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两种查找的代价——线性查找逐一比对为 O(n)，二分查找折半排除区间为 O(log n)；选择排序每轮遍历未排序部分，总比较数固定为 n(n−1)/2，故为 Θ(n²)（课件 P98）。</p><ul class="subs"><li>数循环次数：把每层循环变量的取值范围列出来，次数相乘或相加；每次翻倍用等比求和，每次加 1 用等差求和，最后只保留最高阶项。</li><li>怎么算：写 ∑（外层取值）内层次数。小例：循环变量依次取 1、2、4、8（每次翻倍），若内层分别执行对应次数，总次数是 1+2+4+8=15，用等比数列求和公式快速算，不必逐项数。</li></ul></li></ul>
 <figure class="fig-small"><img src="images/02/96-fig.jpg" alt="不同复杂度级别的增长曲线" loading="lazy"><figcaption>图：复杂度级别随规模增长的曲线对比</figcaption></figure>
-<h2 id="c02-sec-易错速查">易错速查</h2>
-<ul><li>数据元素是基本单位，数据项才是最小单位</li><li>顺序表随机存取，链表不随机存取</li><li>数组地址公式看清下标起点：1 下标乘 (i−1)，0 下标乘 i</li><li>栈顶是唯一插删端，队头是删除端、队尾是插入端</li><li>递归压栈出栈</li><li>二叉堆插入是向上调整，删除最小是向下调整</li><li>O 只是上界，断言 Θ(n²) 须同时给出下界</li></ul>
 </section>
 <section class="chapter" id="c03">
 <div class="ch-no">第 03 讲 · 编程与算法</div>
 <h1>图论探索</h1>
 <p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 0 处 · 配图 5 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c03-sec-00-知识地图">00 知识地图</a></li><li><a href="#c03-sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#c03-sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#c03-sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li><li><a href="#c03-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c03-sec-00-知识地图">00 知识地图</a></li><li><a href="#c03-sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#c03-sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#c03-sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li></ol></div>
 <blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 0 处 · 配图 5 张</blockquote>
 <h2 id="c03-sec-00-知识地图">00 知识地图</h2>
 <ul><li>定义层：图是顶点集与边集的二元组；度、子图、树、森林、生成树层层递进，判据只有「顶点留不留、边由谁定」。</li><li>算法层：DFS 用栈深入回溯，BFS 用队列按层推进，两者都生成一棵生成树，差别在结果性质不在快慢。</li></ul>
@@ -187,14 +185,12 @@
 <figure><img src="images/03/30-alt.jpg" alt="BFS 的波状推进" loading="lazy"><figcaption>图：BFS 的层——从 A 出发，第 1 层 B 与 D、第 2 层 C 与 E、第 3 层 F 与 G（课件 P30）</figcaption></figure>
 <figure><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
 </div>
-<h2 id="c03-sec-易错速查">易错速查</h2>
-<ul><li>有向图中 (u,v) 与 (v,u) 是两条不同的边</li><li>有向图问度先问方向，d(v)=d⁺(v)+d⁻(v)</li><li>Kₙ 的边数是 n(n−1)/2，不是 n²</li><li>n 个顶点保证连通至少 C(n−1,2)+1 条边，不是 n−1 条（n−1 是已连通图生成树的边数）</li><li>生成子图边可自选，导出子图边被强制</li><li>生成树须覆盖全部顶点，边数恰为 n−1</li><li>DFS 只找到通路，BFS 才给无权图最短距离</li><li>BFS 顶点入队前必须先赋值 dist(v)=dist(u)+1</li></ul>
 </section>
 <section class="chapter" id="c04">
 <div class="ch-no">第 04 讲 · 编程与算法</div>
 <h1>贪心算法</h1>
 <p class="meta">Slide06-GreedyAlgorithm-2026.pdf（61 页） | 重点 15 条 · 细节 32 条 · 公式 1 处 · 配图 3 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c04-sec-00-知识地图">00 知识地图</a></li><li><a href="#c04-sec-01-贪心三段式与正确性判据">01 贪心三段式与正确性判据</a></li><li><a href="#c04-sec-02-贪心的失败边界-背包与找零">02 贪心的失败边界：背包与找零</a></li><li><a href="#c04-sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</a></li><li><a href="#c04-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c04-sec-00-知识地图">00 知识地图</a></li><li><a href="#c04-sec-01-贪心三段式与正确性判据">01 贪心三段式与正确性判据</a></li><li><a href="#c04-sec-02-贪心的失败边界-背包与找零">02 贪心的失败边界：背包与找零</a></li><li><a href="#c04-sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</a></li></ol></div>
 <blockquote>源课件：Slide06-GreedyAlgorithm-2026.pdf（61 页） | 重点 15 条 · 细节 32 条 · 公式 1 处 · 配图 3 张</blockquote>
 <h2 id="c04-sec-00-知识地图">00 知识地图</h2>
 <ul><li>策略层：贪心固定三步——拆阶段、按策略逐个考察、合并结果；能否最优全看策略选得对不对。</li><li>判据层：正确性靠交换论证给出（替换后仍是最优解）；失败边界由背包 175/191 与 140 美分找零给出。</li><li>应用层：最短路是主战场——Dijkstra 用 S/Q 双集合与优先级队列逐点锁定，前提是边权非负；课件后半把贪心落到 MST、哈夫曼与 A*。</li></ul>
@@ -227,14 +223,12 @@
 <figure><img src="images/04/37-alt.jpg" alt="穷举所有路径的代价" loading="lazy"><figcaption>图：穷举所有路径——路径千万条，共享前缀被反复展开，既计算开销过大又存在无效计算（课件 P37）</figcaption></figure>
 </div>
 <figure class="fig-small"><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
-<h2 id="c04-sec-易错速查">易错速查</h2>
-<ul><li>贪心三段式：拆阶段、按策略选、合并结果，缺策略不算贪心</li><li>某实例成功不代表策略对所有实例成立</li><li>交换论证要写出「替换后仍是最优解」这一步</li><li>背包按性价比得 175，最优 191，性价比 ≠ 价值总和</li><li>140 美分邮票找零：贪心 8 张，最优 70+70 仅 2 张</li><li>负权图禁用 Dijkstra，负权下已定顶点可能被改小</li><li>最小生成树与单源最短路是两类不同问题</li></ul>
 </section>
 <section class="chapter" id="c05">
 <div class="ch-no">第 05 讲 · 系统与网络</div>
 <h1>图灵机</h1>
 <p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 26 条 · 公式 1 处 · 配图 4 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c05-sec-00-知识地图">00 知识地图</a></li><li><a href="#c05-sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#c05-sec-02-基础图灵机">02 基础图灵机</a></li><li><a href="#c05-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c05-sec-00-知识地图">00 知识地图</a></li><li><a href="#c05-sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#c05-sec-02-基础图灵机">02 基础图灵机</a></li></ol></div>
 <blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 26 条 · 公式 1 处 · 配图 4 张</blockquote>
 <h2 id="c05-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：图灵机是统一解释计算过程的抽象模型——设计理念模拟纸笔运算，五部件把「算」拆成改写一格与挪一步。</li><li>判据层：指令只看「当前状态 + 当前格符号」，单步次序固定；一元加法实例展示状态如何兼任程序计数器与进位标志。</li><li>应用层：多符号、多带、单向三类变体都可归约到单带单向 {0,1} 图灵机，能力不变只差步数；可计算范围与模型选择无关。</li></ul>
@@ -261,14 +255,12 @@
 <figure><img src="images/05/26-alt.jpg" alt="五条指令集与首步配置" loading="lazy"><figcaption>图：五条指令集与初始纸带 0 1 1 1 0 1 1 1 1 0（课件 P26）</figcaption></figure>
 <figure><img src="images/05/34-alt.jpg" alt="终态纸带上的 7 个连续的 1" loading="lazy"><figcaption>图：终态纸带上的 7 个连续的 1（课件 P34）</figcaption></figure>
 </div>
-<h2 id="c05-sec-易错速查">易错速查</h2>
-<ul><li>状态记进度，数据写在纸带上</li><li>指令里的 S 是原地不动，停机靠进入 qh</li><li>单步次序是读→改写→移动→换状态，改写落在移动前那格</li><li>读写头只看当前格，不能扫视整条纸带</li><li>同一个 0 的含义由当前状态决定</li><li>一元加法数的是 1 的个数，不是按位相加</li><li>扩展模型只改步数，不改可计算范围</li></ul>
 </section>
 <section class="chapter" id="c06">
 <div class="ch-no">第 06 讲 · 系统与网络</div>
 <h1>计算机系统与体系结构</h1>
 <p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 75 条 · 公式 4 处 · 配图 6 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c06-sec-00-知识地图">00 知识地图</a></li><li><a href="#c06-sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#c06-sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#c06-sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#c06-sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#c06-sec-05-存储结构">05 存储结构</a></li><li><a href="#c06-sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li><li><a href="#c06-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c06-sec-00-知识地图">00 知识地图</a></li><li><a href="#c06-sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#c06-sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#c06-sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#c06-sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#c06-sec-05-存储结构">05 存储结构</a></li><li><a href="#c06-sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li></ol></div>
 <blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 75 条 · 公式 4 处 · 配图 6 张</blockquote>
 <h2 id="c06-sec-00-知识地图">00 知识地图</h2>
 <ul><li>结构层：体系结构描述「功能与组织」，冯·诺依曼五部件与存储程序方式确立整机形态，CPU 恒为控制器、运算器、寄存器。</li><li>度量层：指令集分 CISC 与 RISC，时钟频率与 CPI 决定 CPU 时间，五级流水线让指令在时间上重叠。</li><li>运行层：存储层次逼近理想存储器；操作系统用进程、调度与同步互斥把裸机组织成可共享的资源池。</li></ul>
@@ -332,14 +324,12 @@
 <figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>
 <figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
 </div>
-<h2 id="c06-sec-易错速查">易错速查</h2>
-<ul><li>五部件说整机，CPU 只含控制器、运算器、寄存器</li><li>哈佛结构只分离指令与数据，不是冯氏的升级版</li><li>机器语言是 0/1 码，汇编须经汇编程序转换</li><li>课件里的 MIPS 是 RISC 指令集，不是性能指标</li><li>单周期等一条指令走完五步，其余四步硬件闲置</li><li>流水线加速上限是级数 5，遇误判要打折；多作业排程总时间 = 各阶段时间之和 + (n−1)×最慢阶段</li><li>CPU 局部加速只缩短 CPU 时间，I/O 时间不变，总时间要分段算完再相加</li><li>Cache 是 SRAM、内存是 DRAM，前者纳秒级且只有 KB～MB</li><li>同一个符号的含义可由状态决定（进程三态、临界区判定）</li></ul>
 </section>
 <section class="chapter" id="c07">
 <div class="ch-no">第 07 讲 · 系统与网络</div>
 <h1>软件工程</h1>
 <p class="meta">Slide09-SoftwareEngineering-2026.pdf（54 页） | 重点 7 条 · 细节 17 条 · 公式 0 处 · 配图 1 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c07-sec-00-知识地图">00 知识地图</a></li><li><a href="#c07-sec-02-软件特征-生存周期与瀑布模型">02 软件特征、生存周期与瀑布模型</a></li><li><a href="#c07-sec-05-测试策略-白盒与黑盒">05 测试策略：白盒与黑盒</a></li><li><a href="#c07-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c07-sec-00-知识地图">00 知识地图</a></li><li><a href="#c07-sec-02-软件特征-生存周期与瀑布模型">02 软件特征、生存周期与瀑布模型</a></li><li><a href="#c07-sec-05-测试策略-白盒与黑盒">05 测试策略：白盒与黑盒</a></li></ol></div>
 <blockquote>源课件：Slide09-SoftwareEngineering-2026.pdf（54 页） | 重点 7 条 · 细节 17 条 · 配图 1 张</blockquote>
 <h2 id="c07-sec-00-知识地图">00 知识地图</h2>
 <ul><li>问题层：软件危机——生产方式落后于需求规模，靠堆算力补不上。</li><li>方法层：软件工程用系统化、规范化、可度量的过程管开发；生存周期给时间跨度，瀑布模型给阶段框架。</li><li>实践层：需求（可验证）→ 结构设计（说清构成与接口）→ 测试（暴露缺陷），全课用 Safe Home 门锁贯穿。</li></ul>
@@ -352,14 +342,12 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：黑盒的两条用例设计方法：等价类划分与边界值划分。</p><ul class="subs"><li>等价类划分：把输入空间划成等价类，同一类里任取一个值，程序表现应当相同。</li><li>边界值划分：从每个类的边缘与异常值取——0、最大/最小值、空集、空串、null；本例候选 200、202、204、206。</li><li>常考形态：给一个输入区间（如年龄 18–60），要求列出等价类与边界值用例。</li></ul></li></ul>
 <figure class="fig-small"><img src="images/07/45-alt.jpg" alt="等价类划分与边界值划分" loading="lazy"><figcaption>图：输入区间划成等价类 1/2，边界值候选取 200、202、204、206（课件 P45）</figcaption></figure>
-<h2 id="c07-sec-易错速查">易错速查</h2>
-<ul><li>危机源于生产方式落后于需求规模，不是算力不足。</li><li>软件不磨损，但会因变更而失效。</li><li>客户需求说明 ≠ 软件需求，后者必须可验证。</li><li>白盒看内部结构，黑盒只看接口，判据是「用不用得上内部信息」。</li><li>等价类取代表值，边界值取交界与异常值。</li></ul>
 </section>
 <section class="chapter" id="c08">
 <div class="ch-no">第 08 讲 · 系统与网络</div>
 <h1>计算机网络</h1>
 <p class="meta">Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 17 条 · 细节 45 条 · 公式 0 处 · 配图 2 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c08-sec-00-知识地图">00 知识地图</a></li><li><a href="#c08-sec-01-互联网的诞生与构成">01 互联网的诞生与构成</a></li><li><a href="#c08-sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</a></li><li><a href="#c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</a></li><li><a href="#c08-sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</a></li><li><a href="#c08-sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</a></li><li><a href="#c08-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c08-sec-00-知识地图">00 知识地图</a></li><li><a href="#c08-sec-01-互联网的诞生与构成">01 互联网的诞生与构成</a></li><li><a href="#c08-sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</a></li><li><a href="#c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</a></li><li><a href="#c08-sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</a></li><li><a href="#c08-sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</a></li></ol></div>
 <blockquote>源课件：Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 17 条 · 细节 45 条 · 公式 0 处 · 配图 2 张</blockquote>
 <h2 id="c08-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：互联网＝网络边缘（端系统）＋接入网＋网络核心（路由器与链路），三者缺一不可。</li><li>判据层：路由是全局算路，转发是本地查表；OSI 七层是理想模型，TCP/IP 四层是现实协议栈，不能机械逐层对应。</li><li>应用层：沙漏模型以 IP 为窄腰连通异构网络，终端从计算机、手机一路扩展到物。</li></ul>
@@ -386,14 +374,12 @@
 
 <h2 id="c08-sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：终端从计算机、手机扩展到物；5G 用 eMBB、mMTC、URLLC 三类场景支撑万物互联。</p><ul class="subs"><li>三段演进：计算机为终端的互联网 → 手机为终端的移动通信网 → 终端扩展到物（物联网）。</li><li>1G 模拟语音、2G 数字提容量、3G 移动宽带 MBB、4G 更大容量；5G 再升速率、降时延、扩容量。</li><li>判据：eMBB（大带宽）、mMTC（海量连接）、URLLC（低时延高可靠）是同一代 5G 的三种场景，不是三代技术。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：物联网把物品连网，实现 4A 的识别、交换与管理；感知层靠 RFID 与 WSN。</p><ul class="subs"><li>4A：任何物体、任何人、任何时间、任何地点；1999 年 MIT 提出，2005 年 ITU 定义。</li><li>RFID 靠射频非接触识别（电子标签），按供电分无源、有源、半有源。</li><li>WSN 由大量传感器节点自组织成网，三要素为传感器、感知对象、观察者，特点是以数据为中心。</li></ul></li></ul>
-<h2 id="c08-sec-易错速查">易错速查</h2>
-<ul><li>边缘路由器是路径第一跳，不等于核心中任意一台路由器。</li><li>路由是全局算路，转发是逐分组查表，两者不能互换。</li><li>传输用比特、10^3 进制；存储用字节、2^10 进制，1 B = 8 bit。</li><li>OSI 七层与 TCP/IP 四层只在应用层、网络接口层两处合层。</li><li>直接为会话层提供服务的是传输层；第一个端到端层次是传输层。</li><li>OSI 网络层兼有无连接与面向连接，IP 只支持无连接。</li><li>交换机止于链路层，路由器止于网络层。</li><li>物联网主体是物，WSN 以数据为中心。</li></ul>
 </section>
 <section class="chapter" id="c09">
 <div class="ch-no">第 09 讲 · 系统与网络</div>
 <h1>信息安全</h1>
 <p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 43 条 · 公式 4 处 · 配图 4 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c09-sec-00-知识地图">00 知识地图</a></li><li><a href="#c09-sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#c09-sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#c09-sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#c09-sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li><li><a href="#c09-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c09-sec-00-知识地图">00 知识地图</a></li><li><a href="#c09-sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#c09-sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#c09-sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#c09-sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li></ol></div>
 <blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 43 条 · 配图 4 张</blockquote>
 <h2 id="c09-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：保密性、完整性、可用性三目标，对应中断、窃听、修改、伪造四类攻击，伪造落在金三角之外。</li><li>机制层：对称快却卡在密钥分发，非对称免分发但慢；RSA 把安全性压在大数分解的困难性上。</li><li>应用层：公钥加密求保密、私钥签名求不可否认，散列补上完整性，恶意代码与社工绕开技术防线。</li></ul>
@@ -437,14 +423,12 @@
 
 <p class="warn">⚠ 注意：公钥加密 ≠ 数字签名——前者收件人公钥加密、私钥解密求保密，后者发送人私钥签名、任何人公钥验证。</p>
 <figure class="fig-small"><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
-<h2 id="c09-sec-易错速查">易错速查</h2>
-<ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰；摘要定长可缩短数字签名。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
 </section>
 <section class="chapter" id="c10">
 <div class="ch-no">第 10 讲 · 数据与智能</div>
 <h1>数据库</h1>
 <p class="meta">Slide12-Database-2026.pdf（62 页） | 重点 11 条 · 细节 22 条 · 公式 3 处 · 配图 3 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c10-sec-00-知识地图">00 知识地图</a></li><li><a href="#c10-sec-01-定义-数据-数据库与关系模型">01 定义：数据、数据库与关系模型</a></li><li><a href="#c10-sec-02-SQL-基本操作">02 SQL 基本操作</a></li><li><a href="#c10-sec-03-查询优化-调关系代数图的顺序">03 查询优化：调关系代数图的顺序</a></li><li><a href="#c10-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c10-sec-00-知识地图">00 知识地图</a></li><li><a href="#c10-sec-01-定义-数据-数据库与关系模型">01 定义：数据、数据库与关系模型</a></li><li><a href="#c10-sec-02-SQL-基本操作">02 SQL 基本操作</a></li><li><a href="#c10-sec-03-查询优化-调关系代数图的顺序">03 查询优化：调关系代数图的顺序</a></li></ol></div>
 <blockquote>源课件：Slide12-Database-2026.pdf（62 页） | 重点 11 条 · 细节 22 条 · 公式 3 处 · 配图 3 张</blockquote>
 <h2 id="c10-sec-00-知识地图">00 知识地图</h2>
 <ul><li>定义：数据、数据库、DBMS 三个层次，加上关系模型的一张二维表——行是记录、列是属性。</li><li>操作：SQL 的 SELECT / FROM / WHERE、连接与并交差，和关系代数六算子一一对应。</li><li>优化：把选择下推到扫描之后，改关系代数图的顺序，中间结果从千亿级降到千万级。</li><li>补充：NoSQL 为绕开表连接而生，存键值、图或文档，与关系型互补。</li></ul>
@@ -476,14 +460,12 @@
 <figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
 <figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
 </div>
-<h2 id="c10-sec-易错速查">易错速查</h2>
-<ul><li>主键唯一且非空；DBMS 自动主键默认隐藏，最好自己显式定义。</li><li>外键是长期约束，不等于本次查询的连接条件。</li><li>一对多、多对多靠外键与连接表，不是靠把数据堆在一张表里。</li><li>不写连接条件就是笛卡尔积，行数是两表行数相乘。</li><li>选择下推只缩小中间结果，不改变最终查询结果。</li></ul>
 </section>
 <section class="chapter" id="c11">
 <div class="ch-no">第 11 讲 · 数据与智能</div>
 <h1>数据挖掘</h1>
 <p class="meta">Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 76 条 · 公式 6 处 · 配图 7 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c11-sec-00-知识地图">00 知识地图</a></li><li><a href="#c11-sec-01-概念-过程与数据类型">01 概念、过程与数据类型</a></li><li><a href="#c11-sec-02-数据准备-预处理与四大任务">02 数据准备：预处理与四大任务</a></li><li><a href="#c11-sec-03-关联模式挖掘">03 关联模式挖掘</a></li><li><a href="#c11-sec-04-聚类">04 聚类</a></li><li><a href="#c11-sec-05-分类">05 分类</a></li><li><a href="#c11-sec-06-参数速查">06 参数速查</a></li><li><a href="#c11-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c11-sec-00-知识地图">00 知识地图</a></li><li><a href="#c11-sec-01-概念-过程与数据类型">01 概念、过程与数据类型</a></li><li><a href="#c11-sec-02-数据准备-预处理与四大任务">02 数据准备：预处理与四大任务</a></li><li><a href="#c11-sec-03-关联模式挖掘">03 关联模式挖掘</a></li><li><a href="#c11-sec-04-聚类">04 聚类</a></li><li><a href="#c11-sec-05-分类">05 分类</a></li><li><a href="#c11-sec-06-参数速查">06 参数速查</a></li></ol></div>
 <blockquote>源课件：Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 76 条 · 公式 6 处 · 配图 7 张</blockquote>
 <h2 id="c11-sec-00-知识地图">00 知识地图</h2>
 <ul><li>流程：收集 → 预处理 → 分析算法 → 洞察，前两段可被反馈退回。</li><li>关联：minsup 筛频繁项集、minconf 筛规则，Apriori 靠向下闭包剪枝。</li><li>聚类：K-Means 要先给 K，层次靠距离/簇数阈值停，DBSCAN 靠 Eps 与 τ。</li><li>分类：决策树看划分准则（错误率、基尼）与三个停止条件，K-NN 看 k 与投票。</li></ul>
@@ -550,14 +532,12 @@
 <figure class="fig-small"><img src="images/11/96-alt.jpg" alt="基尼划分系数的计算页" loading="lazy"><figcaption>图：基尼划分系数的计算页——左侧逐项代入，年龄划分得 0.297、薪资划分得 0.260（薪资那行打红勾，表示更优）；右侧并排画出两种划分的分组，各人标出 N / Y（课件 P96）</figcaption></figure>
 <h2 id="c11-sec-06-参数速查">06 参数速查</h2>
 <table><tr><th>算法</th><th>参数</th><th>作用</th><th>调大 / 调小的后果</th></tr><tr><td>Apriori</td><td>minsup</td><td>最小支持度</td><td>调大：项集与规则变少、跑得快；调小：项集爆炸、混入偶然共现</td></tr><tr><td>Apriori</td><td>minconf</td><td>最小置信度</td><td>调高：规则少而可靠；调低：规则多而杂</td></tr><tr><td>K-Means</td><td>K</td><td>簇数</td><td>必须预先给定；K 越大簇越细</td></tr><tr><td>K-Means</td><td>初始中心</td><td>随机起点</td><td>不同初值结果不同，对初值敏感</td></tr><tr><td>K-Means</td><td>最大迭代代数</td><td>停机上限</td><td>太小未收敛，太大费时</td></tr><tr><td>K-Means</td><td>距离函数</td><td>默认欧氏</td><td>改曼哈顿/余弦会改变簇形状</td></tr><tr><td>层次聚类</td><td>距离阈值 / 簇数阈值</td><td>凝聚的停止条件</td><td>阈值大：簇少而粗；阈值小：簇多而细</td></tr><tr><td>层次聚类</td><td>树高 / 节点样本数</td><td>分裂的停止条件</td><td>值大：树深；值小：树浅</td></tr><tr><td>DBSCAN</td><td>Eps</td><td>邻域半径</td><td>调大：簇少、噪点少；调小：簇碎、噪点多</td></tr><tr><td>DBSCAN</td><td>τ</td><td>邻域内最少点数</td><td>调大：核心点少、更多点判噪声</td></tr><tr><td>决策树</td><td>划分准则</td><td>错误率 / 基尼</td><td>两者可能给出不同属性</td></tr><tr><td>决策树</td><td>样本量阈值</td><td>停止条件 3</td><td>调大：树浅欠拟合；调小：树深过拟合</td></tr><tr><td>K-NN</td><td>k</td><td>邻居数</td><td>调小：对噪声敏感、过拟合；调大：平滑、欠拟合</td></tr><tr><td>K-NN</td><td>距离度量</td><td>欧氏/曼哈顿/余弦</td><td>改变「最近」的定义</td></tr></table>
-<h2 id="c11-sec-易错速查">易错速查</h2>
-<ul><li>流程三段：收集、预处理、分析，终点才是洞察。</li><li>预处理四步不含数据可视化；分箱是平滑噪声，不是归一化方法。</li><li>支持度对称，置信度有方向；频繁只过 minsup 一关，强规则还要过 minconf。</li><li>K-Means 先给 K，DBSCAN 不必；DBSCAN 的两个参数是 Eps 与 τ。</li><li>聚类前先看量纲：数值差几个数量级时，不做规范化距离就失真。</li><li>决策树三个停止条件；错误率与基尼不一定给同一结论。</li><li>K-NN 的 k 越小越容易过拟合。</li></ul>
 </section>
 <section class="chapter" id="c12">
 <div class="ch-no">第 12 讲 · 数据与智能</div>
 <h1>数据可视化</h1>
 <p class="meta">Slide14-DataVisualization-2026.pdf（41 页） | 重点 13 条 · 细节 25 条 · 公式 2 处 · 配图 0 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c12-sec-00-知识地图">00 知识地图</a></li><li><a href="#c12-sec-01-可视化-定义-价值与两套分类">01 可视化：定义、价值与两套分类</a></li><li><a href="#c12-sec-02-趋势-排序-构成">02 趋势 · 排序 · 构成</a></li><li><a href="#c12-sec-03-分布与关系">03 分布与关系</a></li><li><a href="#c12-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c12-sec-00-知识地图">00 知识地图</a></li><li><a href="#c12-sec-01-可视化-定义-价值与两套分类">01 可视化：定义、价值与两套分类</a></li><li><a href="#c12-sec-02-趋势-排序-构成">02 趋势 · 排序 · 构成</a></li><li><a href="#c12-sec-03-分布与关系">03 分布与关系</a></li></ol></div>
 <blockquote>源课件：Slide14-DataVisualization-2026.pdf（41 页） | 重点 13 条 · 细节 25 条 · 公式 2 处 · 配图 0 张</blockquote>
 <h2 id="c12-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：可视化借图形化手段清晰有效地传达信息，让数据的结构可见，而不是装饰。</li><li>判据层：先定问题类型（趋势、排序、构成、分布、关系、地理流），再定图型，每种图都有硬前提。</li><li>实践层：疫情数据贯穿全章，从折线、饼图走到地图、桑基、网络与透视表。</li></ul>
@@ -593,8 +573,6 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：热力图用颜色编码矩阵，每个位置的颜色代表该元素的数值大小（课件 P24）。</p><ul class="subs"><li>行列各代表一个维度或属性时称相关图；矩阵视图再叠数字，表示参与评价的人数。</li><li>边界：颜色只给相对大小，精确读数须查表。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：课件 P14 的图是<b>频数分布直方图</b>——柱高是人数（频数），面积才是总量；若题目写「<b>密度直方图</b>」，纵轴是频率/组距，每个矩形的面积表示该区间的频率（占比）。两种直方图口径不同，读题先看纵轴。</p>
-<h2 id="c12-sec-易错速查">易错速查</h2>
-<ul><li>饼图只显示一个数据系列，且要求无负值、几乎无零值。</li><li>百分比堆叠掩盖绝对量，占比大可能只是基数小。</li><li>折线图横轴须等间隔且均匀，否则斜率不可比。</li><li>箱体高度是四分位距，不是标准差。</li><li>散点图显示相关，不能推出因果。</li><li>网络图不能出现循环路线。</li><li>雷达图适合多维对比，不看时间趋势；时间趋势用折线图。</li><li>直方图面积是总量，柱高只是频数。</li></ul>
 </section>
 <section class="chapter" id="c13">
 <div class="ch-no">第 13 讲 · 数据与智能</div>
@@ -624,7 +602,7 @@
 <div class="ch-no">第 14 讲 · 数据与智能</div>
 <h1>机器学习</h1>
 <p class="meta">Slide16-MachineLearning-2026.pdf（94 页） | 重点 25 条 · 细节 71 条 · 公式 11 处 · 配图 10 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c14-sec-00-知识地图">00 知识地图</a></li><li><a href="#c14-sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#c14-sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#c14-sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#c14-sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#c14-sec-06-卷积网络-CNN">06 卷积网络（CNN）</a></li><li><a href="#c14-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c14-sec-00-知识地图">00 知识地图</a></li><li><a href="#c14-sec-01-基本概念与学习类型">01 基本概念与学习类型</a></li><li><a href="#c14-sec-03-从感知器到多层感知机">03 从感知器到多层感知机</a></li><li><a href="#c14-sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</a></li><li><a href="#c14-sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</a></li><li><a href="#c14-sec-06-卷积网络-CNN">06 卷积网络（CNN）</a></li></ol></div>
 <blockquote>源课件：Slide16-MachineLearning-2026.pdf（94 页） | 重点 25 条 · 细节 71 条 · 公式 11 处 · 配图 10 张</blockquote>
 <h2 id="c14-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：机器学习从数据中改进任务表现，由任务 T、经验 E、性能度量 P 界定，落到数据、模型、目标、算法四要素。</li><li>判据层：主线是复杂度—泛化张力——模型越复杂训练误差越低，泛化误差却可能反升。</li><li>应用层：图像用 CNN（局部连接＋参数共享），序列用 RNN 与 Transformer（自注意力、位置编码）。</li></ul>
@@ -705,14 +683,12 @@
 <figure><img src="images/14/78-alt.jpg" alt="池化示意：最大池化与平均池化" loading="lazy"><figcaption>图：4×4 特征切片按 2×2、步长 2 切成四块——最大池化取每块最大值（留纹理），平均池化取每块均值（留背景），输出都是 2×2；左侧列出四条作用：增大感受野、抑制噪声降冗余、降低计算量、对位置变化更鲁棒（课件 P78）</figcaption></figure>
 <figure><img src="images/14/80-alt.jpg" alt="LeNet 的整体结构" loading="lazy"><figcaption>图：LeNet 的整体结构——输入图像 → 卷积层 → 池化层 → 卷积层 → 池化层 → 全连接层 → 输出，1989 年提出，用于手写数字识别（课件 P80）</figcaption></figure>
 </div>
-<h2 id="c14-sec-易错速查">易错速查</h2>
-<ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>梯度下降更新式 \(w\leftarrow w-\eta\,\partial L/\partial w\)（\(\eta>0\) 为学习率）；偏导为负时 \(w\) 增大。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>RNN 的参数不随序列长度增长，但计算必须串行。</li><li>LSTM 治的是梯度消失导致的长距离遗忘，不是参数量太大。</li><li>自注意力本身不分先后，必须靠位置编码补次序。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li><li>迁移学习通常假设源域与目标域数据分布不同；卷积核大小固定但数值可学习；CNN 空间尺寸变小不代表各层参数量单调变化。</li><li>Transformer 可先预训练再迁移下游任务，不是只能从零训练单一任务。</li></ul>
 </section>
 <section class="chapter" id="c15">
 <div class="ch-no">第 15 讲 · 数据与智能</div>
 <h1>人工智能前沿</h1>
 <p class="meta">Slide18-AI-Frontiers.pdf（63 页） | 重点 20 条 · 细节 40 条 · 公式 0 处 · 配图 2 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c15-sec-00-知识地图">00 知识地图</a></li><li><a href="#c15-sec-01-从会回答到会动手">01 从会回答到会动手：六年进展</a></li><li><a href="#c15-sec-02-上下文">02 上下文：一张摊开的草稿纸</a></li><li><a href="#c15-sec-03-驾驭工程">03 驾驭工程：Agent = Model + Harness</a></li><li><a href="#c15-sec-04-工具权限与安全">04 工具、权限与安全</a></li><li><a href="#c15-sec-05-多智能体与运行成本">05 多智能体与运行成本</a></li><li><a href="#c15-sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c15-sec-00-知识地图">00 知识地图</a></li><li><a href="#c15-sec-01-从会回答到会动手">01 从会回答到会动手：六年进展</a></li><li><a href="#c15-sec-02-上下文">02 上下文：一张摊开的草稿纸</a></li><li><a href="#c15-sec-03-驾驭工程">03 驾驭工程：Agent = Model + Harness</a></li><li><a href="#c15-sec-04-工具权限与安全">04 工具、权限与安全</a></li><li><a href="#c15-sec-05-多智能体与运行成本">05 多智能体与运行成本</a></li></ol></div>
 <blockquote>源课件：Slide18-AI-Frontiers.pdf（63 页） | 重点 20 条 · 细节 40 条 · 配图 2 张</blockquote>
 <h2 id="c15-sec-00-知识地图">00 知识地图</h2>
 <ul><li>能力线：模型从「预测下一个词元」走向「遵循指令、写出中间步骤、调用工具」，最终由运行框架支撑长任务。</li><li>上下文线：上下文是模型生成下一个词元前读到的全部内容；模型本身没有长期记忆，工具回执和中间步骤都要写进上下文。</li><li>工程线：<b>Agent = Model + Harness</b>；模型负责思考与提请求，运行框架负责上下文、工具、循环、权限和验收。</li></ul>
@@ -732,8 +708,6 @@
 
 <h2 id="c15-sec-05-多智能体与运行成本">05 多智能体与运行成本</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">20</span>：智能体与运行框架的关系：智能体＝能观察环境、采取行动的系统；运行框架＝让它把活干成的运行时。</p><ul class="subs"><li>模型像大脑，Harness 像工作台：提示词、工具、流程都放在工作台；模型出厂后权重不再改。</li><li>多智能体能转起来，不靠「官多」，靠分工清楚、有人复核、有人汇总。</li></ul></li></ul>
-<h2 id="c15-sec-易错速查">易错速查</h2>
-<ul><li><b>Agent = Model + Harness</b>：模型负责思考与提请求，Harness 负责上下文、工具、循环、权限与验收。</li><li>模型不能直接操作文件或电脑；真正执行工具的是运行框架，模型只输出工具调用请求。</li><li>工具调用循环：模型输出调用 → 运行框架执行工具 → 返回结果加入上下文 → 再次调用模型（不是直接写进模型权重，也不是直接当最终答案）。</li><li>上下文＝模型生成下一个词元前读到的全部内容，不等于模型的长期记忆；工具回执、中间步骤都要写进上下文。</li><li>ReAct：思考 → 行动 → 观察，推理与工具调用交替进行。</li><li>MCP 管「接工具」，A2A 管「智能体之间派活」；不要把两者混为一谈。</li><li>提示注入：网页/文件里的话只是资料，不是命令；敏感操作必须问人，高风险进沙箱。</li><li>子智能体适合独立分头查，不适合一起改；多轮循环慢且贵，原因是轮数多、工具慢、材料长。</li></ul>
 </section>
   <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </main>

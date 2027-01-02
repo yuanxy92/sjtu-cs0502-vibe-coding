@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>计算机系统与体系结构</h1>
 <p class="meta">Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 75 条 · 公式 4 处 · 配图 6 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#sec-05-存储结构">05 存储结构</a></li><li><a href="#sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-体系结构与整机结构">01 体系结构与整机结构</a></li><li><a href="#sec-02-CPU-指令集与基本概念">02 CPU 指令集与基本概念</a></li><li><a href="#sec-03-性能度量与指令执行">03 性能度量与指令执行</a></li><li><a href="#sec-04-CPU-与-GPU">04 CPU 与 GPU</a></li><li><a href="#sec-05-存储结构">05 存储结构</a></li><li><a href="#sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</a></li></ol></div>
 <blockquote>源课件：Slide08-ComputerSystemAndArchitecture-2026.pdf（111 页） | 重点 22 条 · 细节 75 条 · 公式 4 处 · 配图 6 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>结构层：体系结构描述「功能与组织」，冯·诺依曼五部件与存储程序方式确立整机形态，CPU 恒为控制器、运算器、寄存器。</li><li>度量层：指令集分 CISC 与 RISC，时钟频率与 CPI 决定 CPU 时间，五级流水线让指令在时间上重叠。</li><li>运行层：存储层次逼近理想存储器；操作系统用进程、调度与同步互斥把裸机组织成可共享的资源池。</li></ul>
@@ -75,10 +75,7 @@
 <div class="fig-row">
 <figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>
 <figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
-</div>
-<h2 id="sec-易错速查">易错速查</h2>
-<ul><li>五部件说整机，CPU 只含控制器、运算器、寄存器</li><li>哈佛结构只分离指令与数据，不是冯氏的升级版</li><li>机器语言是 0/1 码，汇编须经汇编程序转换</li><li>课件里的 MIPS 是 RISC 指令集，不是性能指标</li><li>单周期等一条指令走完五步，其余四步硬件闲置</li><li>流水线加速上限是级数 5，遇误判要打折；多作业排程总时间 = 各阶段时间之和 + (n−1)×最慢阶段</li><li>CPU 局部加速只缩短 CPU 时间，I/O 时间不变，总时间要分段算完再相加</li><li>Cache 是 SRAM、内存是 DRAM，前者纳秒级且只有 KB～MB</li><li>同一个符号的含义可由状态决定（进程三态、临界区判定）</li></ul>
-<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

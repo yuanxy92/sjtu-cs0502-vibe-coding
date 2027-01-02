@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>计算机网络</h1>
 <p class="meta">Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 17 条 · 细节 45 条 · 公式 0 处 · 配图 2 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-互联网的诞生与构成">01 互联网的诞生与构成</a></li><li><a href="#sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</a></li><li><a href="#sec-03-网络协议与参考模型">03 网络协议与参考模型</a></li><li><a href="#sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</a></li><li><a href="#sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-互联网的诞生与构成">01 互联网的诞生与构成</a></li><li><a href="#sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</a></li><li><a href="#sec-03-网络协议与参考模型">03 网络协议与参考模型</a></li><li><a href="#sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</a></li><li><a href="#sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</a></li></ol></div>
 <blockquote>源课件：Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 17 条 · 细节 45 条 · 公式 0 处 · 配图 2 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：互联网＝网络边缘（端系统）＋接入网＋网络核心（路由器与链路），三者缺一不可。</li><li>判据层：路由是全局算路，转发是本地查表；OSI 七层是理想模型，TCP/IP 四层是现实协议栈，不能机械逐层对应。</li><li>应用层：沙漏模型以 IP 为窄腰连通异构网络，终端从计算机、手机一路扩展到物。</li></ul>
@@ -38,10 +38,7 @@
 <p class="warn">⚠ 注意：交换机只解到链路层、路由器只解到网络层，端到端可靠性只能由主机负责。</p>
 
 <h2 id="sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：终端从计算机、手机扩展到物；5G 用 eMBB、mMTC、URLLC 三类场景支撑万物互联。</p><ul class="subs"><li>三段演进：计算机为终端的互联网 → 手机为终端的移动通信网 → 终端扩展到物（物联网）。</li><li>1G 模拟语音、2G 数字提容量、3G 移动宽带 MBB、4G 更大容量；5G 再升速率、降时延、扩容量。</li><li>判据：eMBB（大带宽）、mMTC（海量连接）、URLLC（低时延高可靠）是同一代 5G 的三种场景，不是三代技术。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：物联网把物品连网，实现 4A 的识别、交换与管理；感知层靠 RFID 与 WSN。</p><ul class="subs"><li>4A：任何物体、任何人、任何时间、任何地点；1999 年 MIT 提出，2005 年 ITU 定义。</li><li>RFID 靠射频非接触识别（电子标签），按供电分无源、有源、半有源。</li><li>WSN 由大量传感器节点自组织成网，三要素为传感器、感知对象、观察者，特点是以数据为中心。</li></ul></li></ul>
-<h2 id="sec-易错速查">易错速查</h2>
-<ul><li>边缘路由器是路径第一跳，不等于核心中任意一台路由器。</li><li>路由是全局算路，转发是逐分组查表，两者不能互换。</li><li>传输用比特、10^3 进制；存储用字节、2^10 进制，1 B = 8 bit。</li><li>OSI 七层与 TCP/IP 四层只在应用层、网络接口层两处合层。</li><li>直接为会话层提供服务的是传输层；第一个端到端层次是传输层。</li><li>OSI 网络层兼有无连接与面向连接，IP 只支持无连接。</li><li>交换机止于链路层，路由器止于网络层。</li><li>物联网主体是物，WSN 以数据为中心。</li></ul>
-<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：终端从计算机、手机扩展到物；5G 用 eMBB、mMTC、URLLC 三类场景支撑万物互联。</p><ul class="subs"><li>三段演进：计算机为终端的互联网 → 手机为终端的移动通信网 → 终端扩展到物（物联网）。</li><li>1G 模拟语音、2G 数字提容量、3G 移动宽带 MBB、4G 更大容量；5G 再升速率、降时延、扩容量。</li><li>判据：eMBB（大带宽）、mMTC（海量连接）、URLLC（低时延高可靠）是同一代 5G 的三种场景，不是三代技术。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：物联网把物品连网，实现 4A 的识别、交换与管理；感知层靠 RFID 与 WSN。</p><ul class="subs"><li>4A：任何物体、任何人、任何时间、任何地点；1999 年 MIT 提出，2005 年 ITU 定义。</li><li>RFID 靠射频非接触识别（电子标签），按供电分无源、有源、半有源。</li><li>WSN 由大量传感器节点自组织成网，三要素为传感器、感知对象、观察者，特点是以数据为中心。</li></ul></li></ul><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

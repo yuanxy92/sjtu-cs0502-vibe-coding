@@ -12,7 +12,7 @@
 <div class="wrap">
 <h1>信息安全</h1>
 <p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 43 条 · 公式 4 处 · 配图 4 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li></ol></div>
 <blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 43 条 · 配图 4 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：保密性、完整性、可用性三目标，对应中断、窃听、修改、伪造四类攻击，伪造落在金三角之外。</li><li>机制层：对称快却卡在密钥分发，非对称免分发但慢；RSA 把安全性压在大数分解的困难性上。</li><li>应用层：公钥加密求保密、私钥签名求不可否认，散列补上完整性，恶意代码与社工绕开技术防线。</li></ul>
@@ -55,10 +55,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：欺骗攻击分侦听与重放两步，靠时间戳堵死伪造的密文。</p><ul class="subs"><li>攻击者用小赵公钥加密篡改信息替换真密文；真信息带时间戳 T1 并由小李私钥签名，与实际时间 T2 对不上，造不出。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：公钥加密 ≠ 数字签名——前者收件人公钥加密、私钥解密求保密，后者发送人私钥签名、任何人公钥验证。</p>
-<figure class="fig-small"><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
-<h2 id="sec-易错速查">易错速查</h2>
-<ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰；摘要定长可缩短数字签名。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
-<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+<figure class="fig-small"><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>
