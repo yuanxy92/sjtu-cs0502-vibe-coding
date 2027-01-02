@@ -18,9 +18,9 @@ figure.fig-small{max-width:62%;margin:14px auto}
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">数据结构</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>数据结构</h1>
-<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 31 条 · 细节 66 条 · 公式 3 处 · 配图 11 张</p>
+<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 28 条 · 细节 54 条 · 公式 2 处 · 配图 10 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</a></li><li><a href="#sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</a></li><li><a href="#sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</a></li><li><a href="#sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</a></li><li><a href="#sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</a></li><li><a href="#sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 31 条 · 细节 66 条 · 公式 3 处 · 配图 11 张</blockquote>
+<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 28 条 · 细节 54 条 · 公式 2 处 · 配图 10 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：数据结构＝对象＋关系＋运算，逻辑结构决定算法怎么设计，存储结构决定算法怎么实现。</li><li>结构层：线性表（顺序表／链表）、栈、队列、树与二叉树、优先队列（二叉堆）各把代价压在不同的运算上。</li><li>评价层：一切取舍最终用复杂度量表，算法五性与 O／Ω／Θ 是同一套判断语言。</li></ul>
 <h2 id="sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</h2>
@@ -72,17 +72,9 @@ figure.fig-small{max-width:62%;margin:14px auto}
 <figure><img src="images/02/60-alt.jpg" alt="树的深度、高度与层次数" loading="lazy"><figcaption>图：结点的深度、高度与树的层次数（课件 P60）</figcaption></figure>
 <figure><img src="images/02/63-alt.jpg" alt="满二叉树与完全二叉树" loading="lazy"><figcaption>图：满二叉树与完全二叉树的层序编号（课件 P63）</figcaption></figure>
 </div>
-<h2 id="sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：二叉查找树是一种能实现高效搜索的特殊树结构——结点最多两个子结点，根据结点的键值对确定其位置。</p><ul class="subs"><li>规则：父结点左侧的子结点必须小于父结点，右侧的子结点必须大于父结点。</li><li>效果：遵循上述规则，就很容易在树中搜索具有给定键值对的某个结点。</li><li>对比（P78）：链表是「线性扫描」，效率低但逻辑简单，适合元素无序的场景；BST 是「二分排除」，依赖元素的大小关系，理想效率远高于链表，适合需要频繁查找且可维护有序性的场景。</li></ul></li></ul>
+<h2 id="sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆（压缩）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：<b>二叉查找树（BST）</b>：左子树键值 &lt; 根 &lt; 右子树键值，查找与插入沿一条路径比较前进；但按顺序插入会退化成一条链，查找退化为 O(n)。</p></li><li class="point"><p class="pt"><span class="badge">2</span>：<b>二叉堆</b>：完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储。<b>判最小堆别只看根最小</b>——必须每个结点都 ≤ 它的子结点；根最小但某个子树不满足，就不是最小堆。</p></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：插入时对要插入的值进行搜索，采用搜索中探索的最后一个结点，并使其右指针或左指针指向新结点。</p><ul class="subs"><li>三步：先按 BST 规则搜索该值 → 找到探索路径上的最后一个结点 → 把它的左或右指针指向新结点。</li><li>代价：插入路径与查找路径相同，因此插入也带查找代价。</li><li>演化：先插入 4、6，再插入 10 时树呈链式；继续插入 8、15、18、21 后才铺开成较平衡的形状。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：BST 中插入的结点过多，最终将得到一棵极高的树，其中不少结点仅有一个子结点。</p><ul class="subs"><li>退化情形：插入结点的键值对总是大于前一个结点的键值对时，最后得到的数据结构将更接近于链表。</li><li>代价：此时查找退化为 O(n)，与线性扫描无异。</li><li>三种形态：极不平衡、较为平衡、完美平衡；越接近完美平衡，高度越小、查找路径越短——平衡性是 BST 保持 O(log n) 的形态条件。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：二叉堆是完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储（课件 P81）。</p><ul class="subs"><li>为什么用完全二叉树：树中间没有空洞，可以直接按层序放进数组，父结点与子结点的下标有固定关系，调整时只需沿树高方向走。</li><li><b>判最小堆别只看根最小</b>：必须<b>每个结点都 ≤ 它的子结点</b>；根最小但某个子树不满足（如 5 > 4），就只是完全二叉树而不是最小堆。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：堆的调整——enqueue 插入最右侧叶结点再向上调整，dequeueMin 用最右叶换根再向下调整；优先队列支持 isEmpty、Size、enqueue、dequeueMin、getMin。</p><ul class="subs"><li>应用：VIP 顾客优先；网络带宽管理中高优先级流量到达即以最小延迟转发。</li></ul></li></ul>
-
-
-<p>动画演示：<a href="https://visualgo.net/en">Visualgo 的二叉查找树与二叉堆演示</a></p>
-<blockquote class="formula"><span class="fl">公式</span>\(\mathrm{key}(\text{parent})\leq \mathrm{key}(\text{child})\) —— 最小二叉堆性质，等价于任一子树的根为该子树最小键值结点</blockquote>
-<figure class="fig-small"><img src="images/02/83-alt.jpg" alt="二叉堆删除最小值的向下调整" loading="lazy"><figcaption>图：dequeueMin——用最右叶换根，再与较小子结点逐层交换（课件 P83）</figcaption></figure>
 <h2 id="sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：算法五性——输入（0 或多个）、输出（至少一个）、明确、有限、有效。</p><ul class="subs"><li>明确：每一步都不含糊；有限：有限步内结束；有效：每步能在当前机器上执行。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：判断算法看两问：能不能解决、多快能解决；规模一大，差距被放大。</p><ul class="subs"><li>结论：硬件升级救得了一时，救不了规模爆炸。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：复杂度只关注资源随输入规模增长的速率，代码与硬件只影响常数。</p><ul class="subs"><li>两类：时间复杂度与空间复杂度（课件 P92）。</li><li>为什么要看增长速率：同一段算法换台更快的电脑、换门更快的语言，只是把时间乘上一个常数；输入规模变大时，增长级别才决定它还能不能算得动（课件 P92）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：O 是增长上界「屋顶」，Ω 是增长下界「地板」，Θ 表示上下界一致。</p><ul class="subs"><li>f(n)=O(g(n)) 当且仅当 g(n)=Ω(f(n))；断言 Θ(n²) 须同时给出下界。</li><li>定义（了解）：f(n)=O(g(n)) 指存在常数 c 和 n₀，当 n≥n₀ 时 f(n)≤c·g(n)；Ω 则要求 f(n)≥c·g(n)；两者都成立就是 Θ（课件 P93、P94、P95）。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：快慢顺序 O(1)＜O(log n)＜O(n)＜O(n log n)＜O(n²)＜O(2ⁿ)、O(n!)。</p><ul class="subs"><li>对应：O(1) 哈希、O(log n) 二分查找、O(n) 线性查找、O(n log n) 快排归并堆排、O(n²) 选择排序。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两种查找的代价——线性查找逐一比对为 O(n)，二分查找折半排除区间为 O(log n)；选择排序每轮遍历未排序部分，总比较数固定为 n(n−1)/2，故为 Θ(n²)（课件 P98）。</p><ul class="subs"><li>数循环次数：把每层循环变量的取值范围列出来，次数相乘或相加；每次翻倍用等比求和，每次加 1 用等差求和，最后只保留最高阶项。</li><li>怎么算：写 ∑（外层取值）内层次数。小例：循环变量依次取 1、2、4、8（每次翻倍），若内层分别执行对应次数，总次数是 1+2+4+8=15，用等比数列求和公式快速算，不必逐项数。</li></ul></li></ul>
 <figure class="fig-small"><img src="images/02/96-fig.jpg" alt="不同复杂度级别的增长曲线" loading="lazy"><figcaption>图：复杂度级别随规模增长的曲线对比</figcaption></figure>
