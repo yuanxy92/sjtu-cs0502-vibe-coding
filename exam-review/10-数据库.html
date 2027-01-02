@@ -22,7 +22,6 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：关系模型把一张二维表当作一个关系：行是记录，列是属性。</p><ul class="subs"><li>关系 = 表，属性 = 列（也叫字段、数据项），记录 = 行（元组）；属性数就是列数，元组数就是行数。</li><li>关系是无序元组集合，同样的数据可以有不同行列排列，实体集合不变；N 维关系就是 N 列的表。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：主键唯一标识一行，且唯一、非空；外键指向另一张表的字段，用来保持数据一致。</p><ul class="subs"><li>姓名加年龄分不清同名同岁的人，所以给 Student 加学号 Sid 作主键。</li><li>选课表 Enrolled 的 Sid、Cid 单列都会重复，不能唯一标识一行，课件给它补一列 Eid 作主键。</li><li>外键可以重复（同一学生选多门课），它是长期约束，不是本次查询的连接条件。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：单表把事实重复存储，会带来更新、插入、删除三类异常，解法是按实体拆表。</p><ul class="subs"><li>单表五列（学号、姓名、课程、学分、成绩）里，同一门课的学分在每个学生行重复，改一处漏一处，就是更新异常。</li><li>新生还没选课也得先填课程和成绩才能存进去（插入异常）；删掉唯一一条选课记录，会把只属于该行的学生信息一起丢掉（删除异常）。</li><li>拆成学生、课程、选课三张表，多对多关系另设连接表，一份事实只记一次。</li></ul></li></ul>
-<figure class="fig-small"><img src="images/10/17-alt.jpg" alt="主键、外键与三表结构" loading="lazy"><figcaption>图：Enrolled 加 Eid 作主键，Sid/Cid 分别外键指向 Student 与 Course（课件 P17）</figcaption></figure>
 <h2 id="sec-02-SQL-基本操作">02 SQL 基本操作</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：SQL 是操作关系数据库的标准语言（结构化查询语言），查询写法与关系代数六算子一一对应。</p><ul class="subs"><li>σ 选择→WHERE（取行），π 投影→SELECT（取列），× 笛卡尔积→CROSS JOIN，⋈ 连接→JOIN / NATURAL JOIN。</li><li>并、交、差→UNION、INTERSECT、EXCEPT（部分方言写 MINUS）；结果仍是关系，可继续参与运算。</li></ul></li></ul>
 
@@ -41,9 +40,11 @@
 <blockquote class="formula"><span class="fl">公式</span>\(\sigma_{F_5\wedge F_6}(E_5\times E_6)=\sigma_{F_5}(E_5)\times\sigma_{F_6}(E_6)\) —— 选择与笛卡尔积交换律，条件只涉及单表时可先选后乘（课件 P33）。</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：把选择尽量下推到扫描之后，中间结果会小几个数量级。</p><ul class="subs"><li>三张表 1 万 / 100 / 10 万条、过滤比例 10% / 1% / 20%：直接相乘是 1000 亿条，下推后只剩 0.2 亿条。</li><li>优化只省时间、不改结果；投影也尽量早做，少带无用的列。</li></ul></li></ul>
 <div class="fig-row">
+<figure><img src="images/10/17-alt.jpg" alt="主键、外键与三表结构" loading="lazy"><figcaption>图：Enrolled 加 Eid 作主键，Sid/Cid 分别外键指向 Student 与 Course（课件 P17）</figcaption></figure>
 <figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
-<figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
-</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div>
+<figure class="fig-small"><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

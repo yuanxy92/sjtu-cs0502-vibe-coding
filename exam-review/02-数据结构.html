@@ -35,10 +35,6 @@ figure.fig-small{max-width:62%;margin:14px auto}
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：链表的插入与删除只改指针指向，不必像顺序表那样成批搬移后续元素。</p></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：元素无序、插删频繁、规模不定时链表更合适；需要有序与频繁查找则顺序表更省事。</p></li></ul>
-<div class="fig-row">
-<figure><img src="images/02/50-embed.jpg" alt="顺序表与链表的访问方式对比" loading="lazy"><figcaption>图：顺序表靠记住座位号定位，链表靠记住后面那个人是谁（课件 P50）</figcaption></figure>
-<figure><img src="images/02/51-embed.jpg" alt="内存中的顺序表与内存中的链表" loading="lazy"><figcaption>图：顺序表要求数据占据连续的内存空间，链表的数据可占据任意的内存空间（课件 P51）</figcaption></figure>
-</div>
 <h2 id="sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：栈（Stack）是限定只能在表的一端进行插入和删除操作的线性表：允许插删的一端称栈顶 top，另一端称栈底 bottom。</p><ul class="subs"><li>空栈：栈中无数据元素时称为空栈。</li><li>操作命名：往栈顶插入称入栈或进栈（push），删除栈顶元素称出栈或退栈（pop）。</li><li>后进先出：后入栈的元素先于先入栈的元素出栈，故称 LIFO（Last In First Out）表。</li><li>生活类比：餐馆里一叠盘子，后放上去的先取走（LIFO，栈）；排队买饭，先来的先服务（FIFO，队列）——栈和队列都是操作受限的线性表（课件 P24）。</li></ul></li></ul>
 
@@ -54,30 +50,37 @@ figure.fig-small{max-width:62%;margin:14px auto}
 <ul class="points"><li class="point"><p class="pt"><span class="badge">7</span>：一维数组队列用 front 与 rear 两个指针分别标记队头与队尾。</p><ul class="subs"><li>假溢出：出队后数组前部腾出的空间无法再用，rear 到达数组末端便无法继续入队——这就是课件追问的「满了怎么办？」</li><li>解法：改用循环队列，取模让下标回绕、数组空间循环使用；判满需预留空位或加辅助标志。</li><li>追问：一维数组队列「能存几个元素」即考可存元素数与判满条件。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：栈与队列都是顺序表的特例——顺序表配上受限的操作端，就分别成了栈与队列。</p><ul class="subs"><li>典型应用（课件 P49）：栈用于递归（数列、汉诺塔）与表达式求值；队列用于排队调度，如共享打印机的作业队列。</li></ul></li></ul>
-<div class="fig-row">
-<figure><img src="images/02/25-alt.jpg" alt="栈的入栈出栈与后进先出" loading="lazy"><figcaption>图：栈的入栈、出栈与后进先出（课件 P25）</figcaption></figure>
-<figure><img src="images/02/26-alt.jpg" alt="顺序栈的 top 与 bottom 指针" loading="lazy"><figcaption>图：顺序栈的 top、bottom 指针与栈顶元素位置（课件 P26）</figcaption></figure>
-</div>
-<figure class="fig-small"><img src="images/02/38-embed.jpg" alt="递归的调用栈展开与回归" loading="lazy"><figcaption>图：Fib(4) 的递归调用栈展开与逐层返回（课件 P38）</figcaption></figure>
-<div class="fig-row">
-<figure><img src="images/02/41-alt.jpg" alt="队列的队头队尾与先进先出" loading="lazy"><figcaption>图：队列的队头、队尾与先进先出（课件 P41）</figcaption></figure>
-<figure><img src="images/02/43-alt.jpg" alt="一维数组队列的 front 与 rear" loading="lazy"><figcaption>图：一维数组队列的 front、rear 指针移动与假溢出（课件 P43）</figcaption></figure>
-</div>
 <h2 id="sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：树是包含 n 个结点的集合，层次结构顶部的结点为根结点，结点之间由边相连。</p><ul class="subs"><li>父子关系由边定义：根结点无父结点，其他结点只有一个父结点（课件 P58）。</li><li>子结点的数量称为结点的度；无子结点的结点为叶结点；具有同一个父结点的结点互称兄弟结点（课件 P58）。</li><li>子树：除根结点外的其余结点可分成多个不相交的集合，每个集合本身也是一棵树（课件 P59）。</li><li>树的来源：井字棋每走一步都会引出若干下一步局面，把可能的局面逐层展开，就是一棵倒置的树（课件 P57）。</li><li>路径：按一定顺序排列的结点，下一个是上一个的子结点，两结点间的路径唯一；若存在从 A 到 B 的路径，则称 A 为 B 的祖先。</li><li>路径的 0/1 编码：从根出发向左走记 0、向右走记 1；路径长度就是经过的边数，等于目标结点的深度。两条路径前缀相同说明它们共享一段祖先路径；最后一位 0 表示它是父结点的左孩子，1 表示右孩子。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：结点的深度（层次）是从根结点到该结点的路径长度，高度是从该结点到叶结点的最长路径长度。</p><ul class="subs"><li>深度自上往下量（根为 0），高度自下往上传（所有叶结点高度为 0）。</li><li>树的高度（或深度）指其根结点的高度；树的层次数 = 树的高度 + 1。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：二叉树是每个结点最多只有两个子结点的树；没有结点的空树也是特殊的二叉树（课件 P62 原文）。</p><ul class="subs"><li>真二叉树：所有结点的子结点数为 0 或 2。</li><li>满二叉树：最后一层结点的度都为 0，其他结点的度都为 2。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：完全二叉树指从根结点至倒数第二层是一棵满二叉树，且最后一层的叶结点靠左对齐。</p><ul class="subs"><li>用途：完全二叉树可用数组紧凑存储，故二叉堆以它为载体。</li></ul></li></ul>
 
-<div class="fig-row">
-<figure><img src="images/02/60-alt.jpg" alt="树的深度、高度与层次数" loading="lazy"><figcaption>图：结点的深度、高度与树的层次数（课件 P60）</figcaption></figure>
-<figure><img src="images/02/63-alt.jpg" alt="满二叉树与完全二叉树" loading="lazy"><figcaption>图：满二叉树与完全二叉树的层序编号（课件 P63）</figcaption></figure>
-</div>
 <h2 id="sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆（压缩）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：<b>二叉查找树（BST）</b>：左子树键值 &lt; 根 &lt; 右子树键值，查找与插入沿一条路径比较前进；但按顺序插入会退化成一条链，查找退化为 O(n)。</p></li><li class="point"><p class="pt"><span class="badge">2</span>：<b>二叉堆</b>：完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储。<b>判最小堆别只看根最小</b>——必须每个结点都 ≤ 它的子结点；根最小但某个子树不满足，就不是最小堆。</p></li></ul>
 
 <h2 id="sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：算法五性——输入（0 或多个）、输出（至少一个）、明确、有限、有效。</p><ul class="subs"><li>明确：每一步都不含糊；有限：有限步内结束；有效：每步能在当前机器上执行。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：判断算法看两问：能不能解决、多快能解决；规模一大，差距被放大。</p><ul class="subs"><li>结论：硬件升级救得了一时，救不了规模爆炸。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：复杂度只关注资源随输入规模增长的速率，代码与硬件只影响常数。</p><ul class="subs"><li>两类：时间复杂度与空间复杂度（课件 P92）。</li><li>为什么要看增长速率：同一段算法换台更快的电脑、换门更快的语言，只是把时间乘上一个常数；输入规模变大时，增长级别才决定它还能不能算得动（课件 P92）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：O 是增长上界「屋顶」，Ω 是增长下界「地板」，Θ 表示上下界一致。</p><ul class="subs"><li>f(n)=O(g(n)) 当且仅当 g(n)=Ω(f(n))；断言 Θ(n²) 须同时给出下界。</li><li>定义（了解）：f(n)=O(g(n)) 指存在常数 c 和 n₀，当 n≥n₀ 时 f(n)≤c·g(n)；Ω 则要求 f(n)≥c·g(n)；两者都成立就是 Θ（课件 P93、P94、P95）。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：快慢顺序 O(1)＜O(log n)＜O(n)＜O(n log n)＜O(n²)＜O(2ⁿ)、O(n!)。</p><ul class="subs"><li>对应：O(1) 哈希、O(log n) 二分查找、O(n) 线性查找、O(n log n) 快排归并堆排、O(n²) 选择排序。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两种查找的代价——线性查找逐一比对为 O(n)，二分查找折半排除区间为 O(log n)；选择排序每轮遍历未排序部分，总比较数固定为 n(n−1)/2，故为 Θ(n²)（课件 P98）。</p><ul class="subs"><li>数循环次数：把每层循环变量的取值范围列出来，次数相乘或相加；每次翻倍用等比求和，每次加 1 用等差求和，最后只保留最高阶项。</li><li>怎么算：写 ∑（外层取值）内层次数。小例：循环变量依次取 1、2、4、8（每次翻倍），若内层分别执行对应次数，总次数是 1+2+4+8=15，用等比数列求和公式快速算，不必逐项数。</li></ul></li></ul>
-<figure class="fig-small"><img src="images/02/96-fig.jpg" alt="不同复杂度级别的增长曲线" loading="lazy"><figcaption>图：复杂度级别随规模增长的曲线对比</figcaption></figure><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+<div class="fig-row">
+<figure><img src="images/02/50-embed.jpg" alt="顺序表与链表的访问方式对比" loading="lazy"><figcaption>图：顺序表靠记住座位号定位，链表靠记住后面那个人是谁（课件 P50）</figcaption></figure>
+<figure><img src="images/02/51-embed.jpg" alt="内存中的顺序表与内存中的链表" loading="lazy"><figcaption>图：顺序表要求数据占据连续的内存空间，链表的数据可占据任意的内存空间（课件 P51）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/02/25-alt.jpg" alt="栈的入栈出栈与后进先出" loading="lazy"><figcaption>图：栈的入栈、出栈与后进先出（课件 P25）</figcaption></figure>
+<figure><img src="images/02/26-alt.jpg" alt="顺序栈的 top 与 bottom 指针" loading="lazy"><figcaption>图：顺序栈的 top、bottom 指针与栈顶元素位置（课件 P26）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/02/38-embed.jpg" alt="递归的调用栈展开与回归" loading="lazy"><figcaption>图：Fib(4) 的递归调用栈展开与逐层返回（课件 P38）</figcaption></figure>
+<figure><img src="images/02/41-alt.jpg" alt="队列的队头队尾与先进先出" loading="lazy"><figcaption>图：队列的队头、队尾与先进先出（课件 P41）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/02/43-alt.jpg" alt="一维数组队列的 front 与 rear" loading="lazy"><figcaption>图：一维数组队列的 front、rear 指针移动与假溢出（课件 P43）</figcaption></figure>
+<figure><img src="images/02/60-alt.jpg" alt="树的深度、高度与层次数" loading="lazy"><figcaption>图：结点的深度、高度与树的层次数（课件 P60）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/02/63-alt.jpg" alt="满二叉树与完全二叉树" loading="lazy"><figcaption>图：满二叉树与完全二叉树的层序编号（课件 P63）</figcaption></figure>
+<figure><img src="images/02/96-fig.jpg" alt="不同复杂度级别的增长曲线" loading="lazy"><figcaption>图：复杂度级别随规模增长的曲线对比</figcaption></figure>
+</div>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

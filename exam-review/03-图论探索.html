@@ -26,15 +26,10 @@
 
 <p class="warn">⚠ 注意：生成子图 ≠ 导出子图——前者顶点全留而边可自选，后者边被顶点集强制。</p>
 <p class="warn">⚠ 注意：生成树 ≠ 一般子树——子树可丢顶点，生成树必须覆盖全部顶点且边数恰为 n−1。</p>
-<div class="fig-row">
-<figure><img src="images/03/15-alt.jpg" alt="树的定义：树叶、分枝点与两种根" loading="lazy"><figcaption>图：树的定义——树叶、分枝点，以及以不同顶点为根得到的两棵有根树（课件 P15）</figcaption></figure>
-<figure><img src="images/03/16-alt.jpg" alt="同一图的生成树与其余树" loading="lazy"><figcaption>图：红色边为生成树，蓝色边为其余树（课件 P16）</figcaption></figure>
-</div>
 <h2 id="sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：DFS 是不断深入、走不通就回溯的搜索。</p><ul class="subs"><li>推进：从当前顶点出发，持续寻找与之相邻且未被访问过的顶点。</li><li>回溯：找不到未访问的相邻顶点时，退回前一个顶点重复该步骤。</li><li>课件形容为「不断深入，搜索回溯」「不撞南墙不回头」。</li><li>怎么读搜索日志：DFS 只能沿边走到邻点，所以「访问 X 后紧接着访问 Y」说明边 XY 存在；「从 X 回溯到 Y」说明 X 当时已经没有未访问的邻点，所有还没访问的点都不能与 X 相邻；已经访问过的点仍可能与 X 有边，只是 DFS 不会再走它。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：DFS 用递归实现，先标记再遍历邻边。</p><ul class="subs"><li>首步：visited(v) = true，把节点 v 标记为「已访问」。</li><li>循环：对每条边 (u,v)∈E 考虑与 v 相邻的所有节点；若 visited(u)=false 则递归调用 DFS(G,u)。</li><li>输出：visited(u)=true for all u∈V，每点只被访问一次。</li><li>递归即栈：每次调用压一层栈，返回时弹一层；「调用—返回」与「入栈—出栈」是同一件事。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：访问序列与栈变换同步，回溯就是出栈后再从栈顶找新邻居。</p><ul class="subs"><li>访问序列（A 起点）：A B D E D F D B A C A，共 11 次记录（课件 P25）。</li><li>栈变换：第 1 步压入 A，第 2 步 A 上叠 B，第 3 步再叠 D，随后 D 两次出栈。</li><li>观察：D、F 各出现两次，说明它们被回溯后又被重新展开——同一顶点可以多次进栈，但 visited 标记只让它被真正访问一次。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：DFS 的结果是一棵深度优先生成树，形态由起点与访问顺序共同决定。</p><ul class="subs"><li>生成树：算法结束时遍历全图，得到以起点为根的深度优先生成树（图中红线）。</li><li>以 A 为起点按字母序（P26）：访问序列 A-B-D-C-F-G-J-G-F-C-D-E-H-E-D-B-K-B-A，红线即生成树。</li><li>同一张图换成 K 为起点（P27）：访问序列 K, A, D, B, E, H, E, B, D, G, F, C, F, J, F, G, D, A, K，红线形态完全不同。</li><li>性质：DFS 只保证找到一条通路，找到的路径通常最长；与 BFS 遍历同一张图的工作量同级，差别在结果性质与访问次序，不在快慢。</li></ul></li></ul>
-<figure class="fig-small"><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>
 <h2 id="sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：BFS 按层波状推进，标记并访问未标记的邻点。</p><ul class="subs"><li>思路：标记初始节点，并访问与之相邻且未被标记的节点，一旦找到就被标记。</li><li>终止：迭代持续到所有节点都被访问和标记。</li><li>形态：课件形容为「波状推进、不断扩大半径」——以 A 为起点，第 1 层是 B、D，第 2 层是 C、E，第 3 层是 F、G；每层都是上一层顶点的未访问邻点。</li></ul></li></ul>
 
@@ -43,9 +38,15 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：dist 的层数在等权图上就是最短距离，这是 BFS 与 DFS 的本质差别。</p><ul class="subs"><li>语义：dist 记录顶点到起点的边数距离，即 BFS 的层号。</li><li>理由：按层推进，每层顶点都经上一层首次到达，故层号即最少边数。</li><li>边界：边权不等时层数不等于最优代价，带权图不适用此结论。</li><li>例：以 K 为起点，B=1、D=2、E=3、G=4（课件 P34）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：邻接顺序不定，BFS 生成树就不唯一。</p><ul class="subs"><li>课件原话：未说明顺序（如字母序）时，有些地方边可任意选取。</li><li>后果：不同的选择导致不同的生成树——以 K 为起点，顺序不同会得到两棵不同的 BFS 生成树。</li></ul></li></ul>
 <div class="fig-row">
+<figure><img src="images/03/15-alt.jpg" alt="树的定义：树叶、分枝点与两种根" loading="lazy"><figcaption>图：树的定义——树叶、分枝点，以及以不同顶点为根得到的两棵有根树（课件 P15）</figcaption></figure>
+<figure><img src="images/03/16-alt.jpg" alt="同一图的生成树与其余树" loading="lazy"><figcaption>图：红色边为生成树，蓝色边为其余树（课件 P16）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>
 <figure><img src="images/03/30-alt.jpg" alt="BFS 的波状推进" loading="lazy"><figcaption>图：BFS 的层——从 A 出发，第 1 层 B 与 D、第 2 层 C 与 E、第 3 层 F 与 G（课件 P30）</figcaption></figure>
-<figure><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
-</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div>
+<figure class="fig-small"><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

@@ -39,14 +39,6 @@
 
 <blockquote class="formula"><span class="fl">公式</span>\(\operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}\)，各分量非负且合计为 1（课件 P45、P50）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：分类面越复杂，加深比加宽更有效——深层网络是级联的特征检测器。</p><ul class="subs"><li>例：784 维的字符图像分类，本质是在高维空间里找一个足够复杂的决策面。</li><li>分类面复杂时，增加隐藏层数往往比增加每层神经元数更有效，且完成同样任务所需神经元总数更少。</li><li>分工：底层神经元检测边、角这类局部模式，高层神经元把底层模式组合成更复杂的模板（课件 P47）。</li></ul></li></ul>
-<div class="fig-row">
-<figure><img src="images/14/34-alt.jpg" alt="实数感知器仍是线性分类器" loading="lazy"><figcaption>图：实数感知器——输入与权重都取实数，例 y = g(1 + 3x₁ − 2x₂)，g 为阈值函数；右侧可见它把平面切成两半，仍只是一个线性分类面（课件 P34）</figcaption></figure>
-<figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
-</div>
-<div class="fig-row">
-<figure><img src="images/14/39-alt.jpg" alt="多条线性边界用 AND 组合" loading="lazy"><figcaption>图：把若干条线性边界围成一个多边形——输出层做 AND，要求这些边界同时满足，黄色区域才被触发（课件 P39）</figcaption></figure>
-<figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
-</div>
 <h2 id="sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：没有激活函数，多层网络会塌缩成一个线性分类器——这是「非线性」要单独记的原因。</p><ul class="subs"><li>来龙去脉：上一节看到单层感知器只能划一条直线，连 XOR 都分不开；于是加隐藏层，把多条直线组合成复杂边界。但如果隐藏层只是线性加权、没加激活函数，叠多少层仍只是一条直线——所以必须用激活函数把直线「掰弯」（课件 P29、P30、P37、P49）。</li><li>推一遍就清楚：隐藏层 h = W₁x + b₁，输出 y = W₂h + b₂ = (W₂W₁)x + (W₂b₁ + b₂)，仍是一次式。</li><li>结论：层数再多，也只是把两个权重矩阵乘成一个，表达能力与单层线性分类器相同。</li><li>去掉隐藏层的激活函数后，即使输出层用阶跃函数，也只是对一个线性组合做阈值判断，决策边界仍是一条直线——线性不可分的问题仍做不了。</li><li>所以激活函数的作用是「在每层之间掰弯」：有了它，输出才可能是高次多项式，才学得动图像、语音这类非线性模式（课件 P43）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(y=W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)\) —— 全线性时多层等价于单层（课件 P43、P44）</blockquote>
@@ -60,10 +52,6 @@
 <p class="warn">⚠ 注意：多分类的输出层要有 K 个神经元，Softmax 对这 K 个输出归一化；单神经元 Sigmoid 只能做二分类。</p>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：梯度下降沿使损失下降的方向迭代改参数，梯度由反向传播逐层算出。</p><ul class="subs"><li>损失是参数的函数，训练就是反复调参数把这个函数值压小，直到收敛（课件 P42、P52）。</li><li>BP（反向传播）把输出层误差逐层回传，得到每层参数的梯度，再交给梯度下降（课件 P46）。</li><li>更新方向：学习率 \(\eta>0\)，按 \(w\leftarrow w-\eta\,\partial L/\partial w\) 更新；偏导为负时 \(-\eta\,\partial L/\partial w>0\)，故 \(w\) 增大。</li><li>怎么理解：偏导 \(\partial L/\partial w\) 表示「w 增大一点，损失往哪变、变多快」；梯度指向损失上升最快的方向，为了让损失下降就往反方向走，所以是减去学习率乘梯度。学习率控制一步走多大，大了可能冲过头，小了收敛慢。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(w\leftarrow w-\eta\frac{\partial L}{\partial w}\) —— 梯度下降更新式（\(\eta>0\) 为学习率；损失函数对 \(w\) 的偏导为负时 \(w\) 增大）（课件 P42、P46）</blockquote>
-<div class="fig-row">
-<figure><img src="images/14/43-alt.jpg" alt="激活函数" loading="lazy"><figcaption>图：Sigmoid、Tanh、ReLU 的原函数 g(z) 与导数 g′(z)，右侧为线性与复杂决策边界对照（课件 P43）</figcaption></figure>
-<figure><img src="images/14/44-alt.jpg" alt="隐藏层权重代入输出层的展开" loading="lazy"><figcaption>图：把隐藏层 h₁=x₁w₁+x₂w₂ 逐项代入输出层，最终 Out 仍写成输入的一次组合——这就是「全线性部件堆叠仍线性」的代数证据（课件 P44）</figcaption></figure>
-</div>
 <h2 id="sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：假设空间越复杂训练误差越低，泛化误差却可能先降后升。</p><ul class="subs"><li>参数越多越能拟合训练数据，过于复杂则对未知数据变差（奥卡姆剃刀）（课件 P7）。</li><li>一次式欠拟合、三次式兼顾、六次式过拟合，泛化差是两端共同的症状（课件 P7）。</li></ul></li></ul>
 
@@ -86,13 +74,26 @@
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F}{S}\right\rfloor+1\)，池化的 F 常取 2、S 常取 2（课件 P78）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">7</span>：参数量按层算：卷积看核，全连接看输入输出维度，池化恒为 0。</p><ul class="subs"><li>卷积层：<code>(k×k×c_in + 1) × c_out</code>，+1 是该输出通道的偏置。</li><li>全连接层：<code>in × out + out</code>，同样每个输出神经元带一个偏置。</li><li>池化层：0 个参数，只做取最大/取平均。</li></ul></li><li class="point"><p class="pt"><span class="badge">8</span>：LeNet 由卷积层、池化层、全连接层堆叠，用于手写数字识别。</p><ul class="subs"><li>尺寸链 32×32×1→28×28×6→14×14×6→10×10×16→5×5×16→120→84→10，卷积用 W−K+1、池化用 W/2（课件 P81–P87）。</li><li>参数按上式逐层算：卷积 156、2416，池化 0，全连接 48120、10164、850（课件 P81–P87）。</li></ul></li></ul>
 <div class="fig-row">
+<figure><img src="images/14/34-alt.jpg" alt="实数感知器仍是线性分类器" loading="lazy"><figcaption>图：实数感知器——输入与权重都取实数，例 y = g(1 + 3x₁ − 2x₂)，g 为阈值函数；右侧可见它把平面切成两半，仍只是一个线性分类面（课件 P34）</figcaption></figure>
+<figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/14/39-alt.jpg" alt="多条线性边界用 AND 组合" loading="lazy"><figcaption>图：把若干条线性边界围成一个多边形——输出层做 AND，要求这些边界同时满足，黄色区域才被触发（课件 P39）</figcaption></figure>
+<figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/14/43-alt.jpg" alt="激活函数" loading="lazy"><figcaption>图：Sigmoid、Tanh、ReLU 的原函数 g(z) 与导数 g′(z)，右侧为线性与复杂决策边界对照（课件 P43）</figcaption></figure>
+<figure><img src="images/14/44-alt.jpg" alt="隐藏层权重代入输出层的展开" loading="lazy"><figcaption>图：把隐藏层 h₁=x₁w₁+x₂w₂ 逐项代入输出层，最终 Out 仍写成输入的一次组合——这就是「全线性部件堆叠仍线性」的代数证据（课件 P44）</figcaption></figure>
+</div>
+<div class="fig-row">
 <figure><img src="images/14/67-alt.jpg" alt="多通道卷积与卷积核维度" loading="lazy"><figcaption>图：32×32×3 的输入与 5×5×3 的卷积核做点积——核的深度与输入通道数相同，逐通道相乘求和后加偏置得到一个输出值；右下标注核维度 [k, k, c_in, c_out]（课件 P67、P71）</figcaption></figure>
 <figure><img src="images/14/71-alt.jpg" alt="卷积核维度与感受野" loading="lazy"><figcaption>图：5×5×3 卷积核在感受野上与局部图像块做点积，右侧为核维度 [k, k, c_in, c_out] 的含义（课件 P71）</figcaption></figure>
 </div>
 <div class="fig-row">
 <figure><img src="images/14/78-alt.jpg" alt="池化示意：最大池化与平均池化" loading="lazy"><figcaption>图：4×4 特征切片按 2×2、步长 2 切成四块——最大池化取每块最大值（留纹理），平均池化取每块均值（留背景），输出都是 2×2；左侧列出四条作用：增大感受野、抑制噪声降冗余、降低计算量、对位置变化更鲁棒（课件 P78）</figcaption></figure>
 <figure><img src="images/14/80-alt.jpg" alt="LeNet 的整体结构" loading="lazy"><figcaption>图：LeNet 的整体结构——输入图像 → 卷积层 → 池化层 → 卷积层 → 池化层 → 全连接层 → 输出，1989 年提出，用于手写数字识别（课件 P80）</figcaption></figure>
-</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

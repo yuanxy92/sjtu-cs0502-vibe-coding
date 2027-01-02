@@ -24,7 +24,8 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：测试是为了发现错误而执行程序的过程，价值在暴露缺陷，不在证明无缺陷。</p><ul class="subs"><li>名言：测试不能表明软件中不存在错误，只能说明存在错误。</li><li>过程四步：单元测试 → 集成测试 → 确认测试 → 系统测试 → 可交付软件，顺序不可颠倒。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：白盒与黑盒的分界只有一条——用不用得上程序内部结构。</p><ul class="subs"><li>白盒（结构测试）：能看内部结构，按代码路径与状态模型设计用例，验证「走的路对不对」。</li><li>黑盒（功能测试）：把程序当打不开的盒子，只从接口验「输入进去、输出对不对」，判据是需求规格。</li><li>选择：要证明路径覆盖用白盒，要证明功能符合需求用黑盒，二者互补而非互斥。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：白盒的代表方法是基于状态图的测试，门锁就是标准例子。</p><ul class="subs"><li>做法：定义一组抽象状态，比较实际状态与预期状态，据此设计用例。</li><li>门锁四状态：锁门（次数 0）、待输入密钥（次数＜上限）、开门（次数 0）、异常（次数达上限）。</li><li>转换条件：正确密钥→开门；错误密钥→待输入密钥并自循环；错误次数达上限→异常。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：黑盒的两条用例设计方法：等价类划分与边界值划分。</p><ul class="subs"><li>等价类划分：把输入空间划成等价类，同一类里任取一个值，程序表现应当相同。</li><li>边界值划分：从每个类的边缘与异常值取——0、最大/最小值、空集、空串、null；本例候选 200、202、204、206。</li><li>常考形态：给一个输入区间（如年龄 18–60），要求列出等价类与边界值用例。</li></ul></li></ul>
-<figure class="fig-small"><img src="images/07/45-alt.jpg" alt="等价类划分与边界值划分" loading="lazy"><figcaption>图：输入区间划成等价类 1/2，边界值候选取 200、202、204、206（课件 P45）</figcaption></figure><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+<figure class="fig-small"><img src="images/07/45-alt.jpg" alt="等价类划分与边界值划分" loading="lazy"><figcaption>图：输入区间划成等价类 1/2，边界值候选取 200、202、204、206（课件 P45）</figcaption></figure>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>

@@ -42,7 +42,6 @@
 <blockquote class="formula"><span class="fl">公式</span>\(f=\frac{1}{T_{\text{clk}}}\) —— 500 ps ↔ 2 GHz，250 ps ↔ 4 GHz（课件 P41）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(T_{\text{新}}=\frac{T_{\text{CPU}}}{k}+T_{\text{I/O}}\) —— 仅 CPU 提速 k 倍；2024 补考：150 s 中 CPU 120 s、I/O 30 s，CPU 提速 50% → 120/1.5+30=110 s</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(S\leq k=5\) —— 五级重叠的上限（课件 P51）</blockquote>
-<figure class="fig-small"><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
 <h2 id="sec-04-CPU-与-GPU">04 CPU 与 GPU</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 与 GPU 的分工由结构决定——一个靠控制与缓存，一个靠并行运算单元。</p><ul class="subs"><li>CPU：核心少但单核强，控制单元与 Cache 占比大，擅长分支多、串行性强的通用计算。</li><li>GPU：控制单元很小，绝大部分面积是密集排列的 ALU 阵列，擅长图形与大规模并行计算，单核弱但吞吐高。</li><li>现代芯片把两者集成在同一颗 SoC 上（GPU、NPU、基带、ISP 等模块并存），按任务性质分配给不同单元。</li></ul></li></ul>
 
@@ -51,7 +50,6 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：SRAM、DRAM、磁盘在速度与成本上差着数量级。</p><ul class="subs"><li>SRAM：通电即可保持数据，0.5–2.5 ns，用作 Cache。</li><li>DRAM：数据需周期性刷新，50–70 ns，用作主存。</li><li>磁盘：非易失，5–20 ms，容量最大成本最低；闪存比磁盘快 100～1000 倍。</li><li><b>L1 Cache 分离 ≠ 主存分离</b>：现代 CPU 常把 L1 Cache 分成指令缓存与数据缓存，但主存仍统一编址，指令和数据放在同一个主存里，并不需要配两个独立主存。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：理想存储器只是速度与容量的合成上限，现实中并不存在。</p><ul class="subs"><li>层次结构让速度、容量、成本各占一层，逼近这一理想器件。</li></ul></li></ul>
 <p class="warn">⚠ 注意：Cache ≠ 内存——前者 SRAM、纳秒级、KB～MB；后者 DRAM、几十纳秒、GB 级。</p>
-<figure class="fig-small"><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
 <h2 id="sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：操作系统是最靠近硬件的系统软件，管理资源并提供接口。</p><ul class="subs"><li>四条职责：有效管理软硬件资源、合理组织工作流程、控制程序执行、提供多种服务功能及界面。</li><li>五大模块：处理器管理、存储管理、设备管理、文件管理、用户接口。</li><li>系统软件 vs 应用软件：操作系统、编译程序、数据库管理系统属于系统软件；电子表格、浏览器、游戏等属于应用软件；CPU、内存、硬盘是硬件，不是软件。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：进程是程序的一次动态执行，线程是执行流的最小单元。</p><ul class="subs"><li>进程：程序在操作系统上的一次运行过程，是系统进行资源分配和调度的一个可并发执行的独立单位；三个特性为动态性、并发性、独立性（课件 P78、P79）。</li><li>进程与程序的关系：进程是程序的一次动态执行，程序是进程运行的静态描述；程序长期存在，进程只是一次执行；一个程序可对应多个进程，如编辑器开两个文件（课件 P79）。</li><li>并发 vs 并行：并发是多个任务在同一段时间内交替推进（单核也能做到，宏观上同时、微观上轮流）；并行是多个任务在同一时刻真正同时执行（需要多核）。课件说「一段时间内一个 CPU 核只能执行一个进程」，正是并发的基础（课件 P77、P79）。</li><li>线程：单一顺序控制流程，是处理器调度和分派的基本单位，共享所属进程的地址空间。</li></ul></li></ul>
 
@@ -69,13 +67,18 @@
 
 <p class="warn">⚠ 注意：互斥 ≠ 死锁，互斥时进程仍能推进；死锁四条件 ≠ 死锁成因，还需等待关系真正成环。</p>
 <div class="fig-row">
+<figure><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
+<figure><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
+</div>
+<div class="fig-row">
 <figure><img src="images/06/84-alt.jpg" alt="进程的三种状态与转换" loading="lazy"><figcaption>图：进程三态——运行、就绪、阻塞三者的相互转换（课件 P84）</figcaption></figure>
 <figure><img src="images/06/85-alt.jpg" alt="状态转换的触发事件" loading="lazy"><figcaption>图：四类转换的触发事件——I/O 请求、I/O 完成、时间片完、进程调度（课件 P85）</figcaption></figure>
 </div>
 <div class="fig-row">
 <figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>
 <figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
-</div><footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
+</div>
+<footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
 </body></html>
