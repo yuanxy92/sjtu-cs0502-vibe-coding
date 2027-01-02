@@ -33,9 +33,17 @@
 <h2 id="sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li><li>解题分工：问「最少几条边」用 BFS 层数；问「总用时或总权值最小」用 Dijkstra 逐点锁定并更新距离。</li></ul></li></ul>
 
+<div class="keep-together">
+<blockquote class="formula"><span class="fl">例</span>无向图：s–a(4)、s–b(1)、b–a(2)、b–c(5)、a–c(2)、a–t(6)、c–t(3)、b–t(10)。求 s 到 t 的最小总权值。</blockquote>
+<table><tr><th>轮次</th><th>锁定点</th><th>d(s)</th><th>d(a)</th><th>d(b)</th><th>d(c)</th><th>d(t)</th></tr><tr><td>初始</td><td>—</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>1</td><td>s</td><td>0</td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr><tr><td>2</td><td>b</td><td>0</td><td>3</td><td>1</td><td>6</td><td>11</td></tr><tr><td>3</td><td>a</td><td>0</td><td>3</td><td>1</td><td>5</td><td>9</td></tr><tr><td>4</td><td>c</td><td>0</td><td>3</td><td>1</td><td>5</td><td>8</td></tr><tr><td>5</td><td>t</td><td>0</td><td>3</td><td>1</td><td>5</td><td>8</td></tr></table>
+<p><b>作答顺序：</b>每轮取未锁定点中距离最小者锁定，再只拿它的邻边去松弛（与现有距离取较小值）；已锁定点不再改。本例最短路为 s→b→a→c→t，总用时 1+2+2+3 = <b>8</b>。</p>
+</div>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>最短路径长度是所有路径中边权和的最小值。</p><ul class="subs"><li>课件示例：d(v₁,v₅)=12、d(v₁,v₂)=5、d(v₁,v₃)=6、d(v₁,v₄)=7、d(v₁,v₆)=9；图上另有一条 w(P)=17 的路径，说明它不是最短的。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>穷举所有路径不可行，理由有两条。</p><ul class="subs"><li>顶点出发的路径数量庞大，计算开销过大——共享前缀被反复展开。</li><li>存在无效计算：算出的距离随后又被更短路径取代。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>Dijkstra 用 S/Q 双集合逐点锁定，配合优先级队列与松弛操作。</p><ul class="subs"><li>双集合：S 为已求得最短路径的顶点集合，Q = V − S 为优先级队列。</li><li>初始化：d[s]=0 并把 s 插入 Q，其余顶点 d=∞ 也插入 Q。</li><li>循环：EXTRACT-MIN 取出 Q 中距 s 最近的 u 加入 S，再更新其邻点距离——若 d[v] &gt; d[u]+w(u,v) 则改小 d[v] 并 DECREASE-KEY。</li></ul></li></ul>
+
+
 
 
 <p class="warn">⚠ 注意：取出即锁定 ≠ 永不必反悔——S 中顶点距离只在边权非负时成立，负权下须换用能处理负权的算法。</p>

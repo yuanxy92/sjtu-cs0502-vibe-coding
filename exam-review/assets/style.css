@@ -334,6 +334,11 @@ figcaption {
   text-align: center;
 }
 
+/* ---------- 防止示例表格跨页拆分 ---------- */
+.keep-together {
+  break-inside: avoid;
+}
+
 /* ---------- 表格 ---------- */
 
 table {
