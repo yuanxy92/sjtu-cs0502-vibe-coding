@@ -116,12 +116,7 @@ body {
 }
 
 .meta {
-  margin: 0 0 8px;
-  padding-bottom: 14px;
-  color: var(--muted);
-  font-size: 14px;
-  border-bottom: 1px solid var(--line);
-  overflow-wrap: anywhere;
+  display: none;
 }
 
 /* ---------- 标题 ---------- */
@@ -501,9 +496,7 @@ iframe.demo {
   }
 
   .meta {
-    margin-bottom: 8pt;
-    padding-bottom: 6pt;
-    font-size: 8.5pt;
+    display: none;
   }
 
   h2 {
