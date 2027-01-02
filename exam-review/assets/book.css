@@ -198,10 +198,17 @@
   }
 
   .chapter {
-    margin: 0;
-    padding: 0;
+    margin: 14pt 0 0;
+    padding: 10pt 0 0;
     border: 0;
-    break-before: page;
+    border-top: 1px solid var(--line);
+    break-before: auto;
+    break-inside: auto;
+  }
+
+  .chapter .ch-no,
+  .chapter .ch-no + h1 {
+    break-after: avoid;
   }
 
   .chapter .ch-no {

@@ -95,7 +95,7 @@ def build():
     <div class="kicker">SJTU · CS0502 · 2026 FALL</div>
     <h1>期末复习重点 · 合订本</h1>
     <p class="book-sub">全 16 讲 · 开卷考打印版</p>
-    <p class="book-tip">点击右上角「导出 PDF」，在打印窗口中选择「另存为 PDF」或直接打印；每讲自动另起一页。</p>
+    <p class="book-tip">点击右上角「导出 PDF」，在打印窗口中选择「另存为 PDF」或直接打印；各讲连续排版，不另起新页。</p>
     <nav class="book-toc">
       <h2>目录</h2>
 %(toc)s
