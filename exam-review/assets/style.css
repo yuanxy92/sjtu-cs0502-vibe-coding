@@ -715,6 +715,13 @@ figure.fig-small {
   padding: 3px 4px;
   text-align: center;
 }
+.demo-split .demo-text {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.demo-split .demo-text p {
+  margin: 0 0 4px;
+}
 @media print {
   .demo-split {
     grid-template-columns: 165pt 1fr;
@@ -732,5 +739,9 @@ figure.fig-small {
   .demo-split td {
     padding: 1.4pt 2pt;
     text-align: center;
+  }
+  .demo-split .demo-text {
+    font-size: 8.8pt;
+    line-height: 1.45;
   }
 }
