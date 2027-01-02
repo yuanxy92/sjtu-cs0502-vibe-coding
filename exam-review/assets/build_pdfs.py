@@ -66,6 +66,13 @@ def main():
     # 2. 含配图版
     print_pdf(chrome, ROOT / "print-all.html", BOOK_PDF, 25000)
 
+    # 3. 加运行页眉（章节名）与页脚（页码）
+    stamp_py = Path("/Users/yuanxy/opt/anaconda3/envs/ppt-master/bin/python")
+    stamp_script = ROOT / "assets" / "stamp_book.py"
+    if stamp_py.exists() and stamp_script.exists():
+        subprocess.check_call([str(stamp_py), str(stamp_script), str(BOOK_PDF)])
+    else:
+        print("未找到可用的 PyMuPDF 环境，跳过页眉页脚")
 
     print("已生成 %s（%.1f MB）" % (BOOK_PDF.relative_to(ROOT), BOOK_PDF.stat().st_size / 1048576))
 
