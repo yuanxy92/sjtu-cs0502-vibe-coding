@@ -47,7 +47,7 @@
       <div class="grp">数据与智能</div>
       <ol>
         <li><a href="#c10"><span class="num">10</span>数据库</a><em>重点 11 · 配图 4</em></li>
-        <li><a href="#c11"><span class="num">11</span>数据挖掘</a><em>重点 22 · 配图 10</em></li>
+        <li><a href="#c11"><span class="num">11</span>数据挖掘</a><em>重点 21 · 配图 8</em></li>
         <li><a href="#c12"><span class="num">12</span>数据可视化</a><em>重点 13 · 配图 2</em></li>
         <li><a href="#c14"><span class="num">14</span>机器学习</a><em>重点 25 · 配图 12</em></li>
         <li><a href="#c15"><span class="num">15</span>人工智能前沿</a><em>重点 4 · 配图 2</em></li>
@@ -490,13 +490,13 @@
 <section class="chapter" id="c11">
 <div class="ch-no">第 11 讲 · 数据与智能</div>
 <h1>数据挖掘</h1>
-<p class="meta">Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 76 条 · 公式 6 处 · 配图 7 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c11-sec-00-知识地图">00 知识地图</a></li><li><a href="#c11-sec-01-概念-过程与数据类型">01 概念、过程与数据类型</a></li><li><a href="#c11-sec-02-数据准备-预处理与四大任务">02 数据准备：预处理与四大任务</a></li><li><a href="#c11-sec-03-关联模式挖掘">03 关联模式挖掘</a></li><li><a href="#c11-sec-04-聚类">04 聚类</a></li><li><a href="#c11-sec-05-分类">05 分类</a></li><li><a href="#c11-sec-06-参数速查">06 参数速查</a></li><li><a href="#c11-sec-07-推荐系统">07 推荐系统（补充）</a></li></ol></div>
-<blockquote>源课件：Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 76 条 · 公式 6 处 · 配图 7 张</blockquote>
+<p class="meta">Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 70 条 · 公式 6 处 · 配图 8 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c11-sec-00-知识地图">00 知识地图</a></li><li><a href="#c11-sec-01-概念-过程与数据类型">01 概念与数据类型</a></li><li><a href="#c11-sec-02-数据准备-预处理与四大任务">02 数据准备：预处理与四大任务</a></li><li><a href="#c11-sec-03-关联模式挖掘">03 关联模式挖掘</a></li><li><a href="#c11-sec-04-聚类">04 聚类</a></li><li><a href="#c11-sec-05-分类">05 分类</a></li><li><a href="#c11-sec-06-参数速查">06 参数速查</a></li><li><a href="#c11-sec-07-推荐系统">07 推荐系统（补充）</a></li></ol></div>
+<blockquote>源课件：Slide13-DataMining-2026.pdf（104 页） | 重点 21 条 · 细节 70 条 · 公式 6 处 · 配图 8 张</blockquote>
 <h2 id="c11-sec-00-知识地图">00 知识地图</h2>
-<ul><li>流程：收集 → 预处理 → 分析算法 → 洞察，前两段可被反馈退回。</li><li>关联：minsup 筛频繁项集、minconf 筛规则，Apriori 靠向下闭包剪枝。</li><li>聚类：K-Means 要先给 K，层次靠距离/簇数阈值停，DBSCAN 靠 Eps 与 τ。</li><li>分类：决策树看划分准则（错误率、基尼）与三个停止条件，K-NN 看 k 与投票。</li></ul>
-<h2 id="c11-sec-01-概念-过程与数据类型">01 概念、过程与数据类型</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>数据挖掘＝对数据收集、清洗、加工、分析，从中获取可用知识；流程分收集、预处理、分析三段。</p><ul class="subs"><li>目标：从异构数据源为特定应用提取简明、可操作、能落地的洞察，经典例子是啤酒与尿布。</li><li>三段流程：收集（专门硬件、手工调查、Web 爬虫、从其他系统批量导入）→ 预处理（特征提取、清洗集成）→ 分析（算法模块），末端输出给分析师，虚线是可选的回退反馈。</li></ul></li></ul>
+<ul><li>流程：收集 → 预处理 → 分析算法 → 洞察，前两段可被反馈退回。</li><li>关联：minsup 筛频繁项集、minconf 筛规则，Apriori 靠向下闭包剪枝。</li><li>聚类：K-Means 要先给 K，层次靠距离/簇数阈值停，DBSCAN 靠 Eps 与 τ。</li><li>分类：决策树看划分准则（错误率、基尼）与三个停止条件。</li></ul>
+<h2 id="c11-sec-01-概念-过程与数据类型">01 概念与数据类型</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>数据挖掘＝对数据收集、清洗、加工、分析，从中获取可用知识；流程分收集、预处理、分析三段。</p><ul class="subs"><li>目标：从异构数据源为特定应用提取简明、可操作、能落地的洞察，经典例子是啤酒与尿布。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>数据按「数据项之间有没有依赖」分两类，处理方式完全不同。</p><ul class="subs"><li>非依赖型：多维数据由记录与字段组成；定量型连续、可算均值方差，类别型离散无次序（性别、邮编），二元与集合是特例，文本按文档术语矩阵存会很稀疏。</li><li>依赖型：隐式依赖来自时间空间——时序是长 n、维 d 的矩阵，含时间戳与读数两类属性，空间数据以经纬度为上下文属性；显式依赖用图 G=(N,A) 的边标明，轨迹是移动对象运动的采样。</li></ul></li></ul>
 <p class="warn">⚠ 注意：「文本是依赖型」只在字符串表示下成立，换成文档术语矩阵就归入非依赖型。</p>
@@ -540,20 +540,19 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>基尼系数是「随机抽两点、类别不一致」的概率，越小越纯，按子集大小加权取最小。</p><ul class="subs"><li>单节点：Gini(S) = 1 − Σpᵢ²；全同类为 0，二分类五五开最大为 0.5。</li><li>年龄划分：左 1−(4/5)²−(1/5)² = 0.32；右 1−(5/6)²−(1/6)² = 0.278；加权 5/11×0.32 + 6/11×0.278 ≈ 0.297。</li><li>薪资划分：左 1−(5/7)²−(2/7)² = 0.408；右 4 个全是 Y 故为 0；加权 7/11×0.408 + 0 ≈ 0.260。</li><li>结论：0.260 &lt; 0.297，选薪资划分——基尼把错误率分不出的差别分了出来。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{Gini}(S)=1-\sum_i p_i^2\)，\(\mathrm{GiniSplit}(S,a)=\sum_i\frac{|S_i|}{|S|}\mathrm{Gini}(S_i)\)，取 argmin（课件 P95）</blockquote>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>K-NN 不建树：先找 k 个最近邻，再由它们投票定类别。</p><ul class="subs"><li>两步：按距离找最近的 k 个样本，再让这 k 个邻居投票，多数类胜。</li><li>参数 k：调小对噪声敏感、易过拟合；调大决策更平滑、易欠拟合。</li><li>参数距离度量：同聚类，换度量就换「最近」的定义；特征量纲差别大时先规范化。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：错误率最低 ≠ 基尼最低——本例错误率打平，基尼才分出薪资更优。</p>
 <h2 id="c11-sec-06-参数速查">06 参数速查</h2>
-<table><tr><th>算法</th><th>参数</th><th>作用</th><th>调大 / 调小的后果</th></tr><tr><td>Apriori</td><td>minsup</td><td>最小支持度</td><td>调大：项集与规则变少、跑得快；调小：项集爆炸、混入偶然共现</td></tr><tr><td>Apriori</td><td>minconf</td><td>最小置信度</td><td>调高：规则少而可靠；调低：规则多而杂</td></tr><tr><td>K-Means</td><td>K</td><td>簇数</td><td>必须预先给定；K 越大簇越细</td></tr><tr><td>K-Means</td><td>初始中心</td><td>随机起点</td><td>不同初值结果不同，对初值敏感</td></tr><tr><td>K-Means</td><td>最大迭代代数</td><td>停机上限</td><td>太小未收敛，太大费时</td></tr><tr><td>K-Means</td><td>距离函数</td><td>默认欧氏</td><td>改曼哈顿/余弦会改变簇形状</td></tr><tr><td>层次聚类</td><td>距离阈值 / 簇数阈值</td><td>凝聚的停止条件</td><td>阈值大：簇少而粗；阈值小：簇多而细</td></tr><tr><td>层次聚类</td><td>树高 / 节点样本数</td><td>分裂的停止条件</td><td>值大：树深；值小：树浅</td></tr><tr><td>DBSCAN</td><td>Eps</td><td>邻域半径</td><td>调大：簇少、噪点少；调小：簇碎、噪点多</td></tr><tr><td>DBSCAN</td><td>τ</td><td>邻域内最少点数</td><td>调大：核心点少、更多点判噪声</td></tr><tr><td>决策树</td><td>划分准则</td><td>错误率 / 基尼</td><td>两者可能给出不同属性</td></tr><tr><td>决策树</td><td>样本量阈值</td><td>停止条件 3</td><td>调大：树浅欠拟合；调小：树深过拟合</td></tr><tr><td>K-NN</td><td>k</td><td>邻居数</td><td>调小：对噪声敏感、过拟合；调大：平滑、欠拟合</td></tr><tr><td>K-NN</td><td>距离度量</td><td>欧氏/曼哈顿/余弦</td><td>改变「最近」的定义</td></tr></table><h2 id="c11-sec-07-推荐系统">07 推荐系统（补充）</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">22</span>推荐系统有两条主流路线：基于内容的推荐看物品特征，协同过滤看群体行为。</p><ul class="subs"><li><b>基于内容的推荐</b>：根据用户过去喜欢的物品主题或内容特征，推荐主题相近的物品。</li><li><b>协同过滤</b>：找到与目标用户评分或行为相似的其他用户（或相似物品），推荐他们喜欢的内容；不依赖物品内容本身。</li><li><b>冷启动</b>：新用户没有历史行为，或新物品还没有任何评分或交互时，协同过滤难以判断该推荐给谁；新用户可用热门排行等非个性化推荐兜底。</li><li><b>近期权重</b>：提高近期行为的权重会改变候选物品的推荐分数，分数变化可能改变排序——不是「只改分数、不可能改顺序」。</li></ul></li></ul>
+<table><tr><th>算法</th><th>参数</th><th>作用</th><th>调大 / 调小的后果</th></tr><tr><td>Apriori</td><td>minsup</td><td>最小支持度</td><td>调大：项集与规则变少、跑得快；调小：项集爆炸、混入偶然共现</td></tr><tr><td>Apriori</td><td>minconf</td><td>最小置信度</td><td>调高：规则少而可靠；调低：规则多而杂</td></tr><tr><td>K-Means</td><td>K</td><td>簇数</td><td>必须预先给定；K 越大簇越细</td></tr><tr><td>K-Means</td><td>初始中心</td><td>随机起点</td><td>不同初值结果不同，对初值敏感</td></tr><tr><td>K-Means</td><td>最大迭代代数</td><td>停机上限</td><td>太小未收敛，太大费时</td></tr><tr><td>K-Means</td><td>距离函数</td><td>默认欧氏</td><td>改曼哈顿/余弦会改变簇形状</td></tr><tr><td>层次聚类</td><td>距离阈值 / 簇数阈值</td><td>凝聚的停止条件</td><td>阈值大：簇少而粗；阈值小：簇多而细</td></tr><tr><td>层次聚类</td><td>树高 / 节点样本数</td><td>分裂的停止条件</td><td>值大：树深；值小：树浅</td></tr><tr><td>DBSCAN</td><td>Eps</td><td>邻域半径</td><td>调大：簇少、噪点少；调小：簇碎、噪点多</td></tr><tr><td>DBSCAN</td><td>τ</td><td>邻域内最少点数</td><td>调大：核心点少、更多点判噪声</td></tr><tr><td>决策树</td><td>划分准则</td><td>错误率 / 基尼</td><td>两者可能给出不同属性</td></tr><tr><td>决策树</td><td>样本量阈值</td><td>停止条件 3</td><td>调大：树浅欠拟合；调小：树深过拟合</td></tr></table><h2 id="c11-sec-07-推荐系统">07 推荐系统（补充）</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">21</span>推荐系统有两条主流路线：基于内容的推荐看物品特征，协同过滤看群体行为。</p><ul class="subs"><li><b>基于内容的推荐</b>：根据用户过去喜欢的物品主题或内容特征，推荐主题相近的物品。</li><li><b>协同过滤</b>：找到与目标用户评分或行为相似的其他用户（或相似物品），推荐他们喜欢的内容；不依赖物品内容本身。</li><li><b>冷启动</b>：新用户没有历史行为，或新物品还没有任何评分或交互时，协同过滤难以判断该推荐给谁；新用户可用热门排行等非个性化推荐兜底。</li><li><b>近期权重</b>：提高近期行为的权重会改变候选物品的推荐分数，分数变化可能改变排序——不是「只改分数、不可能改顺序」。</li></ul></li></ul>
 
 <div class="fig-row">
-<figure><img src="images/11/04-alt.jpg" alt="数据挖掘过程与可选反馈回路" loading="lazy"><figcaption>图：数据收集 → 预处理 → 分析处理 → 分析师输出四段，加两条虚线反馈（课件 P4）</figcaption></figure>
 <figure><img src="images/11/28-alt.jpg" alt="超市事务表与支持度" loading="lazy"><figcaption>图：5 条事务的二进制编码，{Bread,Milk}=2/5、{Cheese,Yogurt}=1/5（课件 P28）</figcaption></figure>
+<figure><img src="images/11/34-alt.jpg" alt="Apriori 剪枝" loading="lazy"><figcaption>图：AB 判为非频繁后，包含 AB 的全部超集被剪掉（课件 P34） <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/association-lab/index.html">点击打开关联规则实验室</a></figcaption></figure>
 </div>
 <div class="fig-row">
-<figure><img src="images/11/34-alt.jpg" alt="Apriori 剪枝" loading="lazy"><figcaption>图：AB 判为非频繁后，包含 AB 的全部超集被剪掉（课件 P34） <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/association-lab/index.html">点击打开关联规则实验室</a></figcaption></figure>
 <figure><img src="images/11/39-alt.jpg" alt="Apriori 完整流程与枚举树" loading="lazy"><figcaption>图：minsup=0.3 的完整流程——4 条事务扫三遍：C1 里 D 只出现 1 次被剪，L1 剩 A、B、C、E；C2 里 (A,B)、(A,E) 只 1 次被剪，L2 剩 (A,C)、(B,C)、(B,E)、(C,E)；由 L2 得 C3 只有 (B,C,E)，支持度 2 进入 L3；右侧枚举树中红色节点即被剪掉的项集（课件 P39）</figcaption></figure>
+<figure><img src="images/11/96-alt.jpg" alt="基尼划分系数的计算页" loading="lazy"><figcaption>图：基尼划分系数的计算页——左侧逐项代入，年龄划分得 0.297、薪资划分得 0.260（薪资那行打红勾，表示更优）；右侧并排画出两种划分的分组，各人标出 N / Y（课件 P96）</figcaption></figure>
 </div>
 <div class="fig-row">
 <figure><img src="images/11/62-alt.jpg" alt="K-Means 四步与早餐供应点选址结果" loading="lazy"><figcaption>图：左侧是 K-Means 四步（初始化随机定心、按最近距离分配、用簇内均值更新、反复迭代至中心不再移动），右侧是迭代 5 次后的结果——50 个小区分成 5 簇、5 个供应点落在各簇中心（课件 P62）</figcaption></figure>
@@ -562,10 +561,6 @@
 <div class="fig-row">
 <figure><img src="images/11/67-alt.jpg" alt="凝聚式层次聚类与系统树图" loading="lazy"><figcaption>图：左为嵌套的簇、中为系统树图（横切一刀即得簇）、右为两组间相似度的计算示意（课件 P67）</figcaption></figure>
 <figure><img src="images/11/73-alt.jpg" alt="DBSCAN 三类点与伪代码" loading="lazy"><figcaption>图：DBSCAN 核心点、边界点、噪点示意与算法伪代码（课件 P73）</figcaption></figure>
-</div>
-<div class="fig-row">
-<figure><img src="images/11/96-alt.jpg" alt="基尼划分系数的计算页" loading="lazy"><figcaption>图：基尼划分系数的计算页——左侧逐项代入，年龄划分得 0.297、薪资划分得 0.260（薪资那行打红勾，表示更优）；右侧并排画出两种划分的分组，各人标出 N / Y（课件 P96）</figcaption></figure>
-<figure><img src="images/11/99-alt.jpg" alt="K-NN 两步：找最近邻居与投票" loading="lazy"><figcaption>图：K-NN 两步——第一步以待预测点「?」为圆心画虚线圆，圈出最近的邻居；第二步投票：圈内 1 个「−」、1 个「+」、3 个「▲」，▲ 得票最多，故预测 ? = ▲（课件 P99）</figcaption></figure>
 </div>
 </section>
 <section class="chapter" id="c12">
