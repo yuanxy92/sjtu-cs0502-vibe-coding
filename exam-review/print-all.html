@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>计算机科学导论 2026 Fall · 期末复习重点（全 16 讲）</title>
-<meta name="description" content="上海交通大学计算机科学导论 2026 Fall 期末复习重点合订本：全 16 讲，一键打印或导出 PDF。">
+<title>计算机科学导论 2026 Fall · 期末复习重点（全 15 讲）</title>
+<meta name="description" content="上海交通大学计算机科学导论 2026 Fall 期末复习重点合订本：全 15 讲，一键打印或导出 PDF。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
@@ -12,7 +12,7 @@
 <div class="topbar book-bar">
   <a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a>
   <span class="sep">/</span>
-  <span class="title">全 16 讲合订本</span>
+  <span class="title">全 15 讲合订本</span>
   <div class="topbar-actions">
     <button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button>
   </div>
@@ -21,7 +21,7 @@
   <section class="book-cover">
     <div class="kicker">SJTU · CS0502 · 2026 FALL</div>
     <h1>期末复习重点 · 合订本</h1>
-    <p class="book-sub">全 16 讲 · 开卷考打印版</p>
+    <p class="book-sub">全 15 讲 · 开卷考打印版</p>
     <p class="book-tip">点击右上角「导出 PDF」，在打印窗口中选择「另存为 PDF」或直接打印；各讲连续排版，不另起新页。</p>
     <nav class="book-toc">
       <h2>目录</h2>
@@ -49,7 +49,6 @@
         <li><a href="#c10"><span class="num">10</span>数据库</a><em>重点 11 · 配图 4</em></li>
         <li><a href="#c11"><span class="num">11</span>数据挖掘</a><em>重点 21 · 配图 8</em></li>
         <li><a href="#c12"><span class="num">12</span>数据可视化</a><em>重点 13 · 配图 0</em></li>
-        <li><a href="#c13"><span class="num">13</span>人工智能</a><em>重点 7 · 配图 0</em></li>
         <li><a href="#c14"><span class="num">14</span>机器学习</a><em>重点 25 · 配图 10</em></li>
         <li><a href="#c15"><span class="num">15</span>人工智能前沿</a><em>重点 20 · 配图 2</em></li>
       </ol>
@@ -594,30 +593,6 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>热力图用颜色编码矩阵，每个位置的颜色代表该元素的数值大小（课件 P24）。</p><ul class="subs"><li>行列各代表一个维度或属性时称相关图；矩阵视图再叠数字，表示参与评价的人数。</li><li>边界：颜色只给相对大小，精确读数须查表。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：课件 P14 的图是<b>频数分布直方图</b>——柱高是人数（频数），面积才是总量；若题目写「<b>密度直方图</b>」，纵轴是频率/组距，每个矩形的面积表示该区间的频率（占比）。两种直方图口径不同，读题先看纵轴。</p>
-</section>
-<section class="chapter" id="c13">
-<div class="ch-no">第 13 讲 · 数据与智能</div>
-<h1>人工智能</h1>
-<p class="meta">Slide15-ArtificialIntelligence-2026.pdf（62 页） | 重点 7 条 · 细节 20 条 · 公式 0 处 · 配图 0 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c13-sec-00-知识地图">00 知识地图</a></li><li><a href="#c13-sec-01-定义与强-弱人工智能">01 定义与强 / 弱人工智能</a></li><li><a href="#c13-sec-02-图灵测试">02 图灵测试</a></li><li><a href="#c13-sec-03-发展简史">03 发展简史</a></li><li><a href="#c13-sec-04-人工智能-机器学习-深度学习">04 人工智能 ⊃ 机器学习 ⊃ 深度学习</a></li></ol></div>
-<blockquote>源课件：Slide15-ArtificialIntelligence-2026.pdf（62 页） | 重点 7 条 · 细节 20 条 · 配图 0 张</blockquote>
-<h2 id="c13-sec-00-知识地图">00 知识地图</h2>
-<ul><li>概念层：智能没有公认的哲学定义，课件改用「感知环境、合理行动、最大收益」作行为判据。</li><li>判据层：强弱之分看通用性与自我意识，不看聪明程度；图灵测试判行为，不判意识。</li><li>关系层：人工智能 ⊃ 机器学习 ⊃ 深度学习，三层是包含而非并列。</li></ul>
-<h2 id="c13-sec-01-定义与强-弱人工智能">01 定义与强 / 弱人工智能</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>五种候选定义，前四种各缺一环，课件采纳第五种。</p></li></ul>
-<table><tr><th>候选定义</th><th>缺陷</th></tr><tr><td>让人「觉得不可思议」的计算机程序</td><td>主观唯经验论，无法反映智能</td></tr><tr><td>与人类<strong>思考方式</strong>相似的计算机程序</td><td>仿生学定义，人类尚不能解释自身的思考方式</td></tr><tr><td>与人类<strong>行为</strong>相似的计算机程序</td><td>实用主义，只从最终结果出发，忽视达成结果的手段</td></tr><tr><td><strong>会学习</strong>的计算机程序</td><td>几乎把人工智能等同于机器学习</td></tr></table>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>第五种是课件采纳的定义——「根据对环境的感知，做出合理的行动，并获得最大收益的计算机程序」。</p><ul class="subs"><li>出处：《人工智能：一种现代的方法》。</li><li>三点改进：强调依据环境感知做出主动反应；强调反应必须达致目标；不再要求模仿人类的思维方式或思维法则。</li><li>判据：它把「有没有智能」落成可观察的行为——感知到没有、行动合不合理、收益大不大。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>强弱之分看通用性与自我意识，不看聪明程度。</p><ul class="subs"><li>强人工智能：像人一样感知交互，靠自我学习对所有领域记忆、推理、求解——判据是通用性，换领域不必重写程序。</li><li>弱人工智能：只解决特定领域问题，没有自我意识，也不能理解、思考、计划。</li><li>弱 AI 的实例：人脸识别、淘宝推荐广告；计算机视觉里，分类先给「是什么」、检测再给「在哪里」。</li><li>目标检测流程：不是先做整图分类再找候选框；而是在图像中定位候选区域/回归边界框，再判断类别并修正位置，最终输出<b>类别 + 位置</b>。</li><li>图像分辨率越高不一定识别效果越好：识别效果还取决于模型、数据质量与特征表示，不能只看分辨率。</li><li>推荐系统的冷启动：新用户没有历史行为，先用热门排行等非个性化推荐兜底。</li></ul></li></ul>
-<table><tr><th>维度</th><th>强人工智能</th><th>弱人工智能</th></tr><tr><td>适用范围</td><td>所有领域</td><td>特定领域</td></tr><tr><td>自我意识</td><td>有（设想中）</td><td>无</td></tr><tr><td>理解与计划</td><td>能</td><td>不能，只做模式匹配</td></tr></table>
-<h2 id="c13-sec-02-图灵测试">02 图灵测试</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>图灵测试是可操作的判据：人隔着设备与对象聊天，若 30% 的评判者以为对方是真人，机器即通过。</p><ul class="subs"><li>出处：1950 年图灵发表《计算机器与智能》，开篇提问「机器能思考吗？」。</li><li>形式：文字或语音皆可，评判者看不到对方，只凭对话内容判断。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>图灵测试的贡献是把「机器能否思考」换成「行为能否区分」，代价是它测不出意识。</p><ul class="subs"><li>通过只说明对话行为与真人不可区分，不说明机器真的理解或有意识。</li><li>它至今仍是衡量人工智能水平的一把尺子，因为它给出了可执行、可复现的判定标准。</li></ul></li></ul>
-<p class="warn">⚠ 注意：图灵测试判行为不可区分，不判意识；门槛是 30%，不是 100%。</p>
-<h2 id="c13-sec-03-发展简史">03 发展简史</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>AI 的历史是「表达力与算力能否匹配任务」的往复——每一次热潮都伴随一次寒冬。</p><ul class="subs"><li>问世：1950 年图灵测试；1956 年夏，约翰·麦卡锡、马文·明斯基、纳撒尼尔·罗切斯特、克劳德·香农等发起<b>达特茅斯会议</b>，首次提出“人工智能”一词并确立学科；参会者还有奥利弗·塞尔弗里奇、赫伯特·西蒙、艾伦·纽厄尔等，<b>图灵没有参加</b>（2024 补考真题）。</li><li>形成期走符号路线，落地物是感知机与专家系统；暗淡期因异或线性不可分、算力不足与莱特希尔报告而爆发。</li><li>应用期靠知识工程兑现商业价值（XCON-R1 每年为 DEC 省数百万美元），催生知识获取、表示、利用三大问题。</li><li>发展期三件套：大数据、互联网、云计算；2012 年 AlexNet 夺 ImageNet 冠军，深度学习全面铺开。</li></ul></li></ul>
-<p class="warn">⚠ 注意：图灵测试判行为不判意识；达特茅斯会议（1956）图灵未参加；目标检测＝定位 + 分类，不是先整图分类再找框；分辨率高 ≠ 计算机视觉效果好。</p>
-<h2 id="c13-sec-04-人工智能-机器学习-深度学习">04 人工智能 ⊃ 机器学习 ⊃ 深度学习</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>三层是包含关系而非并列，答题时不能画成三个并排的圈。</p><ul class="subs"><li>人工智能：让机器像人一样与世界交互，软硬件结合执行任务。</li><li>机器学习：AI 的子集，用算法从数据中找模式并预测，不必人预先写指令。</li><li>深度学习：机器学习的子集，用大数据与算力模拟深度神经网络，模仿大脑的连通性。</li></ul></li></ul>
 </section>
 <section class="chapter" id="c14">
 <div class="ch-no">第 14 讲 · 数据与智能</div>
