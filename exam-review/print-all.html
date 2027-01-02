@@ -76,13 +76,12 @@
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#c01-sec-01-三类语言与翻译">01 三类语言与翻译（重点）</a></li><li><a href="#c01-sec-02-类型与错误">02 类型、错误与语言成分（简记）</a></li><li><a href="#c01-sec-03-语言发展">03 语言发展与范式（简记）</a></li></ol></div>
 <h2 id="c01-sec-01-三类语言与翻译">01 三类语言与翻译（重点）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：<b>机器语言</b>：用二进制 0/1 编码的指令系统，计算机可直接执行；但难写难记，且<b>依赖具体机器的指令集</b>。</p></li><li class="point"><p class="pt"><span class="badge">2</span>：<b>汇编语言</b>：用助记符表示机器指令的操作符与操作数；必须由<b>汇编程序（汇编器）</b>翻译成目标机器的机器指令。仍是面向具体机器的低级语言，<b>不同机器不能直接运行同一份汇编源程序</b>。</p><ul class="subs"><li>汇编源程序 ──汇编程序──▶ 机器语言目标程序；助记符 ≠ 机器指令，只是更易读的记号。</li><li>机器语言和汇编语言都依赖具体机器指令集，可移植性差；高级语言才通过编译/解释屏蔽机器差异。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：<b>高级语言</b>：接近自然语言与数学表达式，需由翻译程序转换为机器可执行形式。</p><ul class="subs"><li>编译程序：把源程序<b>整体翻译</b>成目标程序（机器语言或汇编语言），再由计算机运行；相当于“笔译”。</li><li>解释程序：<b>边解释边执行</b>，不产生完整目标程序；相当于“口译”。</li><li>三类翻译程序：汇编程序（汇编→机器）、编译程序（高级→目标）、解释程序（边解释边执行）。</li></ul></li></ul>
-<figure><img src="images/01/21-page.jpg" alt="编译方式与解释方式流程对比" loading="lazy"><figcaption>图：编译方式与解释方式流程对比（课件 P21）</figcaption></figure>
+<figure class="fig-small"><img src="images/01/21-page.jpg" alt="编译方式与解释方式流程对比" loading="lazy"><figcaption>图：编译方式与解释方式流程对比（课件 P21）</figcaption></figure>
 <h2 id="c01-sec-02-类型与错误">02 类型、错误与语言成分（简记）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：语言类型与错误暴露阶段：<b>静态语言</b>在编译时确定类型（运行前检查），<b>动态语言</b>在运行时确定类型；<b>强类型</b>严格限制隐式转换，<b>弱类型</b>允许较多隐式转换。</p><ul class="subs"><li>四类错误：语法错（解析期）、静态语义错（编译期，如类型不匹配、变量未声明）、运行错（执行期）、逻辑错（编译器和运行都不会报，只能靠测试发现）。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：语言的四大基本成分是<b>数据、运算、控制、传输</b>；三种基本控制结构是<b>顺序、选择（分支）、循环</b>。</p><ul class="subs"><li>数据成分包括值、类型、存储；运算包括算术、关系、逻辑等；控制决定语句执行顺序；传输负责数据输入输出/赋值传递。</li></ul></li></ul>
-<figure><img src="images/01/13-page.jpg" alt="静态语言与动态语言对照" loading="lazy"><figcaption>图：静态语言与动态语言对照及代码示例（课件 P13）</figcaption></figure>
+<figure class="fig-small"><img src="images/01/13-page.jpg" alt="静态语言与动态语言对照" loading="lazy"><figcaption>图：静态语言与动态语言对照及代码示例（课件 P13）</figcaption></figure>
 <h2 id="c01-sec-03-语言发展">03 语言发展与范式（简记）</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：语言由低到高：机器语言 → 汇编语言 → 高级语言；越高级越接近人、越屏蔽机器细节，但最终都要翻译成机器指令。</p><ul class="subs"><li>高级语言按范式分：命令式/过程式、面向对象、函数式、声明式（如 SQL）、逻辑式（如 Prolog）。</li><li>结构化编程用子程序、块、分支、循环取代 goto；面向对象把事物抽象为类/对象。</li></ul></li></ul>
-<figure><img src="images/01/40-page.jpg" alt="程序设计语言的定义、人机鸿沟与四层抽象谱系" loading="lazy"><figcaption>图：程序设计语言的定义、人机鸿沟桥梁图与四层抽象谱系（课件 P40）</figcaption></figure>
 </section>
 <section class="chapter" id="c02">
 <div class="ch-no">第 02 讲 · 编程与算法</div>
@@ -164,42 +163,41 @@
 <section class="chapter" id="c03">
 <div class="ch-no">第 03 讲 · 编程与算法</div>
 <h1>图论探索</h1>
-<p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 6 处 · 配图 5 张</p>
+<p class="meta">Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 0 处 · 配图 5 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#c03-sec-00-知识地图">00 知识地图</a></li><li><a href="#c03-sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</a></li><li><a href="#c03-sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</a></li><li><a href="#c03-sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</a></li><li><a href="#c03-sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 6 处 · 配图 5 张</blockquote>
+<blockquote>源课件：Slide05-GraphExploration-2026.pdf（37 页） | 重点 14 条 · 细节 53 条 · 公式 0 处 · 配图 5 张</blockquote>
 <h2 id="c03-sec-00-知识地图">00 知识地图</h2>
 <ul><li>定义层：图是顶点集与边集的二元组；度、子图、树、森林、生成树层层递进，判据只有「顶点留不留、边由谁定」。</li><li>算法层：DFS 用栈深入回溯，BFS 用队列按层推进，两者都生成一棵生成树，差别在结果性质不在快慢。</li></ul>
 <h2 id="c03-sec-01-图与树-各种定义与判据">01 图与树：各种定义与判据</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：图是二元组 G=(V,E)，V 是非空有限顶点集，E 是 V 中元素的无序对所组成的集合。</p><ul class="subs"><li>无向图的边记作无序对 {vᵢ,vⱼ}，故不分方向；有向图的边改由有序对组成，(u,v) 与 (v,u) 是两条不同的边。</li><li>有向图的边有起点与终点：u 是 e 的起点（尾），v 是 e 的终点（头）。</li><li>关联与端点：称 e 与 vᵢ、vⱼ 关联，e 连接 vᵢ 和 vⱼ，vᵢ、vⱼ 是 e 的端点。</li><li>相邻：vᵢ 和 vⱼ 互称相邻（adjacent 或 neighbors），彼此的边称邻边。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：度是与顶点关联的边数；无向图直接数，有向图须分开数出度与入度。</p><ul class="subs"><li>无向图：d(v) 就是与 v 关联的边数，一条边对其两个端点各计一次。</li><li>握手定理：全体顶点的度数之和等于边数的两倍——Σ d(v) = 2|E|。</li><li>有向图：出度 d⁺(v) 是 v 的出边数，入度 d⁻(v) 是 v 的入边数；d(v)=d⁺(v)+d⁻(v)。</li><li>两者关系：无向图中每条边给两个端点各记一次，故 d⁺(v)=d⁻(v)=d(v)/2；问度先问方向。</li><li>完全图是极端情形：任意两顶点间都有边的简单图，n 个顶点的完全图记作 Kₙ，边数为 n(n−1)/2。</li><li>保证连通的最少边数：n 个顶点的无向图，最多可有 C(n−1,2) 条边仍不连通（孤立一个点、其余构成完全图）；因此保证连通的边数至少为 C(n−1,2)+1。例：n=7 → C(6,2)+1 = 16 条（2024 补考真题）。</li><li>两种存储：邻接表按顶点列出其邻接边，省空间、宜稀疏图；邻接矩阵用矩阵记顶点间是否相邻，判边 O(1)、宜稠密图。同一张图两种存法都成立（课件 P19–P20）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：子图要求顶点集与边集两方面的包含同时成立。</p><ul class="subs"><li>若 V(H)⊆V(G) 且 E(H)⊆E(G)，则 H 是 G 的子图；若 H≠G 则称真子图。</li><li>两条包含缺一不可，只保留其中一条就不成立。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：生成子图保留全部顶点、边可自选；导出子图的边则由顶点集强制决定。</p><ul class="subs"><li>生成子图：H⊆G 且 V(H)=V(G)，边集可任意删减，只要仍满足 E(H)⊆E(G)。</li><li>导出子图：H 包含 G 在 V(H) 中的所有边，两端点都在 V(H) 内的边一条都不能少。</li><li>判据只有两条——顶点是否全留、边是自选还是被强制。</li></ul></li></ul>
-<figure><img src="images/03/15-alt.jpg" alt="树的定义：树叶、分枝点与两种根" loading="lazy"><figcaption>图：树的定义——树叶、分枝点，以及以不同顶点为根得到的两棵有根树（课件 P15）</figcaption></figure>
+
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：树是无回路的连通无向图；森林则是每个连通分支都是树的图——图、树、森林是层层收紧的关系。</p><ul class="subs"><li>图：顶点集与边集的任意结构，边可以随意连、可以不连通、可以有回路。</li><li>树 = 无回路 + 连通：在图的基础上加这两个限制；常记作 T；树中最长路的长度称树的高，度为 1 的顶点称树叶，其余称分枝点，树的边称树枝。</li><li>森林 = 把「连通」这一条放宽，但要求每个连通分支（最大可达的连通子图）都无回路；若只有一个分支，它就是一棵树。</li><li>包含关系：树 ⊂ 森林 ⊂ 图——树是只有一个连通分支的森林，森林是每个分支都无回路的图。</li><li>根可任选：任意指定一个顶点为根，就把无根树转成有根树；选择不同的根会产生不同的有根树，同一顶点在不同根下可能在树叶与分枝点之间变化。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：G 的树与 G 的生成树只差「顶点是否全留」。</p><ul class="subs"><li>T 是 G 的子图并且为树，则称 T 为 G 的树；T 既是 G 的树又是 G 的生成子图，则称 T 为 G 的生成树。</li><li>生成树必覆盖 G 的全部顶点，恰含 n−1 条边；连通图的生成树不唯一。</li><li>原因：只要还能加进一条不成环的边，就存在另一棵生成树。</li><li><b>破环法</b>：连通无向图若恰有一个环，删去该环上的任意一条边，图仍连通且无环，得到的就是生成树（含全部顶点、恰 n−1 条边）。</li></ul></li></ul>
-<figure><img src="images/03/16-alt.jpg" alt="同一图的生成树与其余树" loading="lazy"><figcaption>图：红色边为生成树，蓝色边为其余树（课件 P16）</figcaption></figure>
+
 <p class="warn">⚠ 注意：生成子图 ≠ 导出子图——前者顶点全留而边可自选，后者边被顶点集强制。</p>
 <p class="warn">⚠ 注意：生成树 ≠ 一般子树——子树可丢顶点，生成树必须覆盖全部顶点且边数恰为 n−1。</p>
-<blockquote class="formula"><span class="fl">公式</span>\(G=(V,E)\) —— V 为非空有限顶点集，E 为 V 中元素的无序对所组成的集合（课件 P12）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span>\(d(v)=d^{+}(v)+d^{-}(v)\) —— 有向图中顶点 v 的关联边数等于其出度加入度（课件 P13）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span>\(\sum_{v} d(v)=2|E|\) —— 握手定理，全体顶点度数之和为边数的两倍（无向图）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span>\(|E|_{\min}=C(n-1,2)+1=\frac{(n-1)(n-2)}{2}+1\) —— n 个顶点无向图保证连通的最少边数</blockquote>
-<blockquote class="formula"><span class="fl">公式</span>\(H\subseteq G \iff V(H)\subseteq V(G)\ \text{且}\ E(H)\subseteq E(G)\) —— 子图判定式；再取 \(V(H) = V(G)\) 即得生成子图（课件 P14）</blockquote>
-<blockquote class="formula"><span class="fl">公式</span>\(T 为 G 的生成树 ⟺ T 是 G 的树且为 G 的生成子图\) —— 生成树定义式（课件 P16）</blockquote>
+<div class="fig-row">
+<figure><img src="images/03/15-alt.jpg" alt="树的定义：树叶、分枝点与两种根" loading="lazy"><figcaption>图：树的定义——树叶、分枝点，以及以不同顶点为根得到的两棵有根树（课件 P15）</figcaption></figure>
+<figure><img src="images/03/16-alt.jpg" alt="同一图的生成树与其余树" loading="lazy"><figcaption>图：红色边为生成树，蓝色边为其余树（课件 P16）</figcaption></figure>
+</div>
 <h2 id="c03-sec-02-深度优先搜索-DFS">02 深度优先搜索 DFS</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：DFS 是不断深入、走不通就回溯的搜索。</p><ul class="subs"><li>推进：从当前顶点出发，持续寻找与之相邻且未被访问过的顶点。</li><li>回溯：找不到未访问的相邻顶点时，退回前一个顶点重复该步骤。</li><li>课件形容为「不断深入，搜索回溯」「不撞南墙不回头」。</li><li>怎么读搜索日志：DFS 只能沿边走到邻点，所以「访问 X 后紧接着访问 Y」说明边 XY 存在；「从 X 回溯到 Y」说明 X 当时已经没有未访问的邻点，所有还没访问的点都不能与 X 相邻；已经访问过的点仍可能与 X 有边，只是 DFS 不会再走它。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：DFS 用递归实现，先标记再遍历邻边。</p><ul class="subs"><li>首步：visited(v) = true，把节点 v 标记为「已访问」。</li><li>循环：对每条边 (u,v)∈E 考虑与 v 相邻的所有节点；若 visited(u)=false 则递归调用 DFS(G,u)。</li><li>输出：visited(u)=true for all u∈V，每点只被访问一次。</li><li>递归即栈：每次调用压一层栈，返回时弹一层；「调用—返回」与「入栈—出栈」是同一件事。</li></ul></li></ul>
-<figure><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：访问序列与栈变换同步，回溯就是出栈后再从栈顶找新邻居。</p><ul class="subs"><li>访问序列（A 起点）：A B D E D F D B A C A，共 11 次记录（课件 P25）。</li><li>栈变换：第 1 步压入 A，第 2 步 A 上叠 B，第 3 步再叠 D，随后 D 两次出栈。</li><li>观察：D、F 各出现两次，说明它们被回溯后又被重新展开——同一顶点可以多次进栈，但 visited 标记只让它被真正访问一次。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：DFS 的结果是一棵深度优先生成树，形态由起点与访问顺序共同决定。</p><ul class="subs"><li>生成树：算法结束时遍历全图，得到以起点为根的深度优先生成树（图中红线）。</li><li>以 A 为起点按字母序（P26）：访问序列 A-B-D-C-F-G-J-G-F-C-D-E-H-E-D-B-K-B-A，红线即生成树。</li><li>同一张图换成 K 为起点（P27）：访问序列 K, A, D, B, E, H, E, B, D, G, F, C, F, J, F, G, D, A, K，红线形态完全不同。</li><li>性质：DFS 只保证找到一条通路，找到的路径通常最长；与 BFS 遍历同一张图的工作量同级，差别在结果性质与访问次序，不在快慢。</li></ul></li></ul>
-
-
-
+<figure class="fig-small"><img src="images/03/25-alt.jpg" alt="DFS 伪代码、访问序列与栈变换" loading="lazy"><figcaption>图：DFS 的伪代码、访问点序列与对应的栈变换（课件 P25）</figcaption></figure>
 <h2 id="c03-sec-03-广度优先搜索-BFS">03 广度优先搜索 BFS</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：BFS 按层波状推进，标记并访问未标记的邻点。</p><ul class="subs"><li>思路：标记初始节点，并访问与之相邻且未被标记的节点，一旦找到就被标记。</li><li>终止：迭代持续到所有节点都被访问和标记。</li><li>形态：课件形容为「波状推进、不断扩大半径」——以 A 为起点，第 1 层是 B、D，第 2 层是 C、E，第 3 层是 F、G；每层都是上一层顶点的未访问邻点。</li></ul></li></ul>
-<figure><img src="images/03/30-alt.jpg" alt="BFS 的波状推进" loading="lazy"><figcaption>图：BFS 的层——从 A 出发，第 1 层 B 与 D、第 2 层 C 与 E、第 3 层 F 与 G（课件 P30）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：BFS 用队列实现，靠 dist=∞ 判定未访问。</p><ul class="subs"><li>初始化：全体 dist(u) 置 ∞，dist(s)=0，队列 Q=[s]。</li><li>循环：u = eject(Q)，对每条边 (u,v)，若 dist(v)=∞ 则 inject(Q,v)。</li><li>赋值：入队时立即令 dist(v)=dist(u)+1，不可延后到出队时才算。</li><li>与 DFS 对照：DFS 压栈深入、用 visited 布尔标记；BFS 出队推进、用 dist=∞ 标记。</li></ul></li></ul>
-<figure><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
+
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：dist 的层数在等权图上就是最短距离，这是 BFS 与 DFS 的本质差别。</p><ul class="subs"><li>语义：dist 记录顶点到起点的边数距离，即 BFS 的层号。</li><li>理由：按层推进，每层顶点都经上一层首次到达，故层号即最少边数。</li><li>边界：边权不等时层数不等于最优代价，带权图不适用此结论。</li><li>例：以 K 为起点，B=1、D=2、E=3、G=4（课件 P34）。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：邻接顺序不定，BFS 生成树就不唯一。</p><ul class="subs"><li>课件原话：未说明顺序（如字母序）时，有些地方边可任意选取。</li><li>后果：不同的选择导致不同的生成树——以 K 为起点，顺序不同会得到两棵不同的 BFS 生成树。</li></ul></li></ul>
-
+<div class="fig-row">
+<figure><img src="images/03/30-alt.jpg" alt="BFS 的波状推进" loading="lazy"><figcaption>图：BFS 的层——从 A 出发，第 1 层 B 与 D、第 2 层 C 与 E、第 3 层 F 与 G（课件 P30）</figcaption></figure>
+<figure><img src="images/03/32-alt.jpg" alt="BFS 的初始化与伪代码前四行" loading="lazy"><figcaption>图：BFS 的初始化——全体 dist 置 ∞、dist(s)=0、Q=[s]，以及伪代码的前四行（课件 P32）</figcaption></figure>
+</div>
 <h2 id="c03-sec-易错速查">易错速查</h2>
 <ul><li>有向图中 (u,v) 与 (v,u) 是两条不同的边</li><li>有向图问度先问方向，d(v)=d⁺(v)+d⁻(v)</li><li>Kₙ 的边数是 n(n−1)/2，不是 n²</li><li>n 个顶点保证连通至少 C(n−1,2)+1 条边，不是 n−1 条（n−1 是已连通图生成树的边数）</li><li>生成子图边可自选，导出子图边被强制</li><li>生成树须覆盖全部顶点，边数恰为 n−1</li><li>DFS 只找到通路，BFS 才给无权图最短距离</li><li>BFS 顶点入队前必须先赋值 dist(v)=dist(u)+1</li></ul>
 </section>
@@ -227,14 +225,19 @@
 <p class="warn">⚠ 注意：贪心的正确性取决于问题设定，不是来自贪心形式本身。</p>
 <h2 id="c04-sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li></ul></li></ul>
-<figure><img src="images/04/34-alt.jpg" alt="最短路径问题的建模与加权图" loading="lazy"><figcaption>图：最短路径建模——顶点集、权值、路径与长度，以及 v₁–v₆ 的加权图（课件 P34）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：最短路径长度是所有路径中边权和的最小值。</p><ul class="subs"><li>课件示例：d(v₁,v₅)=12、d(v₁,v₂)=5、d(v₁,v₃)=6、d(v₁,v₄)=7、d(v₁,v₆)=9；图上另有一条 w(P)=17 的路径，说明它不是最短的。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：穷举所有路径不可行，理由有两条。</p><ul class="subs"><li>顶点出发的路径数量庞大，计算开销过大——共享前缀被反复展开。</li><li>存在无效计算：算出的距离随后又被更短路径取代。</li></ul></li></ul>
-<figure><img src="images/04/37-alt.jpg" alt="穷举所有路径的代价" loading="lazy"><figcaption>图：穷举所有路径——路径千万条，共享前缀被反复展开，既计算开销过大又存在无效计算（课件 P37）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：Dijkstra 用 S/Q 双集合逐点锁定，配合优先级队列与松弛操作。</p><ul class="subs"><li>双集合：S 为已求得最短路径的顶点集合，Q = V − S 为优先级队列。</li><li>初始化：d[s]=0 并把 s 插入 Q，其余顶点 d=∞ 也插入 Q。</li><li>循环：EXTRACT-MIN 取出 Q 中距 s 最近的 u 加入 S，再更新其邻点距离——若 d[v] &gt; d[u]+w(u,v) 则改小 d[v] 并 DECREASE-KEY。</li></ul></li></ul>
-<figure><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
+
 
 <p class="warn">⚠ 注意：取出即锁定 ≠ 永不必反悔——S 中顶点距离只在边权非负时成立，负权下须换用能处理负权的算法。</p>
 <blockquote class="formula"><span class="fl">公式</span>\(d(u,v)=\min\{w(P):P\ \text{是从}\ u\ \text{到}\ v\ \text{的路径}\}\) —— 最短路径长度的定义式</blockquote>
+<div class="fig-row">
+<figure><img src="images/04/34-alt.jpg" alt="最短路径问题的建模与加权图" loading="lazy"><figcaption>图：最短路径建模——顶点集、权值、路径与长度，以及 v₁–v₆ 的加权图（课件 P34）</figcaption></figure>
+<figure><img src="images/04/37-alt.jpg" alt="穷举所有路径的代价" loading="lazy"><figcaption>图：穷举所有路径——路径千万条，共享前缀被反复展开，既计算开销过大又存在无效计算（课件 P37）</figcaption></figure>
+</div>
+<figure class="fig-small"><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
 <h2 id="c04-sec-易错速查">易错速查</h2>
 <ul><li>贪心三段式：拆阶段、按策略选、合并结果，缺策略不算贪心</li><li>某实例成功不代表策略对所有实例成立</li><li>交换论证要写出「替换后仍是最优解」这一步</li><li>背包按性价比得 175，最优 191，性价比 ≠ 价值总和</li><li>140 美分邮票找零：贪心 8 张，最优 70+70 仅 2 张</li><li>负权图禁用 Dijkstra，负权下已定顶点可能被改小</li><li>最小生成树与单源最短路是两类不同问题</li></ul>
 </section>
@@ -252,15 +255,23 @@
 <h2 id="c05-sec-02-基础图灵机">02 基础图灵机</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：一台完整的图灵机由五个部件组成。</p><ul class="subs"><li>分工：状态只记「程序走到哪一步」，算出来的数据一律写在纸带上。</li><li>关系：五部件是硬件、指令集是程序，同一台机换一套指令表就完成不同任务。</li></ul></li></ul>
 <table><tr><th>部件</th><th>是什么</th><th>记号</th></tr><tr><td>符号集</td><td>机器能读写的一组有限符号</td><td>{s₁,…,sₙ}</td></tr><tr><td>纸带</td><td>一条无限长的纸带，被划分成一个个小格子</td><td>—</td></tr><tr><td>读写头</td><td>在纸带上左右移动，读写当前所指的那一格</td><td>—</td></tr><tr><td>状态寄存器</td><td>保存机器当前所处的状态，含初态与停机态</td><td>{qₛ,q₁,…,qₘ,qₕ}</td></tr><tr><td>控制规则</td><td>由当前状态与当前格符号决定下一步：改写该格、移动读写头、换到新状态</td><td>指令集</td></tr></table>
-<figure><img src="images/05/15-alt.jpg" alt="图灵机的五个组成部分" loading="lazy"><figcaption>图：五个部件的课件原文——有限符号、无限长纸带、读写头、状态寄存器与控制规则（课件 P15）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：指令格式固定为「当前状态 + 当前格符号 → 新状态、改写符号、移动方向」，三个动作同时完成。</p><ul class="subs"><li>格式：<code>\langle q,s\rangle \to \langle q^{*},s^{*},L/R/S\rangle</code>；如 <code>&lt;q1, s4&gt; → &lt;q3, s1, R&gt;</code> 表示读 q1 与 s4，把该格改写为 s1、右移、进入 q3。</li><li>规则集有限：状态 m 个、符号 n 个，指令最多 m×n 条，每条只依赖当前局部信息。</li><li>机制：五部件是硬件、指令集是程序，同一台机换一套指令表就完成不同任务。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\langle q,s\rangle \to \langle q^{*},s^{*},L/R/S\rangle\) —— 指令（控制规则）的格式</blockquote>
-<figure><img src="images/05/17-alt.jpg" alt="指令格式与一次具体改写" loading="lazy"><figcaption>图：指令格式 <code>\langle q,s\rangle \to \langle q^{*},s^{*},L/R/S\rangle</code> 与一次具体改写示例（课件 P17）</figcaption></figure>
+
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：单步执行次序固定为读 → 改写 → 移动 → 换状态。</p><ul class="subs"><li>依据：读写头只能读写「当前所指的格子」，先写后移才不会写错格。</li><li>改写落在移动前所处的那一格；改成「先移动再改写」会写到隔壁格，结果全错。</li><li>后果：给定配置后下一步唯一，结果要么停机、要么进入循环，不会无限不确定。</li><li><b>追踪题的做法</b>：每一步把「当前状态、读写头位置、纸带内容」写成一小行；先读当前格符号，再查指令表得到（新状态、改写符号、移动方向），改写当前格、移动读写头、换状态，遇到停机态即结束。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：指令里的 S 只是原地不动，停机必须靠进入停机态 qh。</p><ul class="subs"><li>反例：写一条 S 指令不能让机器停机，它还会继续查下一条指令。</li><li>正例：<code>&lt;q3,1&gt; → &lt;q4,0,R&gt;</code> 进入 q4 停机；此后没有可用指令，机器定义上停止计算。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：一元加法实例——输入 x、y，输出 x+y 个 1。</p><ul class="subs"><li>一元表示（unary）：基数取 1，数值 n 就写成 n 个 1。x=3 写成 111、y=4 写成 1111，和就是 7 个 1。</li><li>之所以选一元做加法：加法退化成「数 1 的个数」，机器只要改写与移动，不必处理进位与字长。</li><li>初始纸带形如 <code>0 1 1 1 0 1 1 1 1 0</code>：首尾两个 0 是左右边界，中间那个 0 是 x 段与 y 段的分隔符。</li><li>同一个 0 的含义由当前状态决定：q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束、右边界在此」。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：五条指令把每一步定死，状态兼作程序计数器与进位标志。</p><ul class="subs"><li>前三条：<code>&lt;q1,1&gt;→&lt;q1,1,R&gt;</code>（读 1 前移）、<code>&lt;q1,0&gt;→&lt;q2,1,R&gt;</code>（读到分隔 0 则交棒）、<code>&lt;q2,1&gt;→&lt;q2,1,R&gt;</code>（继续扫 y 段）。</li><li>后两条：<code>&lt;q2,0&gt;→&lt;q3,0,L&gt;</code>（y 段结束，右退一位准备擦除）、<code>&lt;q3,1&gt;→&lt;q4,0,R&gt;</code>（擦除完成，停机）。</li><li>分工：q1 扫 x 段、q2 扫 y 段、q3 回退擦除、q4 停机；符号集只有 {0,1}，无法另设进位符，只能把进位编进状态。</li><li>关键一步与终态：q1 读到分隔 0 时把它改写成 1 并右移交 q2——这一改写补出 x+y 中的第一个 1，是「加法」真正发生的地方；q3 再把 y 段最右一位擦成 0、右移、停机，纸带成为 7 个连续的 1。</li></ul></li></ul>
+
+
+<p class="warn">⚠ 注意：同一个 0 的含义由当前状态决定——q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束」，机器不能只看符号。</p>
+<div class="fig-row">
+<figure><img src="images/05/15-alt.jpg" alt="图灵机的五个组成部分" loading="lazy"><figcaption>图：五个部件的课件原文——有限符号、无限长纸带、读写头、状态寄存器与控制规则（课件 P15）</figcaption></figure>
+<figure><img src="images/05/17-alt.jpg" alt="指令格式与一次具体改写" loading="lazy"><figcaption>图：指令格式 <code>\langle q,s\rangle \to \langle q^{*},s^{*},L/R/S\rangle</code> 与一次具体改写示例（课件 P17）</figcaption></figure>
+</div>
+<div class="fig-row">
 <figure><img src="images/05/26-alt.jpg" alt="五条指令集与首步配置" loading="lazy"><figcaption>图：五条指令集与初始纸带 0 1 1 1 0 1 1 1 1 0（课件 P26）</figcaption></figure>
 <figure><img src="images/05/34-alt.jpg" alt="终态纸带上的 7 个连续的 1" loading="lazy"><figcaption>图：终态纸带上的 7 个连续的 1（课件 P34）</figcaption></figure>
-<p class="warn">⚠ 注意：同一个 0 的含义由当前状态决定——q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束」，机器不能只看符号。</p>
+</div>
 <h2 id="c05-sec-易错速查">易错速查</h2>
 <ul><li>状态记进度，数据写在纸带上</li><li>指令里的 S 是原地不动，停机靠进入 qh</li><li>单步次序是读→改写→移动→换状态，改写落在移动前那格</li><li>读写头只看当前格，不能扫视整条纸带</li><li>同一个 0 的含义由当前状态决定</li><li>一元加法数的是 1 的个数，不是按位相加</li><li>扩展模型只改步数，不改可计算范围</li></ul>
 </section>
@@ -292,36 +303,46 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：实现方式有三档——单周期、多周期、流水线，差别在一条指令要占几个时钟周期。</p><ul class="subs"><li>单周期：一条指令占一个时钟周期，简单但慢——周期由最慢的指令定，一条执行完才取下一条，五步中四步硬件闲置（图中标 waste）。</li><li>多周期：一条指令跨多个周期、周期数可变，周期只需覆盖最慢一步，频率更高、功能单元可复用；代价是要加内部状态寄存器与更复杂的控制。</li><li>流水线：在多周期基础上，利用各阶段电路可并行执行的特点，让五个阶段在时间上重叠；无气泡时速度是原来的 5 倍。</li><li>上限与代价：继续加深流水会抬高分支误判代价与功耗，现代 CPU 不再一味堆长流水。</li><li>多作业流水排程：各阶段可重叠时，最短总时间 = 各阶段时间之和 + (作业数−1) × 最慢阶段时间。例：3 个作业各经过输入 2 ms、计算 3 ms、输出 4 ms，总时间 = (2+3+4)+(3−1)×4 = 17 ms（2024 正考真题）。</li></ul></li></ul>
 
 
-<figure><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
+
 <p class="warn">⚠ 注意：加速比 ≠ 恒为 5，5 倍是无气泡重叠的上限；级数更多 ≠ 性能更好。</p>
 <blockquote class="formula"><span class="fl">公式</span>\(T_{\text{CPU}}=\text{指令数}\times CPI\times T_{\text{clk}}=\frac{\text{指令数}\times CPI}{f}\) —— 课件 P42、P108 原文</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(f=\frac{1}{T_{\text{clk}}}\) —— 500 ps ↔ 2 GHz，250 ps ↔ 4 GHz（课件 P41）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(T_{\text{新}}=\frac{T_{\text{CPU}}}{k}+T_{\text{I/O}}\) —— 仅 CPU 提速 k 倍；2024 补考：150 s 中 CPU 120 s、I/O 30 s，CPU 提速 50% → 120/1.5+30=110 s</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(S\leq k=5\) —— 五级重叠的上限（课件 P51）</blockquote>
+<figure class="fig-small"><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
 <h2 id="c06-sec-04-CPU-与-GPU">04 CPU 与 GPU</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CPU 与 GPU 的分工由结构决定——一个靠控制与缓存，一个靠并行运算单元。</p><ul class="subs"><li>CPU：核心少但单核强，控制单元与 Cache 占比大，擅长分支多、串行性强的通用计算。</li><li>GPU：控制单元很小，绝大部分面积是密集排列的 ALU 阵列，擅长图形与大规模并行计算，单核弱但吞吐高。</li><li>现代芯片把两者集成在同一颗 SoC 上（GPU、NPU、基带、ISP 等模块并存），按任务性质分配给不同单元。</li></ul></li></ul>
 
 <h2 id="c06-sec-05-存储结构">05 存储结构</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：存储层次自寄存器到辅存共四层，逐层更快、更小、更贵。</p><ul class="subs"><li>四层：寄存器、高速缓存（L1/L2/L3）、主存、辅存。</li><li>规律：每层较下一层速度更高、延迟更低、容量更小；存储系统 = 存储设备 + 控制部件 + 调度算法（硬件与软件配合）。</li></ul></li></ul>
-<figure><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：SRAM、DRAM、磁盘在速度与成本上差着数量级。</p><ul class="subs"><li>SRAM：通电即可保持数据，0.5–2.5 ns，用作 Cache。</li><li>DRAM：数据需周期性刷新，50–70 ns，用作主存。</li><li>磁盘：非易失，5–20 ms，容量最大成本最低；闪存比磁盘快 100～1000 倍。</li><li><b>L1 Cache 分离 ≠ 主存分离</b>：现代 CPU 常把 L1 Cache 分成指令缓存与数据缓存，但主存仍统一编址，指令和数据放在同一个主存里，并不需要配两个独立主存。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：理想存储器只是速度与容量的合成上限，现实中并不存在。</p><ul class="subs"><li>层次结构让速度、容量、成本各占一层，逼近这一理想器件。</li></ul></li></ul>
 <p class="warn">⚠ 注意：Cache ≠ 内存——前者 SRAM、纳秒级、KB～MB；后者 DRAM、几十纳秒、GB 级。</p>
+<figure class="fig-small"><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
 <h2 id="c06-sec-06-操作系统-进程-调度-同步与死锁">06 操作系统：进程、调度、同步与死锁</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：操作系统是最靠近硬件的系统软件，管理资源并提供接口。</p><ul class="subs"><li>四条职责：有效管理软硬件资源、合理组织工作流程、控制程序执行、提供多种服务功能及界面。</li><li>五大模块：处理器管理、存储管理、设备管理、文件管理、用户接口。</li><li>系统软件 vs 应用软件：操作系统、编译程序、数据库管理系统属于系统软件；电子表格、浏览器、游戏等属于应用软件；CPU、内存、硬盘是硬件，不是软件。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：进程是程序的一次动态执行，线程是执行流的最小单元。</p><ul class="subs"><li>进程：程序在操作系统上的一次运行过程，是系统进行资源分配和调度的一个可并发执行的独立单位；三个特性为动态性、并发性、独立性（课件 P78、P79）。</li><li>进程与程序的关系：进程是程序的一次动态执行，程序是进程运行的静态描述；程序长期存在，进程只是一次执行；一个程序可对应多个进程，如编辑器开两个文件（课件 P79）。</li><li>并发 vs 并行：并发是多个任务在同一段时间内交替推进（单核也能做到，宏观上同时、微观上轮流）；并行是多个任务在同一时刻真正同时执行（需要多核）。课件说「一段时间内一个 CPU 核只能执行一个进程」，正是并发的基础（课件 P77、P79）。</li><li>线程：单一顺序控制流程，是处理器调度和分派的基本单位，共享所属进程的地址空间。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：进程三态刻画生命周期——一个进程从创建、运行到消亡，至少经历运行、就绪、阻塞三种状态。</p><ul class="subs"><li>运行态（running）：占有处理器正在运行。</li><li>就绪态（ready）：具备运行条件，等待系统分配处理器以便运行。</li><li>阻塞态（blocked，又称等待态）：不具备运行条件，正在等待某个事件的发生。</li><li>四类转换：运行→阻塞（等外设或人工干预）、阻塞→就绪（资源到位）、运行→就绪（时间片到或更高优先级抢占）、就绪→运行（调度程序选一个就绪进程运行）。</li><li>判据：阻塞与就绪的分界是「是否具备运行条件」——不具备才叫阻塞；就绪与运行的分界是「是否占有处理器」。</li><li>顺着走一遍：进程发出磁盘读请求 → 运行态转阻塞态；磁盘读完、数据到位 → 阻塞态转就绪态（此时不一定立刻运行，因为 CPU 可能正在跑别的进程）；调度程序选中它 → 就绪态转运行态。</li></ul></li></ul>
-<figure><img src="images/06/84-alt.jpg" alt="进程的三种状态与转换" loading="lazy"><figcaption>图：进程三态——运行、就绪、阻塞三者的相互转换（课件 P84）</figcaption></figure>
-<figure><img src="images/06/85-alt.jpg" alt="状态转换的触发事件" loading="lazy"><figcaption>图：四类转换的触发事件——I/O 请求、I/O 完成、时间片完、进程调度（课件 P85）</figcaption></figure>
+
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：调度策略按选择函数与决策模式区分，RR 用时间片轮转处理进程。</p><ul class="subs"><li>调度方式分不可剥夺式与可剥夺式（抢占），准则分面向用户与面向系统。</li><li>选择函数：FCFS Max(w)、RR C、SPN Min(s)、SRT Min(s-e)、HRRN Max(R)；FCFS 对 IO 进程不利、SPN 与 SRT 对长进程不利可能饿死，RR 与 HRRN 无饿死。</li><li>RR 规则：轮流运行一个时间片，时间片用完未完成则放弃处理机重排队尾；新进程从队尾入队，t−1 时间片未完成的进程最后入队。</li><li>课件例子（P88）：五个进程 A–E 的到达时刻为 0、2、4、6、8，服务时间为 3、6、4、5、2；按 FIFO 队列轮转后，甘特图铺满 0–20 时刻，每个时刻都能看出当前在跑谁、队列里排着谁。</li></ul></li></ul>
 
 
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：调度效果用三个时间量衡量：周转、带权周转、等待。</p><ul class="subs"><li>周转时间 = 完成时间 − 到达时间；等待时间 = 周转时间 − 服务时间。</li><li>带权周转 = 周转 ÷ 服务时间，越接近 1 越好，用来比较长短作业混合时的公平性。</li><li>例：非抢占 SPF，P1(0,3)、P2(1,1)、P3(2,2) 依次 P1→P2→P3 执行，P2 完成于 4、周转 = 4−1 = 3。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：同步与互斥是两个不同的问题——同步管「次序」，互斥管「独占」。</p><ul class="subs"><li>同步：多个进程协作完成同一任务，需要某些动作按约定先后发生。</li><li>互斥：多个进程竞争同一份只能被一个进程使用的有限资源；访问该资源的程序段称临界段，该资源称临界资源。</li><li>count 例（P91）：count 初值 0，P1、P2 各自执行「读—加一—写回」，结果 count 只增加 1——两个进程都读到旧值 0，各自加一后写回 1。count 就是临界资源，两段访问代码就是临界段。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：互斥靠「锁变量 + 原子操作」实现——一把锁加两道保证。</p><ul class="subs"><li>靠变量表示状态：锁只有打开、关闭两态，用一个布尔变量 x 即可（C 里可定义为 char 或 int）；约定 x=0 为打开、x=1 为关闭。</li><li>加锁与解锁：LOCK(x) 先测 x 是否为 0——是则置 x=1 并进入临界段，不是则原地循环等待；UNLOCK(x) 把 x 置回 0。</li><li>为什么必须原子：关闭操作其实包含「测试」与「关闭」两个动作，中间可能被中断——两个进程同时测到 x=0，就会双双进入临界段，锁形同虚设。</li><li>解法：原子操作——用专用锁操作指令或交换指令，把测试与关闭合成不可中断的一步。</li></ul></li></ul>
-<figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>
+
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">8</span>：死锁是多个进程互相等待、无外力就都无法推进的僵局，四个必要条件同时成立才可能发生。</p><ul class="subs"><li>定义：两个或以上的进程在执行过程中，因竞争资源或彼此通信造成阻塞，若无外力作用，它们都将无法推进。</li><li>条件①资源互斥：每个资源同时只能被一个进程使用。</li><li>条件②占有并请求：已经得到资源的进程还能继续请求新的资源。</li><li>条件③资源不可剥夺：已被分配的资源只能由当前占有者主动释放。</li><li>条件④环路等待：死锁发生时系统中存在一条环路，环路上的每个进程都在等待下一个进程所占有的资源。</li><li>判据：四条同时成立只是「必要条件」，还要等待关系真正成环才构成死锁——破坏其中任意一条即可预防。</li><li>处理三条路径：不允许死锁发生分静态策略（预防）与动态策略（避免）；允许死锁发生则做死锁的检测与解除。</li><li>预防技巧：让所有进程按同一顺序申请锁（如按资源编号从小到大），破坏「环路等待」；简单但可能降低并发度。</li><li>注意：为破死锁而先释放已持有的锁、再申请另一把，虽能避免互相等待，却会把操作拆成中间状态——别的进程或汇总查询可能看到不一致的中间值；没有死锁不等于满足一致性。</li></ul></li></ul>
-<figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
+
 <p class="warn">⚠ 注意：互斥 ≠ 死锁，互斥时进程仍能推进；死锁四条件 ≠ 死锁成因，还需等待关系真正成环。</p>
+<div class="fig-row">
+<figure><img src="images/06/84-alt.jpg" alt="进程的三种状态与转换" loading="lazy"><figcaption>图：进程三态——运行、就绪、阻塞三者的相互转换（课件 P84）</figcaption></figure>
+<figure><img src="images/06/85-alt.jpg" alt="状态转换的触发事件" loading="lazy"><figcaption>图：四类转换的触发事件——I/O 请求、I/O 完成、时间片完、进程调度（课件 P85）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>
+<figure><img src="images/06/99-alt.jpg" alt="死锁的处理分支" loading="lazy"><figcaption>图：死锁的处理分支——预防、避免与检测解除（课件 P99）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/deadlock-lab/index.html">点击打开死锁实验室</a></figcaption></figure>
+</div>
 <h2 id="c06-sec-易错速查">易错速查</h2>
 <ul><li>五部件说整机，CPU 只含控制器、运算器、寄存器</li><li>哈佛结构只分离指令与数据，不是冯氏的升级版</li><li>机器语言是 0/1 码，汇编须经汇编程序转换</li><li>课件里的 MIPS 是 RISC 指令集，不是性能指标</li><li>单周期等一条指令走完五步，其余四步硬件闲置</li><li>流水线加速上限是级数 5，遇误判要打折；多作业排程总时间 = 各阶段时间之和 + (n−1)×最慢阶段</li><li>CPU 局部加速只缩短 CPU 时间，I/O 时间不变，总时间要分段算完再相加</li><li>Cache 是 SRAM、内存是 DRAM，前者纳秒级且只有 KB～MB</li><li>同一个符号的含义可由状态决定（进程三态、临界区判定）</li></ul>
 </section>
@@ -341,7 +362,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：测试是为了发现错误而执行程序的过程，价值在暴露缺陷，不在证明无缺陷。</p><ul class="subs"><li>名言：测试不能表明软件中不存在错误，只能说明存在错误。</li><li>过程四步：单元测试 → 集成测试 → 确认测试 → 系统测试 → 可交付软件，顺序不可颠倒。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：白盒与黑盒的分界只有一条——用不用得上程序内部结构。</p><ul class="subs"><li>白盒（结构测试）：能看内部结构，按代码路径与状态模型设计用例，验证「走的路对不对」。</li><li>黑盒（功能测试）：把程序当打不开的盒子，只从接口验「输入进去、输出对不对」，判据是需求规格。</li><li>选择：要证明路径覆盖用白盒，要证明功能符合需求用黑盒，二者互补而非互斥。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：白盒的代表方法是基于状态图的测试，门锁就是标准例子。</p><ul class="subs"><li>做法：定义一组抽象状态，比较实际状态与预期状态，据此设计用例。</li><li>门锁四状态：锁门（次数 0）、待输入密钥（次数＜上限）、开门（次数 0）、异常（次数达上限）。</li><li>转换条件：正确密钥→开门；错误密钥→待输入密钥并自循环；错误次数达上限→异常。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：黑盒的两条用例设计方法：等价类划分与边界值划分。</p><ul class="subs"><li>等价类划分：把输入空间划成等价类，同一类里任取一个值，程序表现应当相同。</li><li>边界值划分：从每个类的边缘与异常值取——0、最大/最小值、空集、空串、null；本例候选 200、202、204、206。</li><li>常考形态：给一个输入区间（如年龄 18–60），要求列出等价类与边界值用例。</li></ul></li></ul>
-<figure><img src="images/07/45-alt.jpg" alt="等价类划分与边界值划分" loading="lazy"><figcaption>图：输入区间划成等价类 1/2，边界值候选取 200、202、204、206（课件 P45）</figcaption></figure>
+<figure class="fig-small"><img src="images/07/45-alt.jpg" alt="等价类划分与边界值划分" loading="lazy"><figcaption>图：输入区间划成等价类 1/2，边界值候选取 200、202、204、206（课件 P45）</figcaption></figure>
 <h2 id="c07-sec-易错速查">易错速查</h2>
 <ul><li>危机源于生产方式落后于需求规模，不是算力不足。</li><li>软件不磨损，但会因变更而失效。</li><li>客户需求说明 ≠ 软件需求，后者必须可验证。</li><li>白盒看内部结构，黑盒只看接口，判据是「用不用得上内部信息」。</li><li>等价类取代表值，边界值取交界与异常值。</li></ul>
 </section>
@@ -360,10 +381,12 @@
 
 <h2 id="c08-sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：分组交换把数据切成组，沿路径逐跳转发，适合突发流量，不保证顺序与可靠。</p><ul class="subs"><li>主机把数据切成分组发出，网络从一台路由器转发到下一台，沿路径链路逐跳抵达。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：三种交换方式拿「寄自行车」一比就清楚：电路交换先铺专线，报文交换整车托运，分组交换拆件分装。</p><ul class="subs"><li>电路交换：先建立连接、再传送、最后释放，全程独占一条链路，类比先铺一条专用铁路。</li><li>报文交换：整个报文在每一站存储转发，不拆开，类比整车托运。</li><li>分组交换：报文切成小分组，各自独立选路、存储转发，到达可能乱序，类比拆成零件分批寄、到站再按编号组装。</li><li>取舍：分组交换付出首部开销与乱序代价，换来高链路利用率与抗毁性，是互联网采用的方案。</li></ul></li></ul>
-<figure><img src="images/08/19-alt.jpg" alt="寄自行车的类比：拆开分装、分批发运" loading="lazy"><figcaption>图：三种交换方式对照——电路交换（连接建立 → 数据传送 → 连接释放，独占链路）、报文交换（整个报文逐站存储转发）、分组交换（报文切成多个 P 独立选路转发）；底部用「把自行车从上海寄到北京」作类比（课件 P19）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：路由与转发是两件事——路由全局算一次、生成一张表，转发每台路由器、每个分组各查一次表。</p><ul class="subs"><li>路由：路由协议与算法（Dijkstra）算出路径、生成路由表，供所有分组共用；课件配 routing-lab 实验平台。</li><li>转发：读分组头里的目的地址，查本地路由表定出输出接口，逐包执行。</li><li>表项只给「下一步」：写成输出链路（P21，如 0100 走链路 3）或下一跳路由器（P22，如 D→R3、F→R5）都行，本质一样。</li><li>所以 C→R2→R3→R4→D 是四台各查一次表拼出来的：R2 收到发往 D 的分组交给 R3，R3 再交给 R4，R4 直连 D 才交付。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：端到端时延由处理、排队、传输、传播四部分组成，考题通常只算其中一两项。</p><ul class="subs"><li>处理＝路由器查表与校验，排队＝缓冲突发，传输＝分组长度÷链路带宽。</li><li>传播＝距离÷传播速率：光纤、铜缆里约 2×10^8 m/s（约为真空光速的 2/3），只有无线电才近似 3×10^8 m/s。</li><li>只给处理时延时：经过 k 台路由器，总时延 ≈ k × 每台处理时延（传播忽略），如 3 台 × 10 ms＝30 ms。</li><li>算传输时延先统一单位：MB→B→bit（×8），Mbit/s→bit/s；题干若明示「1 MB=10^6 B」就按题干，否则课件存储口径按 1 MB=2^20 B（存储 K/M/G 为 2^10 进制，传输为 10^3 进制，课件 P17）。</li></ul></li></ul>
-<figure><img src="images/08/22-alt.jpg" alt="路由器拓扑与下一跳路由表" loading="lazy"><figcaption>图：R1–R5 拓扑与 R2 的路由表——三个条目 D→R3、E→R3、F→R5，所以去 D 和 E 都先交给 R3、去 F 交给 R5；绿色分组正从主机 C 进入 R2，棕箭头表示按分组头里的目的地址查表、再送往下一跳（课件 P22）</figcaption></figure>
 
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：路由与转发是两件事——路由全局算一次、生成一张表，转发每台路由器、每个分组各查一次表。</p><ul class="subs"><li>路由：路由协议与算法（Dijkstra）算出路径、生成路由表，供所有分组共用；课件配 routing-lab 实验平台。</li><li>转发：读分组头里的目的地址，查本地路由表定出输出接口，逐包执行。</li><li>表项只给「下一步」：写成输出链路（P21，如 0100 走链路 3）或下一跳路由器（P22，如 D→R3、F→R5）都行，本质一样。</li><li>所以 C→R2→R3→R4→D 是四台各查一次表拼出来的：R2 收到发往 D 的分组交给 R3，R3 再交给 R4，R4 直连 D 才交付。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：端到端时延由处理、排队、传输、传播四部分组成，考题通常只算其中一两项。</p><ul class="subs"><li>处理＝路由器查表与校验，排队＝缓冲突发，传输＝分组长度÷链路带宽。</li><li>传播＝距离÷传播速率：光纤、铜缆里约 2×10^8 m/s（约为真空光速的 2/3），只有无线电才近似 3×10^8 m/s。</li><li>只给处理时延时：经过 k 台路由器，总时延 ≈ k × 每台处理时延（传播忽略），如 3 台 × 10 ms＝30 ms。</li><li>算传输时延先统一单位：MB→B→bit（×8），Mbit/s→bit/s；题干若明示「1 MB=10^6 B」就按题干，否则课件存储口径按 1 MB=2^20 B（存储 K/M/G 为 2^10 进制，传输为 10^3 进制，课件 P17）。</li></ul></li></ul>
+<div class="fig-row">
+<figure><img src="images/08/19-alt.jpg" alt="寄自行车的类比：拆开分装、分批发运" loading="lazy"><figcaption>图：三种交换方式对照——电路交换（连接建立 → 数据传送 → 连接释放，独占链路）、报文交换（整个报文逐站存储转发）、分组交换（报文切成多个 P 独立选路转发）；底部用「把自行车从上海寄到北京」作类比（课件 P19）</figcaption></figure>
+<figure><img src="images/08/22-alt.jpg" alt="路由器拓扑与下一跳路由表" loading="lazy"><figcaption>图：R1–R5 拓扑与 R2 的路由表——三个条目 D→R3、E→R3、F→R5，所以去 D 和 E 都先交给 R3、去 F 交给 R5；绿色分组正从主机 C 进入 R2，棕箭头表示按分组头里的目的地址查表、再送往下一跳（课件 P22）</figcaption></figure>
+</div>
 <h2 id="c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：网络协议是为数据交换建立的规则、标准或约定，由语法、语义、时序三要素构成，双方须共同遵守、互相理解。</p><ul class="subs"><li>语法管数据的格式（如何讲），语义管要完成的功能，时序管各种操作的顺序。</li><li>设计目的五项：可靠性、资源分配、拥塞问题、自适应性、安全问题。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：分层是为降低设计复杂性；同层实体称对等实体，层与协议的集合称协议栈。</p><ul class="subs"><li>相邻层之间的接口，定义下层向上层提供哪些原语操作与服务。</li><li>层次栈每层都在下一层基础上建立，故障定位与协议演进都更容易。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：OSI 七层是理想模型，TCP/IP 四层是现实协议栈，合层只在两处。</p><ul class="subs"><li>OSI 七层：物理传 0/1、链路装帧、网络选路、传输保正确并屏蔽硬件，会话、表示、应用管上层服务。</li><li>TCP/IP 四层：网络接口层、互联网层（IPv4/IPv6）、传输层（TCP/UDP）、应用层。</li><li>对照：应用层并 OSI 表示层与会话层，网络接口层并链路层与物理层。</li><li>服务关系：直接为会话层提供服务的是<b>传输层</b>；自下而上第一个提供端到端服务的层次也是<b>传输层</b>（网络层主机到主机，链路层/物理层点到点）。</li></ul></li></ul>
 
@@ -408,18 +431,23 @@
 <blockquote class="formula"><span class="fl">公式</span>\(N=pq,\quad \varphi(N)=(p-1)(q-1)\)（课件 P74）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(\gcd(E,\varphi(N))=1,\quad E\times D\equiv 1 \pmod{\varphi(N)}\)（课件 P74）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(M^{E\times D}\equiv M \pmod N\) —— 加解密成立的前提（课件 P74）</blockquote>
-<figure><img src="images/09/74-alt.jpg" alt="RSA 生成密钥对" loading="lazy"><figcaption>图：左侧四步流程（选 p、q → 算 N 与 φ(N) → 选 E 与 φ(N) 互质 → 求 D 为 E 的模逆），右侧为对应的五条公式链（课件 P74）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：加密用公钥、解密用私钥，公钥可以公开分发。</p><ul class="subs"><li>Bob 生成模数 N、公钥指数 E 与私钥指数 D，把 (E, N) 作为公钥发出；Alice 用 E 加密发出密文，Bob 用自己的 D 还原明文。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(c=m^{E}\bmod N,\quad m=c^{D}\bmod N\)（课件 P76、P78）</blockquote>
-<figure><img src="images/09/76-alt.jpg" alt="RSA 加解密通信流程" loading="lazy"><figcaption>图：Bob 生成模数 N 与公钥指数 E、私钥指数 D，把 (E, N) 作为公钥发出；Alice 发密文 = 明文^E mod N，Bob 用明文 = 密文^D mod N（课件 P76）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/rsa-lab/index.html">点击打开 RSA 实验室</a></figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：小实例手算一遍就懂：p=3、q=11 → 模数 N=33、φ=20，取公钥指数 E=7、私钥指数 D=3。</p><ul class="subs"><li>m=4 加密：4^7=16384，mod 33 得 16；解密：16^3=4096，mod 33 回到 4。</li><li>再看一组：p=47、q=71 → N=3337、φ=3220，取公钥 E=79、私钥 D=1019；m=688 加密得 1570，解密回 688。</li><li>公钥 E 与私钥 D 只是互为模 φ(N) 的逆元，谁当公钥都行：P77 取 E=3、D=7，P78 实例取 E=7、D=3，3×7=21≡1 (mod 20)，两页是同一对。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：模数 N 取 2048、3072、4096 位二进制；已知 N 求 p、q 就是破解 RSA，目前无多项式算法。</p></li></ul>
-<figure><img src="images/09/77-alt.jpg" alt="RSA 造钥匙五步与破解难度" loading="lazy"><figcaption>图：p=3、q=11 走一遍造钥匙五步——两质数、相乘得 N=33、欧拉函数 T=20（即 φ(N)）、选公钥 E=3（质数、1&lt;E&lt;T、不是 T 的因子）、算私钥 D=7（D×E mod T=1）；底部标注现代 N 为 2048/3072/4096 位，破解即已知 N 求 p 和 q（课件 P77）</figcaption></figure>
+<div class="fig-row">
+<figure><img src="images/09/74-alt.jpg" alt="RSA 生成密钥对" loading="lazy"><figcaption>图：左侧四步流程（选 p、q → 算 N 与 φ(N) → 选 E 与 φ(N) 互质 → 求 D 为 E 的模逆），右侧为对应的五条公式链（课件 P74）</figcaption></figure>
+<figure><img src="images/09/76-alt.jpg" alt="RSA 加解密通信流程" loading="lazy"><figcaption>图：Bob 生成模数 N 与公钥指数 E、私钥指数 D，把 (E, N) 作为公钥发出；Alice 发密文 = 明文^E mod N，Bob 用明文 = 密文^D mod N（课件 P76）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/rsa-lab/index.html">点击打开 RSA 实验室</a></figcaption></figure>
+</div>
+<figure class="fig-small"><img src="images/09/77-alt.jpg" alt="RSA 造钥匙五步与破解难度" loading="lazy"><figcaption>图：p=3、q=11 走一遍造钥匙五步——两质数、相乘得 N=33、欧拉函数 T=20（即 φ(N)）、选公钥 E=3（质数、1&lt;E&lt;T、不是 T 的因子）、算私钥 D=7（D×E mod T=1）；底部标注现代 N 为 2048/3072/4096 位，破解即已知 N 求 p 和 q（课件 P77）</figcaption></figure>
 <h2 id="c09-sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：公钥体制的正面用法是用接收者的公钥加密——谁都能加密，只有收件人私钥能解。</p><ul class="subs"><li>常用公钥算法：RSA、椭圆曲线算法（如国密 SM2）；公钥可在公开信道分发，正好解掉对称的密钥分发难题。</li><li>代价是慢：实际方案用公钥协商会话密钥，数据仍交回对称密钥加密。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：散列函数把任意长度消息压成定长摘要，两条性质是单向与抗碰撞。</p><ul class="subs"><li>单向：由摘要难以反推原文，故不能替代加密；抗碰撞：难以找到摘要相同的两条消息。</li><li>王小云以模差分比特分析法破解 MD5、SHA-1 的强碰撞性，两者逐步淘汰。</li><li>散列把任意长消息压成定长摘要，数字签名只需对摘要签名，因此能<b>缩短签名长度</b>并减少计算量。</li><li>确定性：同一个输入每次得到相同摘要，所以「摘要不同 ⇒ 内容一定不同」；但「摘要相同」不能说明内容相同（可能发生碰撞）。</li><li>即使 MD5 已因碰撞不适合安全用途，它作为散列函数仍是确定性的：MD5 不同 ⇒ 内容一定不同；MD5 相同 ⇏ 内容相同（可能碰撞）。</li><li>SHA-256 是 SHA 家族的常用散列算法，输出 256 位摘要；MD5、SHA-1 已因碰撞被淘汰。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：三重方案＝散列 + 私钥签名 + 公钥加密，一次给出完整性、真实性、不可否认与保密性。</p><ul class="subs"><li>发送方三步：① 对明文算散列 H(m) 得定长摘要；② 用自己的私钥加密摘要，得到签名；③ 把「明文 + 签名」用接收者公钥加密，再发出。</li><li>接收方反向三步：① 用自己的私钥解密，拿回明文与签名；② 用发送者公钥解开签名，还原摘要；③ 对收到的明文重算散列，与摘要比对，一致才收。</li><li>谁用哪把钥匙：加密用收件人公钥（只有收件人解得开），签名用发件人私钥（只有发件人签得出），两把钥匙方向相反，不能混。</li><li>各管一项：散列保完整性、私钥签名保真实性与不可否认、公钥加密保保密性；单纯加密给不出不可否认性，因对称密钥双方都有。</li><li><b>签名 ≠ 加密</b>：给消息附数字签名只是用私钥签摘要，消息本身仍是明文；即使不加密也能验证来源与完整性，但<b>不能保证保密性</b>——要保密必须另外加密。</li></ul></li></ul>
-<figure><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：欺骗攻击分侦听与重放两步，靠时间戳堵死伪造的密文。</p><ul class="subs"><li>攻击者用小赵公钥加密篡改信息替换真密文；真信息带时间戳 T1 并由小李私钥签名，与实际时间 T2 对不上，造不出。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：公钥加密 ≠ 数字签名——前者收件人公钥加密、私钥解密求保密，后者发送人私钥签名、任何人公钥验证。</p>
+<figure class="fig-small"><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
 <h2 id="c09-sec-易错速查">易错速查</h2>
 <ul><li>窃听↔保密性，修改↔完整性，中断↔可用性，伪造↔认证与不可否认性。</li><li>伪造落在 CIA 之外——破坏的是来源真实性，不是数据本身。</li><li>对称快但密钥难分发，公钥慢但免分发；k 人互通对称需 k(k−1)/2 把。</li><li>公钥加密求保密，私钥签名求不可否认，两者方向相反。</li><li>散列不可逆不等于无碰撞，MD5、SHA-1 已被淘汰；摘要定长可缩短数字签名。</li><li>病毒必须寄生宿主并能自我复制，不等于恶意代码全体。</li></ul>
 </section>
@@ -435,11 +463,9 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：数据、数据库、DBMS 是三个不同层次的概念。</p><ul class="subs"><li>数据：描述事物的符号记录，文本、图形、图像、音频、视频都算；数据与语义不可分，同一个数字在不同语境含义不同。</li><li>数据库：长期储存在计算机内、有组织、可共享的大量数据集合；既是保管数据的「仓库」，也是组织、维护、控制、利用数据的方法，Excel 缺后一层，不算完整数据库。</li><li>DBMS：位于用户与操作系统之间、用于建立/使用/维护数据库的系统软件，如 SQL Server、Oracle、MySQL——它们是 DBMS，不是数据库本身。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：关系模型把一张二维表当作一个关系：行是记录，列是属性。</p><ul class="subs"><li>关系 = 表，属性 = 列（也叫字段、数据项），记录 = 行（元组）；属性数就是列数，元组数就是行数。</li><li>关系是无序元组集合，同样的数据可以有不同行列排列，实体集合不变；N 维关系就是 N 列的表。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：主键唯一标识一行，且唯一、非空；外键指向另一张表的字段，用来保持数据一致。</p><ul class="subs"><li>姓名加年龄分不清同名同岁的人，所以给 Student 加学号 Sid 作主键。</li><li>选课表 Enrolled 的 Sid、Cid 单列都会重复，不能唯一标识一行，课件给它补一列 Eid 作主键。</li><li>外键可以重复（同一学生选多门课），它是长期约束，不是本次查询的连接条件。</li></ul></li></ul>
-<figure><img src="images/10/17-alt.jpg" alt="主键、外键与三表结构" loading="lazy"><figcaption>图：Enrolled 加 Eid 作主键，Sid/Cid 分别外键指向 Student 与 Course（课件 P17）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：单表把事实重复存储，会带来更新、插入、删除三类异常，解法是按实体拆表。</p><ul class="subs"><li>单表五列（学号、姓名、课程、学分、成绩）里，同一门课的学分在每个学生行重复，改一处漏一处，就是更新异常。</li><li>新生还没选课也得先填课程和成绩才能存进去（插入异常）；删掉唯一一条选课记录，会把只属于该行的学生信息一起丢掉（删除异常）。</li><li>拆成学生、课程、选课三张表，多对多关系另设连接表，一份事实只记一次。</li></ul></li></ul>
-
-
-
+<figure class="fig-small"><img src="images/10/17-alt.jpg" alt="主键、外键与三表结构" loading="lazy"><figcaption>图：Enrolled 加 Eid 作主键，Sid/Cid 分别外键指向 Student 与 Course（课件 P17）</figcaption></figure>
 <h2 id="c10-sec-02-SQL-基本操作">02 SQL 基本操作</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：SQL 是操作关系数据库的标准语言（结构化查询语言），查询写法与关系代数六算子一一对应。</p><ul class="subs"><li>σ 选择→WHERE（取行），π 投影→SELECT（取列），× 笛卡尔积→CROSS JOIN，⋈ 连接→JOIN / NATURAL JOIN。</li><li>并、交、差→UNION、INTERSECT、EXCEPT（部分方言写 MINUS）；结果仍是关系，可继续参与运算。</li></ul></li></ul>
 
@@ -450,14 +476,17 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：并、交、差按集合算，要求两边列数与类型一致，结果自动去重。</p><ul class="subs"><li>并 UNION 合并两边元组；交 INTERSECT 只留公共；差 EXCEPT 取「在左不在右」。</li><li>差有方向：C1−C2 与 C2−C1 结果不同，写的时候先写谁很关键。</li></ul></li></ul>
 <h2 id="c10-sec-03-查询优化-调关系代数图的顺序">03 查询优化：调关系代数图的顺序</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：一条 SQL 可以先画成关系代数图：扫描 → 笛卡尔积 → 选择 → 投影，自下而上逐层算。</p><ul class="subs"><li>图里每一层对应一个算子，越往上结果越小；优化就是调这个图的顺序，不是改写查询的答案。</li></ul></li></ul>
-<figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
-<figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
+
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：三条等价律保证「换顺序不换结果」，是下推的依据。</p></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\((E_5\times E_6)\times E_7=E_5\times(E_6\times E_7)\) —— 笛卡尔积结合律，先乘哪两张可以换（课件 P33）。</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(\sigma_{F_5\wedge F_6}(E)=\sigma_{F_5}(\sigma_{F_6}(E))\) —— 选择串联律，一个合取条件可拆成多次选择（课件 P33）。</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(\sigma_{F_5\wedge F_6}(E_5\times E_6)=\sigma_{F_5}(E_5)\times\sigma_{F_6}(E_6)\) —— 选择与笛卡尔积交换律，条件只涉及单表时可先选后乘（课件 P33）。</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：把选择尽量下推到扫描之后，中间结果会小几个数量级。</p><ul class="subs"><li>三张表 1 万 / 100 / 10 万条、过滤比例 10% / 1% / 20%：直接相乘是 1000 亿条，下推后只剩 0.2 亿条。</li><li>优化只省时间、不改结果；投影也尽量早做，少带无用的列。</li></ul></li></ul>
-
+<div class="fig-row">
+<figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
+<figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
+</div>
 <h2 id="c10-sec-易错速查">易错速查</h2>
 <ul><li>主键唯一且非空；DBMS 自动主键默认隐藏，最好自己显式定义。</li><li>外键是长期约束，不等于本次查询的连接条件。</li><li>一对多、多对多靠外键与连接表，不是靠把数据堆在一张表里。</li><li>不写连接条件就是笛卡尔积，行数是两表行数相乘。</li><li>选择下推只缩小中间结果，不改变最终查询结果。</li></ul>
 </section>
@@ -481,15 +510,19 @@
 <h2 id="c11-sec-03-关联模式挖掘">03 关联模式挖掘</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：支持度＝含该项集的事务条数 ÷ 总事务数，用 minsup 筛出频繁项集；这条式子要会代数据算。</p><ul class="subs"><li>算法：support(X) = 含 X 的事务条数 / 总事务数 |T|。本例 6 个商品、5 条事务，{Bread,Milk} 出现在 T1、T3，support = 2/5 = 0.4。</li><li>只看共现、不分方向：{Milk,Cheese} 在 T3、T5 共现，support = 2/5 = 0.4，Milk⇒Cheese 与 Cheese⇒Milk 的支持度相同。</li><li>参数 minsup：取 0.3 就只留 ≥0.3 的项集（{Cheese,Yogurt} 只有 1/5 = 0.2，被筛掉）；调大项集少、跑得快，调小项集爆炸、混入偶然共现。</li><li>性质：支持度单调性（子集支持度 ≥ 超集）、向下闭包（频繁项集的子集也频繁）；本例最大频繁项集 3 个可推全部 11 个。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{support}(X)=\frac{|\{t:X\subseteq t\}|}{|T|}\) —— 分子是包含 X 的事务条数，分母是总事务数（课件 P28）</blockquote>
-<figure><img src="images/11/28-alt.jpg" alt="超市事务表与支持度" loading="lazy"><figcaption>图：5 条事务的二进制编码，{Bread,Milk}=2/5、{Cheese,Yogurt}=1/5（课件 P28）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：置信度就是条件概率——已经买了 X 再买 Y 的概率 P(Y|X)，用 minconf 筛规则。</p><ul class="subs"><li>算法：conf(X⇒Y) = support(X∪Y) / support(X)，即「两边都出现的条数 ÷ 只含 X 的条数」；分母是 X 的支持度，不能为 0。</li><li>算例：本例 Milk 5 条全有（1.0）、Cheese 2 条（0.4）、两者共现 2 条（0.4）；conf(Milk⇒Cheese) = 0.4/1.0 = 0.4，反过来 conf(Cheese⇒Milk) = 0.4/0.4 = 1.0——同一对商品，方向一换值就变。</li><li>分工：支持度管「够不够频繁」，对称；置信度管「推得准不准」，有方向，是条件概率，所以 X⇒Y 与 Y⇒X 一般不相等。</li><li>强规则两关：X∪Y 的支持度 ≥ minsup 且 conf(X⇒Y) ≥ minconf，缺一不可；生成分两阶段，先按 minsup 找频繁项集，再按 minconf 拆规则。</li><li>参数 minconf：调高，留下的规则少而可靠；调低，规则多，混进大量弱关联；前件越具体，置信度通常越高。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{conf}(X\Rightarrow Y)=P(Y\mid X)=\frac{\mathrm{support}(X\cup Y)}{\mathrm{support}(X)}\) —— 条件概率；分子是 X、Y 同时出现的条数，分母是 X 出现的条数（课件 P30）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：Apriori 从 k=1 逐层扩展，用向下闭包剪枝，避免穷举 2^|U|−1 个候选子集。</p><ul class="subs"><li>流程：① k=1 扫库数支持度 ② 筛掉小于 minsup 的项集 ③ 该项集不频繁，则它的全部超集直接剪掉、不再计数 ④ 否则 k=k+1，重复 ①–③。</li><li>剪枝为什么对：频繁项集的任意子集必频繁（支持度单调性），所以子集不频繁时，往上扩展毫无意义。</li><li>复杂度看数据：项数 |U| 决定搜索空间、事务数决定每次计数开销；minsup 越小，候选集越大，这是 Apriori 的主要瓶颈。</li><li>输出：先得频繁项集，再按 minconf 生成并保留强规则。</li></ul></li></ul>
-<figure><img src="images/11/34-alt.jpg" alt="Apriori 剪枝" loading="lazy"><figcaption>图：AB 判为非频繁后，包含 AB 的全部超集被剪掉（课件 P34） <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/association-lab/index.html">点击打开关联规则实验室</a></figcaption></figure>
+
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：一道大题只有五步，按表走完就是满分结构。</p><ul class="subs"><li>① 数支持计数：扫一遍表，数每个单项出现几次，低于 minsup×|T| 的直接淘汰。</li><li>② 组候选：剩下的单项两两组合，逐个数；只要组合里有被淘汰的项就直接跳过——这就是剪枝。</li><li>③ 逐层往上：反复组合到没有新频繁集为止；最大的那几个就是最大频繁项集，它们的子集全部频繁。</li><li>④ 拆规则：对每个 X⇒Y 算 conf = sup(X∪Y) / sup(X)，≥ minconf 才算强规则。</li><li>⑤ 换方向再算：sup 相同、conf 不同；题目问「该给哪对商品做捆绑」，就是选 conf 大的那个方向。</li></ul></li></ul>
 <blockquote>例（2024 真题，5 条事务，minsup=0.5 即至少 3 条，minconf=0.7）：单项计数 Bread 3、Butter 2、Milk 5、Cheese 2、Eggs 3、Yogurt 2，频繁 1-项只剩 Bread、Milk、Eggs；两两组合得 {Bread,Milk}=3、{Milk,Eggs}=3，{Bread,Eggs}=1 被剪；三项组合都是 1，故最大频繁项集就是这两个 2-项集。规则：Bread⇒Milk 的 conf=3/3=1.0 成立，Milk⇒Bread 只有 3/5=0.6 不成立；同理 Eggs⇒Milk 成立、Milk⇒Eggs 不成立。（课件 P28–P30）</blockquote>
 <p class="warn">⚠ 注意：支持度对称只看共现，置信度有方向——X⇒Y 与 Y⇒X 一般不相等。</p>
+<div class="fig-row">
+<figure><img src="images/11/28-alt.jpg" alt="超市事务表与支持度" loading="lazy"><figcaption>图：5 条事务的二进制编码，{Bread,Milk}=2/5、{Cheese,Yogurt}=1/5（课件 P28）</figcaption></figure>
+<figure><img src="images/11/34-alt.jpg" alt="Apriori 剪枝" loading="lazy"><figcaption>图：AB 判为非频繁后，包含 AB 的全部超集被剪掉（课件 P34） <a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/association-lab/index.html">点击打开关联规则实验室</a></figcaption></figure>
+</div>
 <h2 id="c11-sec-04-聚类">04 聚类</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：聚类把样本划成通常不相交的簇，类内相似度高、类间低，可用于汇总与客户分类。</p><ul class="subs"><li>三路线：划分（先给簇数或中心再迭代，K-Means、K-Medoids、K-Modes）、层次（凝聚自底向上合并、分裂自顶向下递归）、密度（以密集区为构建块，DBSCAN）。</li></ul></li></ul>
 
@@ -500,14 +533,20 @@
 
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：K-Means 四步：随机初始化 K 个中心 → 按最近中心分配 → 用簇内均值更新 → 迭代到中心不再移动。</p><ul class="subs"><li>① 初始化：给定样本集合，随机初始化 K 个聚类中心，K 必须事先给定。</li><li>② 分配：算每个点到各中心的距离，归入最近的那个中心。</li><li>③ 更新：以每个簇中所有点的均值作为新中心。</li><li>④ 迭代：重复 ②③，直到中心不再更新，或到达最大迭代代数。</li><li>参数：K（簇数，必给）、初始中心（随机种子，可换初始化法）、距离函数（默认欧氏）、最大迭代代数（停机上限）。</li><li>局限：对初值敏感（不同起点结果不同）、对噪声与离群点敏感、必须预先给 K、只擅长球状簇。</li></ul></li></ul>
-<figure><img src="images/11/62-alt.jpg" alt="K-Means 四步与早餐供应点选址结果" loading="lazy"><figcaption>图：左侧是 K-Means 四步（初始化随机定心、按最近距离分配、用簇内均值更新、反复迭代至中心不再移动），右侧是迭代 5 次后的结果——50 个小区分成 5 簇、5 个供应点落在各簇中心（课件 P62）</figcaption></figure>
 
-<figure><img src="images/11/64-alt.jpg" alt="K-Means 的两条局限" loading="lazy"><figcaption>图：左为起始点选得不合理、簇被切歪；右为离群点把中心拉偏——正是「对初值敏感、对噪声敏感」的图示（课件 P64）</figcaption></figure>
+
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：层次聚类不预先定 K，而是建一棵聚类树（系统树图），再在合适高度切一刀。</p><ul class="subs"><li>凝聚（自底向上）：每个点先算一个簇，反复合并最相似的两个簇，直到达到簇间距离阈值或簇数阈值；系统树图横切一刀，就得到对应层数的簇。</li><li>分裂（自顶向下）：从全体递归向下划分成树状结构，直到树高达到要求，或节点样本数少于预定值。</li><li>参数：链接方式（簇间相似度怎么算）、距离阈值、簇数阈值（凝聚）；树高、节点样本数（分裂）。</li><li>二分 K-Means 是分裂法的实现：每层一分为二，增长策略可选「优先分裂点最多的节点」或「优先分裂离根最近的节点」。</li></ul></li></ul>
-<figure><img src="images/11/67-alt.jpg" alt="凝聚式层次聚类与系统树图" loading="lazy"><figcaption>图：左为嵌套的簇、中为系统树图（横切一刀即得簇）、右为两组间相似度的计算示意（课件 P67）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：DBSCAN 的出发点是摆脱 K-Means 的两条硬约束——必须先给 K、簇必须近似球状。</p><ul class="subs"><li>K-Means 用「到中心的距离」分组，簇被隐含限定为凸的、大小相近的，K 还得事先指定。</li><li>DBSCAN 改用「密度」：把数据中细粒度的密集区域当作构建块，再合并成簇，所以能找任意形状的簇。</li><li>密度直觉：把样本想成平面上的点，某点周围 Eps 半径内挤了 ≥ τ 个点，说明这里很密集，是簇的核心；周围稀疏但挨着核心的算边界；四周很空的算噪声（课件 P73）。</li><li>三个直接好处：簇数由数据决定、能标出噪点、对离群点不敏感（K-Means 会被离群点拉偏中心）。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两个参数（Eps 半径、τ 密度阈值）把点分成核心、边界、噪点三类。</p><ul class="subs"><li>核心点：以它为圆心、Eps 为半径的邻域内，点数（含自身）≥ τ。</li><li>边界点：自身邻域点数 &lt; τ，但邻域内至少含一个核心点——它挂在某个簇的边缘。</li><li>噪点：邻域点数 &lt; τ，且邻域内没有任何核心点，不属于任何簇。</li><li>参数影响：Eps 调大则簇变少变粗、噪点变少；Eps 调小则簇碎、噪点多；τ 调大则核心点变少、更多点被判噪声。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：算法靠「密度可达」逐层扩张，一个簇就是一片密度相连的点。</p><ul class="subs"><li>从任一未访问的核心点出发，把其 Eps 邻域内的所有点并入当前簇。</li><li>邻域中的核心点再各自向外扩张，逐层传递，直到没有新的核心点可达。</li><li>该簇闭合后取下一个未访问核心点；始终未被并入任何簇的点就是噪点。</li><li>术语关系：密度可达＝沿核心点链能走到；密度相连＝两点同属一个核心点的可达范围，故同簇。</li></ul></li></ul>
-<figure><img src="images/11/73-alt.jpg" alt="DBSCAN 三类点与伪代码" loading="lazy"><figcaption>图：DBSCAN 核心点、边界点、噪点示意与算法伪代码（课件 P73）</figcaption></figure>
 
+<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：DBSCAN 的出发点是摆脱 K-Means 的两条硬约束——必须先给 K、簇必须近似球状。</p><ul class="subs"><li>K-Means 用「到中心的距离」分组，簇被隐含限定为凸的、大小相近的，K 还得事先指定。</li><li>DBSCAN 改用「密度」：把数据中细粒度的密集区域当作构建块，再合并成簇，所以能找任意形状的簇。</li><li>密度直觉：把样本想成平面上的点，某点周围 Eps 半径内挤了 ≥ τ 个点，说明这里很密集，是簇的核心；周围稀疏但挨着核心的算边界；四周很空的算噪声（课件 P73）。</li><li>三个直接好处：簇数由数据决定、能标出噪点、对离群点不敏感（K-Means 会被离群点拉偏中心）。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：两个参数（Eps 半径、τ 密度阈值）把点分成核心、边界、噪点三类。</p><ul class="subs"><li>核心点：以它为圆心、Eps 为半径的邻域内，点数（含自身）≥ τ。</li><li>边界点：自身邻域点数 &lt; τ，但邻域内至少含一个核心点——它挂在某个簇的边缘。</li><li>噪点：邻域点数 &lt; τ，且邻域内没有任何核心点，不属于任何簇。</li><li>参数影响：Eps 调大则簇变少变粗、噪点变少；Eps 调小则簇碎、噪点多；τ 调大则核心点变少、更多点被判噪声。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：算法靠「密度可达」逐层扩张，一个簇就是一片密度相连的点。</p><ul class="subs"><li>从任一未访问的核心点出发，把其 Eps 邻域内的所有点并入当前簇。</li><li>邻域中的核心点再各自向外扩张，逐层传递，直到没有新的核心点可达。</li><li>该簇闭合后取下一个未访问核心点；始终未被并入任何簇的点就是噪点。</li><li>术语关系：密度可达＝沿核心点链能走到；密度相连＝两点同属一个核心点的可达范围，故同簇。</li></ul></li></ul>
+<div class="fig-row">
+<figure><img src="images/11/62-alt.jpg" alt="K-Means 四步与早餐供应点选址结果" loading="lazy"><figcaption>图：左侧是 K-Means 四步（初始化随机定心、按最近距离分配、用簇内均值更新、反复迭代至中心不再移动），右侧是迭代 5 次后的结果——50 个小区分成 5 簇、5 个供应点落在各簇中心（课件 P62）</figcaption></figure>
+<figure><img src="images/11/64-alt.jpg" alt="K-Means 的两条局限" loading="lazy"><figcaption>图：左为起始点选得不合理、簇被切歪；右为离群点把中心拉偏——正是「对初值敏感、对噪声敏感」的图示（课件 P64）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/11/67-alt.jpg" alt="凝聚式层次聚类与系统树图" loading="lazy"><figcaption>图：左为嵌套的簇、中为系统树图（横切一刀即得簇）、右为两组间相似度的计算示意（课件 P67）</figcaption></figure>
+<figure><img src="images/11/73-alt.jpg" alt="DBSCAN 三类点与伪代码" loading="lazy"><figcaption>图：DBSCAN 核心点、边界点、噪点示意与算法伪代码（课件 P73）</figcaption></figure>
+</div>
 <h2 id="c11-sec-05-分类">05 分类</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：分类是监督学习，分学习与分类两阶段：前者建模，后者预测。</p><ul class="subs"><li>学习用带标签数据建模型，分类预测无标签实例；二分类如垃圾邮件，多分类如工作、生活、通知、广告。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：决策树是分层树形结构，三类节点各司其职。</p><ul class="subs"><li>根节点包含样本全集；内部节点对应一个属性测试；叶节点代表决策结果。</li><li>分枝对应属性测试的不同取值，从根到叶的一条路径就是一条判定规则。</li><li>训练目标是让每个分支内样本的「混杂」程度逐层减小。</li><li>纯度：一个结点里样本越集中在同一类，纯度越高；划分准则（错误率、基尼系数）就是衡量「划分后各分支有多纯」，值越小越纯（课件 P81、P93、P95）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：建树是递归四步，停止条件有三条。</p><ul class="subs"><li>四步：全体作根 → 选一个属性划分 → 判断子节点是否停止 → 未停止则回到第二步继续。</li><li>停止三条件：样本已全属同一类；属性取值都相同或属性集为空；样本数少于阈值。</li><li>停止后该节点定为叶，取占比最大的类作为决策；本例 n=11、d=3（年龄、薪资、捐赠）。</li><li>Cindy（27 岁、37,000）沿「年龄≤50 → 薪资≤60,000」到叶，判为不捐赠。</li></ul></li></ul>
 
@@ -515,10 +554,11 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：基尼系数是「随机抽两点、类别不一致」的概率，越小越纯，按子集大小加权取最小。</p><ul class="subs"><li>单节点：Gini(S) = 1 − Σpᵢ²；全同类为 0，二分类五五开最大为 0.5。</li><li>年龄划分：左 1−(4/5)²−(1/5)² = 0.32；右 1−(5/6)²−(1/6)² = 0.278；加权 5/11×0.32 + 6/11×0.278 ≈ 0.297。</li><li>薪资划分：左 1−(5/7)²−(2/7)² = 0.408；右 4 个全是 Y 故为 0；加权 7/11×0.408 + 0 ≈ 0.260。</li><li>结论：0.260 &lt; 0.297，选薪资划分——基尼把错误率分不出的差别分了出来。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(\mathrm{Gini}(S)=1-\sum_i p_i^2\)，\(\mathrm{GiniSplit}(S,a)=\sum_i\frac{|S_i|}{|S|}\mathrm{Gini}(S_i)\)，取 argmin（课件 P95）</blockquote>
-<figure><img src="images/11/96-alt.jpg" alt="基尼划分系数的计算页" loading="lazy"><figcaption>图：基尼划分系数的计算页——左侧逐项代入，年龄划分得 0.297、薪资划分得 0.260（薪资那行打红勾，表示更优）；右侧并排画出两种划分的分组，各人标出 N / Y（课件 P96）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：K-NN 不建树：先找 k 个最近邻，再由它们投票定类别。</p><ul class="subs"><li>两步：按距离找最近的 k 个样本，再让这 k 个邻居投票，多数类胜。</li><li>参数 k：调小对噪声敏感、易过拟合；调大决策更平滑、易欠拟合。</li><li>参数距离度量：同聚类，换度量就换「最近」的定义；特征量纲差别大时先规范化。</li></ul></li></ul>
 
 <p class="warn">⚠ 注意：错误率最低 ≠ 基尼最低——本例错误率打平，基尼才分出薪资更优。</p>
+<figure class="fig-small"><img src="images/11/96-alt.jpg" alt="基尼划分系数的计算页" loading="lazy"><figcaption>图：基尼划分系数的计算页——左侧逐项代入，年龄划分得 0.297、薪资划分得 0.260（薪资那行打红勾，表示更优）；右侧并排画出两种划分的分组，各人标出 N / Y（课件 P96）</figcaption></figure>
 <h2 id="c11-sec-06-参数速查">06 参数速查</h2>
 <table><tr><th>算法</th><th>参数</th><th>作用</th><th>调大 / 调小的后果</th></tr><tr><td>Apriori</td><td>minsup</td><td>最小支持度</td><td>调大：项集与规则变少、跑得快；调小：项集爆炸、混入偶然共现</td></tr><tr><td>Apriori</td><td>minconf</td><td>最小置信度</td><td>调高：规则少而可靠；调低：规则多而杂</td></tr><tr><td>K-Means</td><td>K</td><td>簇数</td><td>必须预先给定；K 越大簇越细</td></tr><tr><td>K-Means</td><td>初始中心</td><td>随机起点</td><td>不同初值结果不同，对初值敏感</td></tr><tr><td>K-Means</td><td>最大迭代代数</td><td>停机上限</td><td>太小未收敛，太大费时</td></tr><tr><td>K-Means</td><td>距离函数</td><td>默认欧氏</td><td>改曼哈顿/余弦会改变簇形状</td></tr><tr><td>层次聚类</td><td>距离阈值 / 簇数阈值</td><td>凝聚的停止条件</td><td>阈值大：簇少而粗；阈值小：簇多而细</td></tr><tr><td>层次聚类</td><td>树高 / 节点样本数</td><td>分裂的停止条件</td><td>值大：树深；值小：树浅</td></tr><tr><td>DBSCAN</td><td>Eps</td><td>邻域半径</td><td>调大：簇少、噪点少；调小：簇碎、噪点多</td></tr><tr><td>DBSCAN</td><td>τ</td><td>邻域内最少点数</td><td>调大：核心点少、更多点判噪声</td></tr><tr><td>决策树</td><td>划分准则</td><td>错误率 / 基尼</td><td>两者可能给出不同属性</td></tr><tr><td>决策树</td><td>样本量阈值</td><td>停止条件 3</td><td>调大：树浅欠拟合；调小：树深过拟合</td></tr><tr><td>K-NN</td><td>k</td><td>邻居数</td><td>调小：对噪声敏感、过拟合；调大：平滑、欠拟合</td></tr><tr><td>K-NN</td><td>距离度量</td><td>欧氏/曼哈顿/余弦</td><td>改变「最近」的定义</td></tr></table>
 <h2 id="c11-sec-易错速查">易错速查</h2>
@@ -610,24 +650,31 @@
 <h2 id="c14-sec-03-从感知器到多层感知机">03 从感知器到多层感知机</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：感知器的输出是对「加权和减阈值」取阶跃函数，只能划线性分类面。</p><ul class="subs"><li>计算公式：先算 z = Σ wᵢ·xᵢ − T，再过 Heaviside 阶跃：z&gt;0 输出 1，否则输出 0。</li><li>几何含义：z=0 就是那条分类面，w 决定法向、T 决定偏移，所以单层感知器只能切开线性可分的数据。</li><li>与、或、非都能用一个感知器实现（权重与阈值见图）；XOR 不行——Papert 与 Minsky 1969 年证明它线性不可分。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(y=\operatorname{step}\!\left(\sum_i w_i x_i-T\right)\)，\(\operatorname{step}(z)=\begin{cases}1,&z>0\\0,&z\leq 0\end{cases}\)（课件 P25、P26）</blockquote>
-<figure><img src="images/14/34-alt.jpg" alt="实数感知器仍是线性分类器" loading="lazy"><figcaption>图：实数感知器——输入与权重都取实数，例 y = g(1 + 3x₁ − 2x₂)，g 为阈值函数；右侧可见它把平面切成两半，仍只是一个线性分类面（课件 P34）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：两层感知机用两个与门加一个或门解出 XOR，多层即可逼近任意边界。</p><ul class="subs"><li>隐藏单元取 −x₁+x₂−1、−x₂+x₁−1，两个与门再送入一个或门即得 XOR（课件 P29–P31）。</li><li>实数感知器仍是线性分类器；三层网络中第三层做 OR、输出层做 AND，才拼出复杂边界（课件 P34、P39）。</li></ul></li></ul>
-<figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
-<figure><img src="images/14/39-alt.jpg" alt="多条线性边界用 AND 组合" loading="lazy"><figcaption>图：把若干条线性边界围成一个多边形——输出层做 AND，要求这些边界同时满足，黄色区域才被触发（课件 P39）</figcaption></figure>
+
+
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：前向传播就是逐层做「矩阵乘 + 加偏置 + 过激活」，一层算完再算下一层。</p><ul class="subs"><li>MLP 由输入层、若干隐藏层、激活函数 g 与输出层构成；维度上 W 为 [h×d]、x 为 [d×1]、b 为 [h×1]。</li><li>每个神经元先算 z_i = Σ_j W_ij·x_j + b_i，再过激活 a_i = g(z_i)；整层向量化写成一式 Z = W·A + b。</li><li>该层参数量 = h×d 个权重 + h 个偏置；偏置可学习，与单条输入无关；上一层的 a 就是下一层的 x。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(z_i=\sum_j W_{ij}x_j+b_i,\quad a_i=g(z_i)\)，整层为 \(Z=W\cdot A+b\)；该层参数量 \(\#\mathrm{params}=h\times d+h\)（课件 P42）</blockquote>
-<figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：输出层的激活要与任务匹配，选错就解释不了结果。</p><ul class="subs"><li>二分类：单个 Sigmoid 神经元，输出 (0,1) 的概率，&gt;0.5 判为正类。</li><li>多分类：K 个神经元接 Softmax，把打分转成和为 1 的概率分布。</li><li>回归：不加激活（或线性激活），直接输出连续值。</li></ul></li></ul>
 
 <blockquote class="formula"><span class="fl">公式</span>\(\operatorname{softmax}(z_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}\)，各分量非负且合计为 1（课件 P45、P50）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>：分类面越复杂，加深比加宽更有效——深层网络是级联的特征检测器。</p><ul class="subs"><li>例：784 维的字符图像分类，本质是在高维空间里找一个足够复杂的决策面。</li><li>分类面复杂时，增加隐藏层数往往比增加每层神经元数更有效，且完成同样任务所需神经元总数更少。</li><li>分工：底层神经元检测边、角这类局部模式，高层神经元把底层模式组合成更复杂的模板（课件 P47）。</li></ul></li></ul>
-
+<div class="fig-row">
+<figure><img src="images/14/34-alt.jpg" alt="实数感知器仍是线性分类器" loading="lazy"><figcaption>图：实数感知器——输入与权重都取实数，例 y = g(1 + 3x₁ − 2x₂)，g 为阈值函数；右侧可见它把平面切成两半，仍只是一个线性分类面（课件 P34）</figcaption></figure>
+<figure><img src="images/14/31-alt.jpg" alt="感知器与XOR" loading="lazy"><figcaption>图：单层感知器线性不可分与两层感知机线性可分对照，右图为两个隐藏单元拼出 XOR 的网络（课件 P31）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/14/39-alt.jpg" alt="多条线性边界用 AND 组合" loading="lazy"><figcaption>图：把若干条线性边界围成一个多边形——输出层做 AND，要求这些边界同时满足，黄色区域才被触发（课件 P39）</figcaption></figure>
+<figure><img src="images/14/42-alt.jpg" alt="前向传播" loading="lazy"><figcaption>图：左为逐神经元前向传播与偏置说明，右为逐层向量化的网络结构与损失函数（课件 P42）</figcaption></figure>
+</div>
 <h2 id="c14-sec-04-训练-激活-损失与梯度下降">04 训练：激活、损失与梯度下降</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：没有激活函数，多层网络会塌缩成一个线性分类器——这是「非线性」要单独记的原因。</p><ul class="subs"><li>来龙去脉：上一节看到单层感知器只能划一条直线，连 XOR 都分不开；于是加隐藏层，把多条直线组合成复杂边界。但如果隐藏层只是线性加权、没加激活函数，叠多少层仍只是一条直线——所以必须用激活函数把直线「掰弯」（课件 P29、P30、P37、P49）。</li><li>推一遍就清楚：隐藏层 h = W₁x + b₁，输出 y = W₂h + b₂ = (W₂W₁)x + (W₂b₁ + b₂)，仍是一次式。</li><li>结论：层数再多，也只是把两个权重矩阵乘成一个，表达能力与单层线性分类器相同。</li><li>去掉隐藏层的激活函数后，即使输出层用阶跃函数，也只是对一个线性组合做阈值判断，决策边界仍是一条直线——线性不可分的问题仍做不了。</li><li>所以激活函数的作用是「在每层之间掰弯」：有了它，输出才可能是高次多项式，才学得动图像、语音这类非线性模式（课件 P43）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(y=W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)\) —— 全线性时多层等价于单层（课件 P43、P44）</blockquote>
-<figure><img src="images/14/43-alt.jpg" alt="激活函数" loading="lazy"><figcaption>图：Sigmoid、Tanh、ReLU 的原函数 g(z) 与导数 g′(z)，右侧为线性与复杂决策边界对照（课件 P43）</figcaption></figure>
-<figure><img src="images/14/44-alt.jpg" alt="隐藏层权重代入输出层的展开" loading="lazy"><figcaption>图：把隐藏层 h₁=x₁w₁+x₂w₂ 逐项代入输出层，最终 Out 仍写成输入的一次组合——这就是「全线性部件堆叠仍线性」的代数证据（课件 P44）</figcaption></figure>
+
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：四个激活函数的值域与用途要分清，判断题常在这里设坑。</p><ul class="subs"><li>Sigmoid：σ(z)=1/(1+e^{-z})，值域 (0,1)，输出可当概率，但两端梯度趋零。</li><li>Tanh：值域 (−1,1)，以 0 为中心，比 Sigmoid 收敛快；计算时先算 \(z=\sum_i w_ix_i+b\)，再代入 \(\tanh(z)\)，且 \(\tanh(0)=0\)。</li><li>ReLU：max(0,z)，值域 [0,+∞)，计算便宜、缓解梯度消失，深层网络默认选它。</li><li>Softmax：不改变排序、只做归一化，输出和为 1，专用于多分类输出层。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：损失函数是“模型好不好”的度量，分类用交叉熵，回归用 MSE。</p><ul class="subs"><li>输出层配套：二分类用单神经元 Sigmoid，大于 0.5 判真；K 类用 Softmax 转成概率（课件 P45、P50）。</li><li>交叉熵惩罚“给真标签低概率”，标签为真时把预测概率推向 1（课件 P45）。</li><li>MSE 惩罚预测值与真值的平方差；回归用 MSE、分类用交叉熵，不可互换（课件 P52）。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(J(\theta)=-\frac{1}{m}\sum_{i=1}^{m}\left[y^{(i)}\log\hat y^{(i)}+\left(1-y^{(i)}\right)\log\left(1-\hat y^{(i)}\right)\right]\) —— 二分类交叉熵（课件 P45）</blockquote>
 <blockquote class="formula"><span class="fl">公式</span>\(J(\theta)=-\frac{1}{m}\sum_{i=1}^{m}\sum_{k=1}^{K}y_k^{(i)}\log\hat y_k^{(i)}\) —— 多分类交叉熵，配 Softmax 输出（课件 P51）</blockquote>
@@ -636,6 +683,10 @@
 <p class="warn">⚠ 注意：多分类的输出层要有 K 个神经元，Softmax 对这 K 个输出归一化；单神经元 Sigmoid 只能做二分类。</p>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：梯度下降沿使损失下降的方向迭代改参数，梯度由反向传播逐层算出。</p><ul class="subs"><li>损失是参数的函数，训练就是反复调参数把这个函数值压小，直到收敛（课件 P42、P52）。</li><li>BP（反向传播）把输出层误差逐层回传，得到每层参数的梯度，再交给梯度下降（课件 P46）。</li><li>更新方向：学习率 \(\eta>0\)，按 \(w\leftarrow w-\eta\,\partial L/\partial w\) 更新；偏导为负时 \(-\eta\,\partial L/\partial w>0\)，故 \(w\) 增大。</li><li>怎么理解：偏导 \(\partial L/\partial w\) 表示「w 增大一点，损失往哪变、变多快」；梯度指向损失上升最快的方向，为了让损失下降就往反方向走，所以是减去学习率乘梯度。学习率控制一步走多大，大了可能冲过头，小了收敛慢。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(w\leftarrow w-\eta\frac{\partial L}{\partial w}\) —— 梯度下降更新式（\(\eta>0\) 为学习率；损失函数对 \(w\) 的偏导为负时 \(w\) 增大）（课件 P42、P46）</blockquote>
+<div class="fig-row">
+<figure><img src="images/14/43-alt.jpg" alt="激活函数" loading="lazy"><figcaption>图：Sigmoid、Tanh、ReLU 的原函数 g(z) 与导数 g′(z)，右侧为线性与复杂决策边界对照（课件 P43）</figcaption></figure>
+<figure><img src="images/14/44-alt.jpg" alt="隐藏层权重代入输出层的展开" loading="lazy"><figcaption>图：把隐藏层 h₁=x₁w₁+x₂w₂ 逐项代入输出层，最终 Out 仍写成输入的一次组合——这就是「全线性部件堆叠仍线性」的代数证据（课件 P44）</figcaption></figure>
+</div>
 <h2 id="c14-sec-05-泛化-过拟合与评估">05 泛化：过拟合与评估</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：假设空间越复杂训练误差越低，泛化误差却可能先降后升。</p><ul class="subs"><li>参数越多越能拟合训练数据，过于复杂则对未知数据变差（奥卡姆剃刀）（课件 P7）。</li><li>一次式欠拟合、三次式兼顾、六次式过拟合，泛化差是两端共同的症状（课件 P7）。</li></ul></li></ul>
 
@@ -645,8 +696,8 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：CNN 的动机是全连接参数爆炸，且加深比加宽更省神经元。</p><ul class="subs"><li>32×32×3 输入接 256 隐藏层再到 10 类，第一层权重即 3073×256＝786,688，而 5×5×3 卷积核仅 76 个参数（课件 P63、P71）。</li><li>分类面复杂时加隐藏层比加每层神经元更有效，深层即级联特征检测器（课件 P47）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：局部连接加参数共享，把 CNN 的参数压到远少于 MLP。</p><ul class="subs"><li>局部连接：每个神经元只连输入的局部区域，范围由感受野这个超参数控制（课件 P65）。</li><li>参数共享：同一卷积核全图滑动，各位置复用同一组权重，核与局部块做点积（课件 P66、P67）。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：卷积运算是「核与局部块逐元素相乘再求和」，滑遍全图得到一张特征图。</p><ul class="subs"><li>一个输出值 = Σ（核的每个权重 × 对应位置的像素）+ 偏置，即内积；核有几个就输出几张特征图。</li><li>与全连接的区别：权重不按位置写死，同一组核权重在所有位置复用（参数共享），故参数量与图像大小无关。</li><li>例：5×5×3 的核对 32×32×3 图像做一次卷积，单个核 5×5×3+1=76 个参数，输出一张 28×28 的特征图。</li></ul></li></ul>
 <blockquote class="formula"><span class="fl">公式</span>\(y[p,q]=\sum_{i,j,c}K[i,j,c]\cdot X[p+i,\;q+j,\;c]+b\) —— 卷积在一个位置的取值（课件 P66、P71）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：多通道卷积是「逐通道各算一遍，再相加加偏置」，一个核只产出一个通道。</p><ul class="subs"><li>三通道输入配 5×5×3 的核：核的每个通道与对应输入通道点积，得到 3 个标量，相加再加 b，才是一个输出值。</li><li>所以核的深度必须等于输入通道数 c_in；要输出 c_out 个通道，就得有 c_out 个这样的核。</li><li>维度记法：核写作 <code>[k, k, c_in, c_out]</code>，c_in 对齐输入通道、c_out 决定输出通道数（课件 P67、P71）。</li></ul></li></ul>
-<figure><img src="images/14/67-alt.jpg" alt="多通道卷积与卷积核维度" loading="lazy"><figcaption>图：32×32×3 的输入与 5×5×3 的卷积核做点积——核的深度与输入通道数相同，逐通道相乘求和后加偏置得到一个输出值；右下标注核维度 [k, k, c_in, c_out]（课件 P67、P71）</figcaption></figure>
-<figure><img src="images/14/71-alt.jpg" alt="卷积核维度与感受野" loading="lazy"><figcaption>图：5×5×3 卷积核在感受野上与局部图像块做点积，右侧为核维度 [k, k, c_in, c_out] 的含义（课件 P71）</figcaption></figure>
+
+
 <p>下面这个可以自己拖：改 Input Size、Padding、Kernel、Stride，输出尺寸实时跟着变；改输入通道 C_in 与卷积核个数 C_out，参数量也实时重算。把鼠标移到右侧格子上，能看见卷积核落在输入的哪一块。</p>
 <iframe class="demo" src="assets/conv-demo.html" height="462" loading="lazy" title="交互演示"></iframe>
 <p class="demo-note">（交互演示需在网页中操作，打印版此处略去。）</p>
@@ -654,11 +705,17 @@
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F+2P}{S}\right\rfloor+1\)，通道数等于卷积核个数（课件 P72）</blockquote>
 <ul><li>易错：卷积核<b>大小</b>（如 3×3）是固定的超参数，但核内<b>权重数值</b>通过训练学习得到，不是固定不变。</li><li>CNN 逐层特征图空间尺寸通常变小，但各层卷积核的参数量大小关系<b>不确定</b>，取决于输入/输出通道数与核大小。</li></ul>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：池化只降分辨率不改变通道，参数为 0，最常用 2×2、步长 2。</p><ul class="subs"><li>最大池化取窗口内最大值，保留最强响应（纹理）；平均池化取均值，保留整体背景。</li><li>输出尺寸同样用 ⌊(W − F)/S⌋ + 1：2×2 步长 2 时宽高减半，4×4 输入得 2×2 输出。</li><li>作用：减少计算量与参数、扩大后续卷积的感受野、对小幅平移更鲁棒。</li><li>池化窗口只做最大/平均运算，没有需要通过反向传播训练的权重；窗口大小与步长是超参数。</li></ul></li></ul>
-<figure><img src="images/14/78-alt.jpg" alt="池化示意：最大池化与平均池化" loading="lazy"><figcaption>图：4×4 特征切片按 2×2、步长 2 切成四块——最大池化取每块最大值（留纹理），平均池化取每块均值（留背景），输出都是 2×2；左侧列出四条作用：增大感受野、抑制噪声降冗余、降低计算量、对位置变化更鲁棒（课件 P78）</figcaption></figure>
+
 <blockquote class="formula"><span class="fl">公式</span>\(\text{输出边长}=\left\lfloor\frac{W-F}{S}\right\rfloor+1\)，池化的 F 常取 2、S 常取 2（课件 P78）</blockquote>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">7</span>：参数量按层算：卷积看核，全连接看输入输出维度，池化恒为 0。</p><ul class="subs"><li>卷积层：<code>(k×k×c_in + 1) × c_out</code>，+1 是该输出通道的偏置。</li><li>全连接层：<code>in × out + out</code>，同样每个输出神经元带一个偏置。</li><li>池化层：0 个参数，只做取最大/取平均。</li></ul></li><li class="point"><p class="pt"><span class="badge">8</span>：LeNet 由卷积层、池化层、全连接层堆叠，用于手写数字识别。</p><ul class="subs"><li>尺寸链 32×32×1→28×28×6→14×14×6→10×10×16→5×5×16→120→84→10，卷积用 W−K+1、池化用 W/2（课件 P81–P87）。</li><li>参数按上式逐层算：卷积 156、2416，池化 0，全连接 48120、10164、850（课件 P81–P87）。</li></ul></li></ul>
+<div class="fig-row">
+<figure><img src="images/14/67-alt.jpg" alt="多通道卷积与卷积核维度" loading="lazy"><figcaption>图：32×32×3 的输入与 5×5×3 的卷积核做点积——核的深度与输入通道数相同，逐通道相乘求和后加偏置得到一个输出值；右下标注核维度 [k, k, c_in, c_out]（课件 P67、P71）</figcaption></figure>
+<figure><img src="images/14/71-alt.jpg" alt="卷积核维度与感受野" loading="lazy"><figcaption>图：5×5×3 卷积核在感受野上与局部图像块做点积，右侧为核维度 [k, k, c_in, c_out] 的含义（课件 P71）</figcaption></figure>
+</div>
+<div class="fig-row">
+<figure><img src="images/14/78-alt.jpg" alt="池化示意：最大池化与平均池化" loading="lazy"><figcaption>图：4×4 特征切片按 2×2、步长 2 切成四块——最大池化取每块最大值（留纹理），平均池化取每块均值（留背景），输出都是 2×2；左侧列出四条作用：增大感受野、抑制噪声降冗余、降低计算量、对位置变化更鲁棒（课件 P78）</figcaption></figure>
 <figure><img src="images/14/80-alt.jpg" alt="LeNet 的整体结构" loading="lazy"><figcaption>图：LeNet 的整体结构——输入图像 → 卷积层 → 池化层 → 卷积层 → 池化层 → 全连接层 → 输出，1989 年提出，用于手写数字识别（课件 P80）</figcaption></figure>
-
+</div>
 <h2 id="c14-sec-易错速查">易错速查</h2>
 <ul><li>T/E/P 三要素与四要素范式是两套说法，别混用。</li><li>训练误差低 ≠ 泛化误差低，模型越复杂越容易过拟合。</li><li>单层感知器只有线性分类面，XOR 线性不可分。</li><li>全是线性部件的网络，等价于一个线性分类器。</li><li>梯度下降更新式 \(w\leftarrow w-\eta\,\partial L/\partial w\)（\(\eta>0\) 为学习率）；偏导为负时 \(w\) 增大。</li><li>K=2 时双神经元 Softmax 与单神经元 Sigmoid 等价。</li><li>RNN 的参数不随序列长度增长，但计算必须串行。</li><li>LSTM 治的是梯度消失导致的长距离遗忘，不是参数量太大。</li><li>自注意力本身不分先后，必须靠位置编码补次序。</li><li>卷积核可学习、池化参数为 0，自注意力要靠位置编码补次序。</li><li>迁移学习通常假设源域与目标域数据分布不同；卷积核大小固定但数值可学习；CNN 空间尺寸变小不代表各层参数量单调变化。</li><li>Transformer 可先预训练再迁移下游任务，不是只能从零训练单一任务。</li></ul>
 </section>
@@ -674,11 +731,11 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：能力是一步步长出来的：预测下一个词元 → 看懂少量示例 → 遵循指令 → 写出中间步骤 → 调用工具。</p><ul class="subs"><li>词元（token）是模型读取和生成的基本单位，可以是一个字、词或词的一部分。</li><li>调用工具：让模型根据工具返回的结果决定下一步——这是从「会回答」走向「会做事」的关键。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：GPT-3 用大规模无监督预训练 + 提示中的少量示例适应任务（零样本 / 单样本 / 少样例）。</p><ul class="subs"><li>2022 年的指令微调与基于人类反馈的强化学习（RLHF）让模型更好地遵循用户要求。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：思维链（Chain of Thought）让模型把中间推理步骤写出来，多步推理能力随之提升。</p><ul class="subs"><li>即使没有示范，只加一句「我们一步一步想」也可能有效。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：ReAct 把推理、工具调用和环境反馈交替进行：<b>思考 → 行动 → 观察</b>。</p><ul class="subs"><li>观察就是工具返回的结果；结果写回上下文，成为下一步决策的依据。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：用做对题的结果作为奖励，可以训练模型的推理能力；推理也可延伸到多轮检索（搜索—读回执—再搜索）。</p></li><li class="point"><p class="pt"><span class="badge">6</span>：长任务靠运行框架（harness）持续推进：它管理上下文、记忆、工具和执行流程，让智能体能一圈一圈地干下去。</p><ul class="subs"><li>典型执行循环：模型读材料、决定下一步 → 调工具 → 读工具返回的结果 → 判断做完没有；没完就再跑一圈（想 → 做 → 看 → 再想）。</li><li>模型只负责「提请求」；真正执行工具、把结果带回上下文并再次调用模型的，是运行框架。</li></ul></li></ul>
 <h2 id="c15-sec-02-上下文">02 上下文：一张摊开的草稿纸</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">7</span>：上下文像一张摊开的草稿纸：每次按下发送，程序把系统指令、用户消息、前几轮对话、贴进来的资料和工具回执一起递给模型。</p><ul class="subs"><li>纸上写了什么，模型就看见什么；没写上去的（比如上个月问过的题）它看不见。</li><li>上下文窗口容量有限，纸会写满，装不下就要删、摘要或挑重点。</li><li>下一轮程序会重新递一张新纸：旧内容不会自动保留。</li></ul></li><li class="point"><p class="pt"><span class="badge">8</span>：上下文是模型在生成下一个词元之前读到的全部内容。</p><ul class="subs"><li>模型天生没有长期记忆；想让它记住，就把内容写到纸上（上下文 / 文件 / 笔记）——记忆由运行框架管理。</li><li>运行框架「压缩上下文」的三招：把前面对话压成一页摘要；把重要约定记进文件；先在资料里搜，只把相关几段拿上桌。</li></ul></li><li class="point"><p class="pt"><span class="badge">9</span>：上下文与运行框架分工不同：上下文是模型读到的内容；运行框架负责管理上下文和执行流程。</p><ul class="subs"><li>运行框架准备输入、执行动作，并把<b>工具回执和已有步骤带入下一轮</b>。</li><li>这正对应工具调用循环：模型输出工具调用 → 运行框架执行工具 → 返回结果加入上下文 → 再次调用模型。</li></ul></li><li class="point"><p class="pt"><span class="badge">10</span>：多模态上下文：图像经图像编码器变成向量，和文字放进同一个上下文；模型根据新画面或回执进入下一轮。</p><ul class="subs"><li>CUA（直接操作电脑）把实时屏幕画面当输入：看屏幕 → 想一步 → 执行鼠标键盘动作 → 界面更新 → 再观察。</li></ul></li></ul>
-<figure><img src="images/15/29-alt.jpg" alt="上下文与运行框架各做什么" loading="lazy"><figcaption>图：上下文与运行框架各做什么——运行框架准备输入、执行动作，并把工具回执和已有步骤带入下一轮（课件 P29）</figcaption></figure>
+<figure class="fig-small"><img src="images/15/29-alt.jpg" alt="上下文与运行框架各做什么" loading="lazy"><figcaption>图：上下文与运行框架各做什么——运行框架准备输入、执行动作，并把工具回执和已有步骤带入下一轮（课件 P29）</figcaption></figure>
 <h2 id="c15-sec-03-驾驭工程">03 驾驭工程：Agent = Model + Harness</h2>
-<figure><img src="images/15/37-alt.jpg" alt="运行框架的六大组成" loading="lazy"><figcaption>图：运行框架（Harness）的六大组成与 Agent = Model + Harness——上下文与记忆、工具与技能、循环与编排、权限与沙箱、验收与反馈、插件与扩展（课件 P37）</figcaption></figure>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">11</span>：运行框架（Harness）是把只会生成文字的模型，变成能动手干活的智能体的那套运行时。</p><ul class="subs"><li>一句话记：<b>Agent = Model + Harness</b>——除了模型本身，其余都算 Harness。</li><li>模型是会读会写的「大脑」；Harness 是工位上的转接头、手册、工具箱和门禁卡。</li></ul></li><li class="point"><p class="pt"><span class="badge">12</span>：Harness 的六个组成部分：上下文与记忆、工具与技能、循环与编排、权限与沙箱、验收与反馈、插件与扩展。</p><ul class="subs"><li>上下文与记忆：组装提示、历史与文件；装不下就压缩或摘要。</li><li>工具与技能：读、搜、改、执行、联网，以及工具说明、技能和 MCP。</li><li>循环与编排：反复调用模型、执行动作、读回执；能派子智能体。</li><li>权限与沙箱：哪些能碰、哪些先问人；把命令放进隔离环境里跑。</li><li>验收与反馈：跑测试、看回执；失败就重试，或交回给人判断。</li></ul></li><li class="point"><p class="pt"><span class="badge">13</span>：同一个模型换不同的 Harness，效果可能差很多——模型像「脑子」，Harness 像「工作台」；换壳不用换模型。</p><ul class="subs"><li>同一个模型在 11 种 Harness 上测试，最高 56.4%、最低 34.4%，相差约 22 个百分点。</li><li>AI 自己「改壳」改的是工作台里的提示词、工具和流程，不是模型权重，所以叫改壳不叫训练。</li></ul></li><li class="point"><p class="pt"><span class="badge">14</span>：智能体回答「谁在干活」，运行框架回答「靠什么把活干成」。</p><ul class="subs"><li>常见 Harness：Claude Code、Codex、OpenCode、DeepSeek Harness（DSH）等；同一副壳可以装不同模型。</li><li>Harness 不只服务编程：任务里有「查、读、改、验」就用得上（写代码、做研究、做汇报）。</li></ul></li><li class="point"><p class="pt"><span class="badge">15</span>：为什么又慢又费钱：AI 不是看一眼就答，而是一圈一圈地跑，每一圈都要重新叫醒一次模型。</p><ul class="subs"><li>一圈：想（模型读材料、决定下一步）→ 做（调工具：搜资料、改文件、跑程序）→ 看（读工具返回的结果）→ 再想（没完再跑一圈）。</li><li>慢和贵的原因：轮数多、工具慢、材料长；省法：任务拆小、只给相关材料、做完立刻停。</li></ul></li></ul>
 
+<ul class="points"><li class="point"><p class="pt"><span class="badge">11</span>：运行框架（Harness）是把只会生成文字的模型，变成能动手干活的智能体的那套运行时。</p><ul class="subs"><li>一句话记：<b>Agent = Model + Harness</b>——除了模型本身，其余都算 Harness。</li><li>模型是会读会写的「大脑」；Harness 是工位上的转接头、手册、工具箱和门禁卡。</li></ul></li><li class="point"><p class="pt"><span class="badge">12</span>：Harness 的六个组成部分：上下文与记忆、工具与技能、循环与编排、权限与沙箱、验收与反馈、插件与扩展。</p><ul class="subs"><li>上下文与记忆：组装提示、历史与文件；装不下就压缩或摘要。</li><li>工具与技能：读、搜、改、执行、联网，以及工具说明、技能和 MCP。</li><li>循环与编排：反复调用模型、执行动作、读回执；能派子智能体。</li><li>权限与沙箱：哪些能碰、哪些先问人；把命令放进隔离环境里跑。</li><li>验收与反馈：跑测试、看回执；失败就重试，或交回给人判断。</li></ul></li><li class="point"><p class="pt"><span class="badge">13</span>：同一个模型换不同的 Harness，效果可能差很多——模型像「脑子」，Harness 像「工作台」；换壳不用换模型。</p><ul class="subs"><li>同一个模型在 11 种 Harness 上测试，最高 56.4%、最低 34.4%，相差约 22 个百分点。</li><li>AI 自己「改壳」改的是工作台里的提示词、工具和流程，不是模型权重，所以叫改壳不叫训练。</li></ul></li><li class="point"><p class="pt"><span class="badge">14</span>：智能体回答「谁在干活」，运行框架回答「靠什么把活干成」。</p><ul class="subs"><li>常见 Harness：Claude Code、Codex、OpenCode、DeepSeek Harness（DSH）等；同一副壳可以装不同模型。</li><li>Harness 不只服务编程：任务里有「查、读、改、验」就用得上（写代码、做研究、做汇报）。</li></ul></li><li class="point"><p class="pt"><span class="badge">15</span>：为什么又慢又费钱：AI 不是看一眼就答，而是一圈一圈地跑，每一圈都要重新叫醒一次模型。</p><ul class="subs"><li>一圈：想（模型读材料、决定下一步）→ 做（调工具：搜资料、改文件、跑程序）→ 看（读工具返回的结果）→ 再想（没完再跑一圈）。</li><li>慢和贵的原因：轮数多、工具慢、材料长；省法：任务拆小、只给相关材料、做完立刻停。</li></ul></li></ul>
+<figure class="fig-small"><img src="images/15/37-alt.jpg" alt="运行框架的六大组成" loading="lazy"><figcaption>图：运行框架（Harness）的六大组成与 Agent = Model + Harness——上下文与记忆、工具与技能、循环与编排、权限与沙箱、验收与反馈、插件与扩展（课件 P37）</figcaption></figure>
 <h2 id="c15-sec-04-工具权限与安全">04 工具、权限与安全</h2>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">16</span>：MCP 与 A2A：MCP 像智能体接工具、数据库的「统一插口」；A2A 像智能体之间派活、回执的「统一语言」。</p><ul class="subs"><li>纵向 MCP 接工具，横向 A2A 让智能体互相派活；A2A 用 Agent Card（JSON 名片）说明自己会什么、怎么认证。</li><li>例子：采购智能体用 MCP 查库存、用 A2A 找供应商询价下单。</li></ul></li><li class="point"><p class="pt"><span class="badge">17</span>：模型只负责「提请求」；真正碰你的电脑之前，要过 Harness 这道权限闸门。</p><ul class="subs"><li>绿灯：读文件、搜资料、查网页——只看不改，直接放行。</li><li>黄灯：改文件、删东西、运行程序——先弹窗问人，同意了才做。</li><li>红灯：高风险操作——放进沙箱隔离试跑，出事也出不了圈。</li></ul></li><li class="point"><p class="pt"><span class="badge">18</span>：提示注入：网页、论文或邮件里藏着的「小字」可能被 AI 当成命令（白字、0 号字、HTML 注释、Base64、零宽字符等）。</p><ul class="subs"><li>Harness 的三道防线：把资料当资料、不当命令；敏感操作（发文件、改账号、外发）先问人；关进沙箱。</li><li>论文里的白字曾把 AI 审稿评分从 5.34 拉到 7.99；顶会也反过来在送审 PDF 里埋隐形指令抓 AI 审稿。</li><li>最后一步必须由人确认：能联网、能读文件的 AI 也需要一道防钓鱼的护栏。</li></ul></li><li class="point"><p class="pt"><span class="badge">19</span>：子智能体（subagent）在自己的上下文里工作，只把结果带回主智能体。</p><ul class="subs"><li>适合能独立分头查的任务（调研多篇论文、大量独立测试）；不适合多人一起改同一份东西（容易风格对不上）。</li><li>判断口诀：能独立分头查的可以并行，要统一风格的交给一个人收尾。</li></ul></li></ul>

@@ -32,14 +32,19 @@
 <p class="warn">⚠ 注意：贪心的正确性取决于问题设定，不是来自贪心形式本身。</p>
 <h2 id="sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li></ul></li></ul>
-<figure><img src="images/04/34-alt.jpg" alt="最短路径问题的建模与加权图" loading="lazy"><figcaption>图：最短路径建模——顶点集、权值、路径与长度，以及 v₁–v₆ 的加权图（课件 P34）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：最短路径长度是所有路径中边权和的最小值。</p><ul class="subs"><li>课件示例：d(v₁,v₅)=12、d(v₁,v₂)=5、d(v₁,v₃)=6、d(v₁,v₄)=7、d(v₁,v₆)=9；图上另有一条 w(P)=17 的路径，说明它不是最短的。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：穷举所有路径不可行，理由有两条。</p><ul class="subs"><li>顶点出发的路径数量庞大，计算开销过大——共享前缀被反复展开。</li><li>存在无效计算：算出的距离随后又被更短路径取代。</li></ul></li></ul>
-<figure><img src="images/04/37-alt.jpg" alt="穷举所有路径的代价" loading="lazy"><figcaption>图：穷举所有路径——路径千万条，共享前缀被反复展开，既计算开销过大又存在无效计算（课件 P37）</figcaption></figure>
+
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：Dijkstra 用 S/Q 双集合逐点锁定，配合优先级队列与松弛操作。</p><ul class="subs"><li>双集合：S 为已求得最短路径的顶点集合，Q = V − S 为优先级队列。</li><li>初始化：d[s]=0 并把 s 插入 Q，其余顶点 d=∞ 也插入 Q。</li><li>循环：EXTRACT-MIN 取出 Q 中距 s 最近的 u 加入 S，再更新其邻点距离——若 d[v] &gt; d[u]+w(u,v) 则改小 d[v] 并 DECREASE-KEY。</li></ul></li></ul>
-<figure><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
+
 
 <p class="warn">⚠ 注意：取出即锁定 ≠ 永不必反悔——S 中顶点距离只在边权非负时成立，负权下须换用能处理负权的算法。</p>
 <blockquote class="formula"><span class="fl">公式</span>\(d(u,v)=\min\{w(P):P\ \text{是从}\ u\ \text{到}\ v\ \text{的路径}\}\) —— 最短路径长度的定义式</blockquote>
+<div class="fig-row">
+<figure><img src="images/04/34-alt.jpg" alt="最短路径问题的建模与加权图" loading="lazy"><figcaption>图：最短路径建模——顶点集、权值、路径与长度，以及 v₁–v₆ 的加权图（课件 P34）</figcaption></figure>
+<figure><img src="images/04/37-alt.jpg" alt="穷举所有路径的代价" loading="lazy"><figcaption>图：穷举所有路径——路径千万条，共享前缀被反复展开，既计算开销过大又存在无效计算（课件 P37）</figcaption></figure>
+</div>
+<figure class="fig-small"><img src="images/04/39-page.jpg" alt="Dijkstra 算法步骤与伪代码" loading="lazy"><figcaption>图：Dijkstra 步骤说明与伪代码对照（课件 P39）</figcaption></figure>
 <h2 id="sec-易错速查">易错速查</h2>
 <ul><li>贪心三段式：拆阶段、按策略选、合并结果，缺策略不算贪心</li><li>某实例成功不代表策略对所有实例成立</li><li>交换论证要写出「替换后仍是最优解」这一步</li><li>背包按性价比得 175，最优 191，性价比 ≠ 价值总和</li><li>140 美分邮票找零：贪心 8 张，最优 70+70 仅 2 张</li><li>负权图禁用 Dijkstra，负权下已定顶点可能被改小</li><li>最小生成树与单源最短路是两类不同问题</li></ul>
 <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
