@@ -11,43 +11,20 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">数据可视化</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>数据可视化</h1>
-<p class="meta">Slide14-DataVisualization-2026.pdf（41 页） | 重点 13 条 · 细节 25 条 · 公式 2 处 · 配图 0 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-可视化-定义-价值与两套分类">01 可视化：定义、价值与两套分类</a></li><li><a href="#sec-02-趋势-排序-构成">02 趋势 · 排序 · 构成</a></li><li><a href="#sec-03-分布与关系">03 分布与关系</a></li></ol></div>
-<blockquote>源课件：Slide14-DataVisualization-2026.pdf（41 页） | 重点 13 条 · 细节 25 条 · 公式 2 处 · 配图 0 张</blockquote>
+<p class="meta">Slide14-DataVisualization-2026.pdf（41 页） | 重点 3 条 · 细节 7 条 · 公式 2 处 · 配图 2 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-选图与图表类型">01 选图与图表类型</a></li><li><a href="#sec-02-读图要点">02 读图要点</a></li></ol></div>
+<blockquote>源课件：Slide14-DataVisualization-2026.pdf（41 页） | 重点 3 条 · 细节 7 条 · 配图 2 张</blockquote>
+
 <h2 id="sec-00-知识地图">00 知识地图</h2>
-<ul><li>概念层：可视化借图形化手段清晰有效地传达信息，让数据的结构可见，而不是装饰。</li><li>判据层：先定问题类型（趋势、排序、构成、分布、关系、地理流），再定图型，每种图都有硬前提。</li><li>实践层：疫情数据贯穿全章，从折线、饼图走到地图、桑基、网络与透视表。</li></ul>
-<h2 id="sec-01-可视化-定义-价值与两套分类">01 可视化：定义、价值与两套分类</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>可视化是借助图形化手段，清晰有效地传达与沟通信息（课件 P6）。</p><ul class="subs"><li>判据：一张图回答一个明确问题；只求好看是反例。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>需要可视化，因为三条价值——直观、生动、有效（课件 P6）。</p><ul class="subs"><li>直观：重要见解往往隐藏在数据中，单纯查看数据无法获知。</li><li>生动：让数据生动起来，快速得到关键性见解。</li><li>有效：是分享交流的工具，展示模型结果、传达趋势、了解政策影响、显示关系。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>没有通用图型，同一批数据按问题换图（课件 P5）。</p><ul class="subs"><li>年龄分布用直方图，总数排名用柱状图，治愈率—死亡率分布用气泡图。</li><li>每日新增用折线图，患病类型比例用饼图，疫情分布用地图。</li></ul></li></ul>
+<ul><li>一句话：可视化是借图形化手段清晰有效地传达信息；先看问题类型，再选图型。</li><li>主线：趋势→折线，排序/对比→条形或柱状，单系列构成→饼图，多系列构成→堆叠图，分布→直方图/箱线图，关系→散点/气泡，地理→地图。</li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>按数据类型把图表分五族，族看的是数据形态（课件 P7）。</p></li></ul>
-<table><tr><th>族</th><th>代表图</th></tr><tr><td>数据对比图</td><td>折线、柱状、杆图、堆叠</td></tr><tr><td>数据统计图</td><td>饼图、环图、雷达、南丁格尔玫瑰、旭日</td></tr><tr><td>数据分布图</td><td>箱型、直方、小提琴、蜜蜂</td></tr><tr><td>离散数据图</td><td>散点、气泡、热力、矩阵视图</td></tr><tr><td>文本可视化</td><td>词云、文档卡片、新闻地图</td></tr></table>
-<blockquote>图表选型补充：<b>雷达图</b>用多条从中心发散的轴表示多个指标，适合<b>多维数据对比</b>（如能力画像），<b>不表示随时间的变化趋势</b>；看时间趋势用折线图。</blockquote>
+<h2 id="sec-01-选图与图表类型">01 选图与图表类型</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span><b>按问题选图</b>：没有通用图型，同一批数据按问题换图；一张图回答一个明确问题，不是越花哨越好。</p><ul class="subs"><li>趋势用<b>折线图</b>；排序、对比用<b>条形图/柱状图</b>（类目多可横置，柱状图可做正负对比）；多维指标对比用<b>雷达图</b>（不表示时间趋势）。</li><li>构成：<b>饼图</b>只画单系列、无负值、几乎没有零值，扇区标百分比；<b>堆叠图</b>看多系列构成，读总量用普通堆叠、读占比用百分比堆叠；环形图、多层环形图是饼图变体。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span><b>按数据形态分五族</b>：对比图（折线、柱状、堆叠等）、统计图（饼图、环图、雷达等）、分布图（直方图、箱线图、小提琴图等）、离散数据图（散点图、气泡图、热力图、矩阵视图）、文本可视化（词云等）。</p><ul class="subs"><li>另一维度按目的分：地理可视化（散点、区域、热力、气泡、统计地图）、信息关联图（桑基、弦图、主题河流）、层次与网络（树图、网络图、金字塔）等，与五族交叉使用。</li></ul></li></ul>
 
+<h2 id="sec-02-读图要点">02 读图要点</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span><b>直方图看分布，别混淆两种口径</b>：直方图按面积表示数据量，<b>总面积 = 数据总量</b>。</p><ul class="subs"><li><b>频数直方图</b>：柱高是频数（人数），面积才是总量；<b>密度直方图</b>：纵轴是频率/组距，每个矩形的面积表示该区间的频率（占比）。读题先看纵轴——密度直方图面积表示频率，不是频数。</li><li><b>箱线图</b>：显示最小值、最大值、中位数与上下四分位数；箱体高度是四分位距 IQR（不是标准差）；<b>小提琴图</b>＝箱线图＋概率密度轮廓。</li><li><b>折线图</b>：用于相等时间间隔的连续趋势；时间间隔不等时必须按比例设置，否则斜率不可比。</li><li><b>散点图</b>看相关趋势，只显示相关不能推出因果；<b>气泡图</b>再多一个变量，用圆面积编码第三变量；<b>热力图/矩阵视图</b>用颜色编码数值，颜色只给相对大小，精确读数须查表。</li></ul></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">5</span>另一维度按分析目的分五类，与五族交叉使用（课件 P8）。</p><ul class="subs"><li>地理可视化：散点、区域、热力、气泡、统计地图。</li><li>信息关联图：桑基、主题河流、弦图、弧图、圆装箱图。</li><li>层次、函数与示意：树图、网络图、金字塔；极坐标、三维曲线；流程图、思维导图。</li></ul></li></ul>
-<h2 id="sec-02-趋势-排序-构成">02 趋势 · 排序 · 构成</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>折线图看趋势：显示随时间变化的连续数据，适用于相等时间间隔下的趋势（课件 P10）。</p><ul class="subs"><li>类别数据沿水平轴均匀分布，数值沿垂直轴均匀分布。</li><li>时间间隔不等时必须按比例设置，否则斜率不可比。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>条形图看排序：用宽度相同的条形高度或长短表示数据多少，可横置竖置（课件 P11）。</p><ul class="subs"><li>统计图资料分析里最常用：一眼看出大小，易于比较差别。</li><li>柱状图另可做正反对比；类目名长时宜横置，否则标签挤在一起（课件 P12）。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>堆叠图看多系列构成，普通堆叠与百分比堆叠的区别在堆叠依据（课件 P13）。</p><ul class="subs"><li>普通堆叠按数值大小依次堆叠，段高即绝对量；百分比堆叠按占比堆叠。</li><li>默认自上而下，可设堆叠反转改为自下而上。</li><li>判据：读总量用普通堆叠，读结构比用百分比堆叠；后者掩盖绝对量。</li></ul></li></ul>
-
-<blockquote class="formula"><span class="fl">公式</span>\(普通堆叠各段之和 = 各系列数值之和；百分比堆叠各段合计 = 100%\)（课件 P13）</blockquote>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>饼图看单系列构成：只绘一个数据系列，各扇区代表整体的一部分（课件 P15）。</p><ul class="subs"><li>使用要求：单系列、无负值、几乎没有零值、类别数目不限；各扇区代表整体一部分并标百分比。</li><li>变种有环形图与多层环形图；前提不满足时改用堆叠图。</li></ul></li></ul>
-
-<p class="warn">⚠ 注意：饼图只读单系列比例，堆叠图能读多系列总量——百分比大可能只是基数小。</p>
-<h2 id="sec-03-分布与关系">03 分布与关系</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>直方图看分布：每个条形表示一个间隔内的频率，总面积等于数据总量（课件 P14）。</p><ul class="subs"><li>可估计集中位置与上下限，判断有无差距或异常值，也粗略显示概率分布。</li></ul></li></ul>
-
-<blockquote class="formula"><span class="fl">公式</span>\(直方图总面积 = 数据总量\)（课件 P14）</blockquote>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>箱线图看分散：显示一组数据的最大值、最小值、中位数与上下四分位数（课件 P20）。</p><ul class="subs"><li>箱体高度是四分位距 IQR，不是标准差。</li><li>小提琴图＝箱线图＋密度图：上下短线为置信区间，中间为中位数，两侧轮廓为概率密度（课件 P21）。</li></ul></li></ul>
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>散点图看关系：表示因变量随自变量变化的大致趋势，据此选函数拟合（课件 P19）。</p><ul class="subs"><li>气泡图在其上再加一个变量，用圆面积表示第三个变量。</li><li>边界：只显示相关，不能推出因果。</li></ul></li></ul>
-
-
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>热力图用颜色编码矩阵，每个位置的颜色代表该元素的数值大小（课件 P24）。</p><ul class="subs"><li>行列各代表一个维度或属性时称相关图；矩阵视图再叠数字，表示参与评价的人数。</li><li>边界：颜色只给相对大小，精确读数须查表。</li></ul></li></ul>
-
-<p class="warn">⚠ 注意：课件 P14 的图是<b>频数分布直方图</b>——柱高是人数（频数），面积才是总量；若题目写「<b>密度直方图</b>」，纵轴是频率/组距，每个矩形的面积表示该区间的频率（占比）。两种直方图口径不同，读题先看纵轴。</p><div class="fig-row">
+<div class="fig-row">
 <figure><img src="images/12/07-alt.jpg" alt="可视化图表类型分类总览" loading="lazy"><figcaption>图：五族图表总览——每族列出图型名，并各配两张实例（课件 P7）</figcaption></figure>
 <figure><img src="images/12/14-alt.jpg" alt="直方图的定义与停留时间分布示例" loading="lazy"><figcaption>图：患者停留时间频数分布直方图，柱上标出停留 1 天、27 天、42 天的个案（课件 P14）</figcaption></figure>
 </div>
