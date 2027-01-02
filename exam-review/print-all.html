@@ -41,7 +41,7 @@
         <li><a href="#c05"><span class="num">05</span>图灵机</a><em>重点 9 · 配图 4</em></li>
         <li><a href="#c06"><span class="num">06</span>计算机系统与体系结构</a><em>重点 22 · 配图 6</em></li>
         <li><a href="#c07"><span class="num">07</span>软件工程</a><em>重点 7 · 配图 2</em></li>
-        <li><a href="#c08"><span class="num">08</span>计算机网络</a><em>重点 17 · 配图 2</em></li>
+        <li><a href="#c08"><span class="num">08</span>计算机网络</a><em>重点 14 · 配图 2</em></li>
         <li><a href="#c09"><span class="num">09</span>信息安全</a><em>重点 19 · 配图 4</em></li>
       </ol>
       <div class="grp">数据与智能</div>
@@ -366,11 +366,11 @@
 <section class="chapter" id="c08">
 <div class="ch-no">第 08 讲 · 系统与网络</div>
 <h1>计算机网络</h1>
-<p class="meta">Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 17 条 · 细节 45 条 · 公式 0 处 · 配图 2 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c08-sec-00-知识地图">00 知识地图</a></li><li><a href="#c08-sec-01-互联网的诞生与构成">01 互联网的诞生与构成</a></li><li><a href="#c08-sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</a></li><li><a href="#c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</a></li><li><a href="#c08-sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</a></li><li><a href="#c08-sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</a></li></ol></div>
-<blockquote>源课件：Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 17 条 · 细节 45 条 · 公式 0 处 · 配图 2 张</blockquote>
+<p class="meta">Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 14 条 · 细节 38 条 · 公式 0 处 · 配图 2 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c08-sec-00-知识地图">00 知识地图</a></li><li><a href="#c08-sec-01-互联网的诞生与构成">01 互联网的诞生与构成</a></li><li><a href="#c08-sec-02-网络核心的两大功能-路由与转发">02 网络核心的两大功能：路由与转发</a></li><li><a href="#c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</a></li><li><a href="#c08-sec-04-终端演进-5G-与物联网">04 终端演进、5G 与物联网</a></li></ol></div>
+<blockquote>源课件：Slide10-ComputerNetwork-2026.pdf（54 页） | 重点 14 条 · 细节 38 条 · 公式 0 处 · 配图 2 张</blockquote>
 <h2 id="c08-sec-00-知识地图">00 知识地图</h2>
-<ul><li>概念层：互联网＝网络边缘（端系统）＋接入网＋网络核心（路由器与链路），三者缺一不可。</li><li>判据层：路由是全局算路，转发是本地查表；OSI 七层是理想模型，TCP/IP 四层是现实协议栈，不能机械逐层对应。</li><li>应用层：沙漏模型以 IP 为窄腰连通异构网络，终端从计算机、手机一路扩展到物。</li></ul>
+<ul><li>概念层：互联网＝网络边缘（端系统）＋接入网＋网络核心（路由器与链路），三者缺一不可。</li><li>判据层：路由是全局算路，转发是本地查表；OSI 七层是理想模型，TCP/IP 四层是现实协议栈，不能机械逐层对应。</li><li>应用层：终端从计算机、手机一路扩展到物（5G 与物联网）。</li></ul>
 <h2 id="c08-sec-01-互联网的诞生与构成">01 互联网的诞生与构成</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>ARPANET 是计算机网络的起点（1969），而「互联网诞生」的标志是 1983 年采用 TCP/IP。</p><ul class="subs"><li>时间轴：1957 苏联发射斯普特尼克 1 号 → 1958 美国成立 ARPA → 1969.8 ARPANET 四节点（UCLA、SRI、UCSB、Utah）→ 1983 采用 TCP/IP → 1990 退役移交 NSF。</li><li>判据：1969 年的创新是<strong>分组交换</strong>；1983 年统一协议栈后，多个网络才互联成「网络的网络」，课件在这一点上标了红星。</li></ul></li></ul>
 
@@ -383,12 +383,8 @@
 <h2 id="c08-sec-03-网络协议与参考模型">03 网络协议与参考模型</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>网络协议是为数据交换建立的规则、标准或约定，由语法、语义、时序三要素构成，双方须共同遵守、互相理解。</p><ul class="subs"><li>语法管数据的格式（如何讲），语义管要完成的功能，时序管各种操作的顺序。</li><li>设计目的五项：可靠性、资源分配、拥塞问题、自适应性、安全问题。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>分层是为降低设计复杂性；同层实体称对等实体，层与协议的集合称协议栈。</p><ul class="subs"><li>相邻层之间的接口，定义下层向上层提供哪些原语操作与服务。</li><li>层次栈每层都在下一层基础上建立，故障定位与协议演进都更容易。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>OSI 七层是理想模型，TCP/IP 四层是现实协议栈，合层只在两处。</p><ul class="subs"><li>OSI 七层：物理传 0/1、链路装帧、网络选路、传输保正确并屏蔽硬件，会话、表示、应用管上层服务。</li><li>TCP/IP 四层：网络接口层、互联网层（IPv4/IPv6）、传输层（TCP/UDP）、应用层。</li><li>对照：应用层并 OSI 表示层与会话层，网络接口层并链路层与物理层。</li><li>服务关系：直接为会话层提供服务的是<b>传输层</b>；自下而上第一个提供端到端服务的层次也是<b>传输层</b>（网络层主机到主机，链路层/物理层点到点）。</li></ul></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>设备看层——交换机工作在链路层，路由器工作在网络层，差别在「拆到哪一层」。</p><ul class="subs"><li>判据：交换机只认 MAC 帧头、按帧转发，不看 IP；路由器要拆到 IP 头、查路由表选路，再重新封装成新帧发出。</li><li>对上 P37 的封装路径：主机→交换机→路由器→交换机→主机，每过一台交换机只剥到帧，每过一台路由器剥到分组。</li></ul></li></ul>
-<h2 id="c08-sec-04-沙漏模型与封装解封装">04 沙漏模型与封装解封装</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>TCP/IP 摒弃「笨终端、聪明网络」，用聪明终端、简单网络在不可靠部件上建可靠系统。</p><ul class="subs"><li>可靠性与丢失恢复交给端系统 TCP，中间路由器只尽力转发、不做重传。</li><li>简单核心带来可扩展性，这是它与电话网「聪明网络」最根本的架构分野。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>沙漏模型以 IP 为窄腰，向下 IP over everything、向上 Everything over IP。</p><ul class="subs"><li>窄腰让异构的底层网络与上层应用彼此屏蔽，一套 IP 连通所有底层物理网络。</li><li>每个 IP 分组自带目的地址，核心只查路由表转发，故能适应爆炸性增长。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>发送端层层封装、接收端层层解封装，各层有各自的 PDU，名称随层而变。</p><ul class="subs"><li>PDU 依次为 message → segment → packet → frame → bits，逐层改名。</li><li>每层只加或剥自己的首部：Ht、Hn、Hl 分属传输层、网络层、链路层。</li></ul></li></ul>
-<p class="warn">⚠ 注意：交换机只解到链路层、路由器只解到网络层，端到端可靠性只能由主机负责。</p>
-
-<h2 id="c08-sec-05-终端演进-5G-与物联网">05 终端演进、5G 与物联网</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>设备看层——交换机工作在链路层，路由器工作在网络层，差别在「拆到哪一层」。</p><ul class="subs"><li>判据：交换机只认 MAC 帧头、按帧转发，不看 IP；路由器要拆到 IP 头、查路由表选路，再重新封装成新帧发出。</li></ul></li></ul>
+<h2 id="c08-sec-04-终端演进-5G-与物联网">04 终端演进、5G 与物联网</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>终端从计算机、手机扩展到物；5G 用 eMBB、mMTC、URLLC 三类场景支撑万物互联。</p><ul class="subs"><li>三段演进：计算机为终端的互联网 → 手机为终端的移动通信网 → 终端扩展到物（物联网）。</li><li>1G 模拟语音、2G 数字提容量、3G 移动宽带 MBB、4G 更大容量；5G 再升速率、降时延、扩容量。</li><li>判据：eMBB（大带宽）、mMTC（海量连接）、URLLC（低时延高可靠）是同一代 5G 的三种场景，不是三代技术。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>物联网把物品连网，实现 4A 的识别、交换与管理；感知层靠 RFID 与 WSN。</p><ul class="subs"><li>4A：任何物体、任何人、任何时间、任何地点；1999 年 MIT 提出，2005 年 ITU 定义。</li><li>RFID 靠射频非接触识别（电子标签），按供电分无源、有源、半有源。</li><li>WSN 由大量传感器节点自组织成网，三要素为传感器、感知对象、观察者，特点是以数据为中心。</li></ul></li></ul><div class="fig-row">
 <figure><img src="images/08/19-alt.jpg" alt="寄自行车的类比：拆开分装、分批发运" loading="lazy"><figcaption>图：三种交换方式对照——电路交换（连接建立 → 数据传送 → 连接释放，独占链路）、报文交换（整个报文逐站存储转发）、分组交换（报文切成多个 P 独立选路转发）；底部用「把自行车从上海寄到北京」作类比（课件 P19）</figcaption></figure>
 <figure><img src="images/08/22-alt.jpg" alt="路由器拓扑与下一跳路由表" loading="lazy"><figcaption>图：R1–R5 拓扑与 R2 的路由表——三个条目 D→R3、E→R3、F→R5，所以去 D 和 E 都先交给 R3、去 F 交给 R5；绿色分组正从主机 C 进入 R2，棕箭头表示按分组头里的目的地址查表、再送往下一跳（课件 P22）</figcaption></figure>
