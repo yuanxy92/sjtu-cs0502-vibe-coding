@@ -11,9 +11,9 @@
 <div class="topbar"><a class="brand" href="index.html"><span class="cn-mark">CS</span>计算机科学导论 · 期末复习重点</a><span class="sep">/</span><span class="title">数据结构</span><button class="print-btn" type="button" data-print title="打开打印窗口，选择「另存为 PDF」或直接打印">导出 PDF</button></div>
 <div class="wrap">
 <h1>数据结构</h1>
-<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 74 条 · 公式 3 处 · 配图 11 张</p>
+<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 75 条 · 公式 3 处 · 配图 11 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#sec-00-知识地图">00 知识地图</a></li><li><a href="#sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</a></li><li><a href="#sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</a></li><li><a href="#sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</a></li><li><a href="#sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</a></li><li><a href="#sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</a></li><li><a href="#sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</a></li><li><a href="#sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</a></li><li><a href="#sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 74 条 · 公式 3 处 · 配图 11 张</blockquote>
+<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 75 条 · 公式 3 处 · 配图 11 张</blockquote>
 <h2 id="sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：数据结构＝对象＋关系＋运算，逻辑结构决定算法怎么设计，存储结构决定算法怎么实现。</li><li>结构层：线性表（顺序表／链表）、栈、队列、树与二叉树、优先队列（二叉堆）各把代价压在不同的运算上。</li><li>评价层：一切取舍最终用复杂度量表，算法五性与 O／Ω／Θ 是同一套判断语言。</li></ul>
 <h2 id="sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</h2>
@@ -58,7 +58,7 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：插入时对要插入的值进行搜索，采用搜索中探索的最后一个结点，并使其右指针或左指针指向新结点。</p><ul class="subs"><li>三步：先按 BST 规则搜索该值 → 找到探索路径上的最后一个结点 → 把它的左或右指针指向新结点。</li><li>代价：插入路径与查找路径相同，因此插入也带查找代价。</li><li>演化：先插入 4、6，再插入 10 时树呈链式；继续插入 8、15、18、21 后才铺开成较平衡的形状。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：BST 中插入的结点过多，最终将得到一棵极高的树，其中不少结点仅有一个子结点。</p><ul class="subs"><li>退化情形：插入结点的键值对总是大于前一个结点的键值对时，最后得到的数据结构将更接近于链表。</li><li>代价：此时查找退化为 O(n)，与线性扫描无异。</li><li>三种形态：极不平衡、较为平衡、完美平衡；越接近完美平衡，高度越小、查找路径越短——平衡性是 BST 保持 O(log n) 的形态条件。</li></ul></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：二叉堆是完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储（课件 P81）。</p><ul class="subs"><li>为什么用完全二叉树：树中间没有空洞，可以直接按层序放进数组，父结点与子结点的下标有固定关系，调整时只需沿树高方向走。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：堆的调整——enqueue 插入最右侧叶结点再向上调整，dequeueMin 用最右叶换根再向下调整；优先队列支持 isEmpty、Size、enqueue、dequeueMin、getMin。</p><ul class="subs"><li>应用：VIP 顾客优先；网络带宽管理中高优先级流量到达即以最小延迟转发。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：二叉堆是完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储（课件 P81）。</p><ul class="subs"><li>为什么用完全二叉树：树中间没有空洞，可以直接按层序放进数组，父结点与子结点的下标有固定关系，调整时只需沿树高方向走。</li><li><b>判最小堆别只看根最小</b>：必须<b>每个结点都 ≤ 它的子结点</b>；根最小但某个子树不满足（如 5 > 4），就只是完全二叉树而不是最小堆。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：堆的调整——enqueue 插入最右侧叶结点再向上调整，dequeueMin 用最右叶换根再向下调整；优先队列支持 isEmpty、Size、enqueue、dequeueMin、getMin。</p><ul class="subs"><li>应用：VIP 顾客优先；网络带宽管理中高优先级流量到达即以最小延迟转发。</li></ul></li></ul>
 
 <figure><img src="images/02/83-alt.jpg" alt="二叉堆删除最小值的向下调整" loading="lazy"><figcaption>图：dequeueMin——用最右叶换根，再与较小子结点逐层交换（课件 P83）</figcaption></figure>
 <p>动画演示：<a href="https://visualgo.net/en">Visualgo 的二叉查找树与二叉堆演示</a></p>

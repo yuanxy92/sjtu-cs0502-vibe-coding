@@ -27,7 +27,7 @@
       <h2>目录</h2>
       <div class="grp">计算机导论</div>
       <ol>
-        <li><a href="#c00"><span class="num">00</span>计算机导论</a><em>重点 16 · 配图 0</em></li>
+        <li><a href="#c00"><span class="num">00</span>计算机导论</a><em>重点 5 · 配图 0</em></li>
       </ol>
       <div class="grp">编程与算法</div>
       <ol>
@@ -58,31 +58,16 @@
 <section class="chapter" id="c00">
 <div class="ch-no">第 00 讲 · 计算机导论</div>
 <h1>计算机导论</h1>
-<p class="meta">Slide02-IntroToCS-2026.pdf（72 页） | 重点 16 条 · 细节 31 条 · 公式 0 处 · 配图 0 张</p>
-<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c00-sec-00-知识地图">00 知识地图</a></li><li><a href="#c00-sec-01-计算机起源-从计算工具到机械计算机">01 计算机起源：从计算工具到机械计算机</a></li><li><a href="#c00-sec-02-机电计算机与电子计算机的诞生">02 机电计算机与电子计算机的诞生</a></li><li><a href="#c00-sec-03-四代计算机与摩尔定律">03 四代计算机与摩尔定律</a></li><li><a href="#c00-sec-04-计算机分类-趋势与第五代">04 计算机分类、趋势与第五代</a></li><li><a href="#c00-sec-05-著名科学家与-EDVAC-方案">05 著名科学家与 EDVAC 方案</a></li><li><a href="#c00-sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide02-IntroToCS-2026.pdf（72 页） | 重点 16 条 · 细节 31 条 · 公式 0 处 · 配图 0 张</blockquote>
-<h2 id="c00-sec-00-知识地图">00 知识地图</h2>
-<ul><li>历史线：早期计算工具 → 机械计算机 → 机电计算机 → 电子计算机，驱动力始终是计算需求。</li><li>人物线：巴贝奇（差分机/分析机）、爱达（第一位程序员）、图灵（图灵机/图灵测试）、冯·诺依曼（EDVAC 方案）。</li><li>代际线：四代计算机按核心逻辑器件划分——电子管 → 晶体管 → 中小规模集成电路 → 大规模/超大规模集成电路。</li></ul>
-<h2 id="c00-sec-01-计算机起源-从计算工具到机械计算机">01 计算机起源：从计算工具到机械计算机</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：计算工具随人类实践需求演进而发展：早期计算工具 → 机械计算机 → 机电计算机 → 电子计算机。</p><ul class="subs"><li>早期工具：手指（十进制计数）、结绳（结之多少，随物众寡）、算筹（祖冲之用于计算圆周率）、算盘（从唐代沿用）。</li><li>机械计算机：加法器（齿轮式，可加减）→ 乘法器（可四则运算）→ 提花织布机（穿孔卡控制）→ 差分机/分析机（复杂运算）。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：帕斯卡与莱布尼茨把计算从手工推进到齿轮机械。</p><ul class="subs"><li>1642 年，法国人<b>布莱斯·帕斯卡</b>制成手摇齿轮进位加法器 <b>Pascaline</b>，帮助父亲计算税款。</li><li>1673 年，<b>莱布尼茨</b>改进加法器，制成能进行四则运算的<b>步进计算器</b>（乘法器），提出阶梯轴/莱布尼茨轮。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：1801 年雅卡尔发明<b>提花织布机</b>，用穿孔卡控制织花图样——可编程机器的里程碑，启发图灵机模型。</p><ul class="subs"><li>更换连串卡片即可改变图案而无需改动机械设计，是“用穿孔卡存储程序”的早期形态。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：<b>查尔斯·巴贝奇</b>设计差分机、提出分析机，被称为“<b>计算机之父</b>”。</p><ul class="subs"><li>差分机（Difference Engine，1822）：蒸汽驱动，计算精度达 6 位小数。</li><li>分析机（Analytical Engine，1833）：已包含<b>处理装置、存储装置、控制装置、输入装置、输出装置</b>五大部分，启发现代计算机系统；因超越当时科技水平未完成。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：<b>爱达·拉芙拉斯</b>（Ada Lovelace）被誉为世界上<b>第一位程序员</b>。</p><ul class="subs"><li>翻译巴贝奇早期的《分析机概论》，建议分析机采用二进制存储，预言机器能唱歌、绘画。</li><li>指出分析机可以编程，发现编程的基本要素（如循环、子程序）；美国国防部以她的名字命名编程语言 Ada。</li></ul></li></ul>
-
-
-<h2 id="c00-sec-02-机电计算机与电子计算机的诞生">02 机电计算机与电子计算机的诞生</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">6</span>：机电计算机用<b>电磁继电器</b>替代机械元件，是机械向电子的过渡。</p><ul class="subs"><li>霍勒瑞斯：借鉴提花织布机的穿孔卡，制成<b>制表机</b>；1896 年创办 TMC，1911 年合并为 CTR，后改名 <b>IBM</b>。</li><li>德国康拉德·祖斯：1939–1941 年完成 <b>Z-3</b>，第一台完全由程序控制的机电计算机。</li><li>美国艾肯（哈佛大学）：受分析机启发，在 IBM 赞助下研制 <b>Mark-I / Mark-II</b>，全部使用继电器。</li><li>格瑞斯·霍普：团队记录了程序中的第一个 Bug；实现第一个编译语言和编译器；创造第一种商业编程语言 <b>COBOL</b>，被称为“编程语言之母”。</li><li>阿塔诺索夫与贝瑞：1939 年起研制 <b>ABC 机</b>，1942 年完成，第一台电子数字计算机的原型机，被称为“被遗忘的计算机之父”。</li></ul></li><li class="point"><p class="pt"><span class="badge">7</span>：<b>ENIAC</b> 是世界上第一台电子数字计算机（1946 年 2 月 15 日，美国宾夕法尼亚大学）。</p><ul class="subs"><li>全称 Electronic Numerical Integrator and Computer；莫奇利提出总体设计，埃克特负责工程技术，戈尔斯坦组织协调。</li><li>规模：占地约 170 平方米，使用 17468 只电子管、7200 个二极管、70000 只电阻，重达 30 吨（约），耗资近 49 万美元。</li><li>用途：计算非常复杂的弹道非线性方程组（军事与科学计算）。</li><li>局限：采用插线板和开关硬接线编程，改变任务需重新接线；程序与数据分离，没有“存储程序”。</li></ul></li><li class="point"><p class="pt"><span class="badge">8</span>：<b>UNIVAC</b> 是第一台批量生产、作为商品出售的电子计算机（1951 年，埃克特—莫奇利公司交付美国人口统计局）。</p><ul class="subs"><li>用于公众数据处理，不再只用于军事；1951 年美国大选中曾预告艾森豪威尔当选。</li></ul></li></ul>
-
-<h2 id="c00-sec-03-四代计算机与摩尔定律">03 四代计算机与摩尔定律</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">9</span>：计算机四代按<b>核心逻辑器件</b>划分，代际更替带来体积、速度、可靠性全面提升。</p></li></ul>
-<table><tr><th>代际</th><th>时间</th><th>逻辑元器件</th><th>主存 / 外存</th><th>软件与应用特点</th></tr><tr><td>第一代</td><td>1946—1958</td><td>电子管</td><td>水银延迟线、阴极射线管 / 穿孔卡</td><td>机器语言、汇编语言；体积大、速度低、可靠性差；军事与科学计算</td></tr><tr><td>第二代</td><td>1959—1964</td><td>晶体管</td><td>磁芯存储器 / 磁鼓、磁盘</td><td>出现高级语言和编译程序；体积、功耗、发热量大大降低；科学计算、数据处理、实时控制</td></tr><tr><td>第三代</td><td>1964—1971</td><td>中、小规模集成电路</td><td>半导体存储器 / 磁带、磁盘</td><td>引入操作系统、结构化程序设计语言；广泛应用各领域</td></tr><tr><td>第四代</td><td>1971 年至今</td><td>大规模、超大规模集成电路</td><td>存储容量进一步扩大</td><td>微处理器；1981 年 IBM PC5150，1984 年图形界面操作系统，1985 年起局域网/广域网兴起；高级语言广泛使用</td></tr></table>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">10</span>：<b>摩尔定律</b>（Moore’s Law，1965）：集成电路上可容纳的晶体管数<b>每隔 18 个月左右</b>增加一倍，性能提高一倍，价格同比下降一倍。</p><ul class="subs"><li>不是“每隔一年翻一倍”——2024 补考判断题即在此设坑。</li><li>今天受物理极限与制造成本制约，计算范式转向多核、云计算、专用处理器（AI）等。</li></ul></li></ul>
-
-<h2 id="c00-sec-04-计算机分类-趋势与第五代">04 计算机分类、趋势与第五代</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">11</span>：计算机可按用途、处理对象与综合性能分类。</p><ul class="subs"><li>按用途：通用计算机、专用计算机；按处理对象：模拟计算机、数字计算机、混合型计算机。</li><li>按综合性能指标：巨型机、大型机、小型机、微型机、工作站和服务器。</li></ul></li><li class="point"><p class="pt"><span class="badge">12</span>：发展趋势：巨型化、微型化、多元化、智能化、专业化。</p><ul class="subs"><li>巨型化面向高性能计算（如天河一号、神威·太湖之光、Frontier）；微型化体现为台式机、笔记本、掌上电脑、嵌入式与智能终端。</li></ul></li><li class="point"><p class="pt"><span class="badge">13</span>：<b>第五代计算机</b>仍处于设想和研制阶段：把信息采集、存储处理、通信和人工智能结合在一起，从以处理数据信息为主转向以处理知识信息为主。</p><ul class="subs"><li>研究方向：量子计算机、光子计算机、神经网络计算机、生物计算机等。</li></ul></li></ul>
-<h2 id="c00-sec-05-著名科学家与-EDVAC-方案">05 著名科学家与 EDVAC 方案</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">14</span>：<b>阿兰·图灵</b>（Alan Turing，1912—1954），英国数学家、逻辑学家，计算机之父、人工智能之父。</p><ul class="subs"><li>1936 年发表《论可计算数及其在判定问题中的应用》，奠定计算机理论基础，提出计算模型“<b>图灵机</b>”。</li><li>1950 年 10 月发表《计算机器与智能》，提出“<b>图灵测试</b>”。</li><li>曾破解德军密码，提出“仿真系统”概念；图灵奖由美国计算机学会（ACM）设立，被称为计算机界的诺贝尔奖。</li></ul></li><li class="point"><p class="pt"><span class="badge">15</span>：<b>冯·诺依曼</b>总结的 <b>EDVAC 方案</b>（1945 年 6 月 30 日发布）奠定了现代计算机的基本结构。</p><ul class="subs"><li>三大要点：明确计算机由<b>五个部分组成</b>（运算器、控制器、存储器、输入设备、输出设备）；采用<b>二进制</b>计数和计算；采用<b>存储程序</b>方式。</li><li>存储程序：程序和数据存放在同一内存中，通过软件修改程序，而不是像 ENIAC 那样靠硬件重布线。</li><li>易混：ENIAC（1946）是第一台电子数字计算机，但奠定现代结构的是 EDVAC 方案（冯·诺依曼）。</li></ul></li><li class="point"><p class="pt"><span class="badge">16</span>：中国计算机事业：吴文俊提出“吴方法”，王选在汉字激光照排领域贡献突出，金怡濂等获国家最高科学技术奖；1958 年我国第一台通用数字电子计算机 103 机诞生。</p></li></ul>
-
-
+<p class="meta">Slide02-IntroToCS-2026.pdf（72 页） | 重点 5 条 · 细节 12 条 · 公式 0 处 · 配图 0 张</p>
+<div class="toc"><strong>本讲目录</strong><ol><li><a href="#c00-sec-01-四代计算机">01 四代计算机：按核心逻辑器件划分</a></li><li><a href="#c00-sec-02-关键人物与机器">02 关键人物与机器</a></li><li><a href="#c00-sec-易错速查">易错速查</a></li></ol></div>
+<h2 id="c00-sec-01-四代计算机">01 四代计算机：按核心逻辑器件划分</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：代际看<b>核心逻辑器件</b>：电子管 → 晶体管 → 中、小规模集成电路 → 大规模/超大规模集成电路。</p></li></ul>
+<table><tr><th>代</th><th>逻辑元器件</th><th>关键点</th></tr><tr><td>第一代</td><td>电子管</td><td>1946—1958；机器语言/汇编，体积大、耗电多</td></tr><tr><td>第二代</td><td><b>晶体管</b></td><td>1959—1964；出现高级语言与编译程序</td></tr><tr><td>第三代</td><td><b>中、小规模集成电路</b></td><td>1964—1971；半导体主存，微程序设计</td></tr><tr><td>第四代</td><td>大规模、超大规模集成电路</td><td>1971 至今；微处理器，性能与容量大幅提升</td></tr></table>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：摩尔定律：集成电路上可容纳的晶体管数每隔约 18 个月翻一番，性能提高一倍、价格下降。</p></li></ul>
+<h2 id="c00-sec-02-关键人物与机器">02 关键人物与机器</h2>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：<b>巴贝奇</b>设计差分机、提出分析机，被称为“计算机之父”；<b>爱达·拉芙拉斯</b>被认为是世界上<b>第一位程序员</b>。</p></li><li class="point"><p class="pt"><span class="badge">4</span>：<b>ENIAC</b>（1946，宾夕法尼亚大学）是世界上第一台电子数字计算机；<b>UNIVAC</b>（1951）是第一台批量生产的商品化计算机。</p></li><li class="point"><p class="pt"><span class="badge">5</span>：<b>图灵</b>提出图灵机模型与图灵测试；<b>冯·诺依曼</b>总结 <b>EDVAC 方案</b>（1945）：五大部分、二进制、<b>存储程序</b>，奠定现代计算机基本结构。</p></li></ul>
 <h2 id="c00-sec-易错速查">易错速查</h2>
-<ul><li>世界第一台电子数字计算机是 ENIAC（1946，宾夕法尼亚大学）；ABC 只是原型机；第一台批量生产商品化计算机是 UNIVAC（1951）。</li><li>奠定现代计算机基本结构的是 EDVAC 方案（冯·诺依曼），不是 ENIAC。</li><li>“计算机之父”= 巴贝奇（差分机、分析机）；“第一位程序员”= 爱达；“人工智能之父/计算机之父”= 图灵；现代计算机结构 = 冯·诺依曼。</li><li>四代核心器件：电子管 → 晶体管 → 中小规模集成电路 → 大规模/超大规模集成电路；当前计算机属于第四代。</li><li>摩尔定律：约 18 个月翻一倍，1965 年提出，不是“每隔一年”。</li><li>存储程序 = 程序和数据同放一个内存、靠软件修改；ENIAC 是硬接线编程。</li><li>EDVAC 五部件 = 运算器、控制器、存储器、输入设备、输出设备；CPU 只包含运算器、控制器与寄存器。</li></ul>
+<ul><li>代际按逻辑元器件划分：第一代电子管、第二代晶体管、第三代中小规模集成电路、第四代大规模/超大规模集成电路。</li><li>第一台电子数字计算机是 ENIAC；第一台批量生产商品化计算机是 UNIVAC；奠定现代计算机结构的是 EDVAC 方案（冯·诺依曼）。</li><li>提花织布机用穿孔卡控制图案，启发了图灵机模型。</li><li>巴贝奇=差分机/分析机；爱达=第一位程序员；图灵=图灵机/图灵测试。</li></ul>
 </section>
 <section class="chapter" id="c01">
 <div class="ch-no">第 01 讲 · 编程与算法</div>
@@ -117,9 +102,9 @@
 <section class="chapter" id="c02">
 <div class="ch-no">第 02 讲 · 编程与算法</div>
 <h1>数据结构</h1>
-<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 74 条 · 公式 3 处 · 配图 11 张</p>
+<p class="meta">Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 75 条 · 公式 3 处 · 配图 11 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#c02-sec-00-知识地图">00 知识地图</a></li><li><a href="#c02-sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</a></li><li><a href="#c02-sec-02-线性表与顺序表-地址连续换来随机存取">02 线性表与顺序表：地址连续换来随机存取</a></li><li><a href="#c02-sec-03-链表-数组之外的另一种存储方式-扩展了解">03 链表：数组之外的另一种存储方式（扩展了解）</a></li><li><a href="#c02-sec-04-栈与队列-操作受限的两种线性表">04 栈与队列：操作受限的两种线性表</a></li><li><a href="#c02-sec-05-树与二叉树-术语-分类与三种遍历">05 树与二叉树：术语、分类与三种遍历</a></li><li><a href="#c02-sec-06-二叉查找树与二叉堆-有序与优先">06 二叉查找树与二叉堆：有序与优先</a></li><li><a href="#c02-sec-07-算法与复杂度-能不能解决-多快解决">07 算法与复杂度：能不能解决、多快解决</a></li><li><a href="#c02-sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 74 条 · 公式 3 处 · 配图 11 张</blockquote>
+<blockquote>源课件：Slide04-DataStructure-2026.pdf（105 页） | 重点 36 条 · 细节 75 条 · 公式 3 处 · 配图 11 张</blockquote>
 <h2 id="c02-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：数据结构＝对象＋关系＋运算，逻辑结构决定算法怎么设计，存储结构决定算法怎么实现。</li><li>结构层：线性表（顺序表／链表）、栈、队列、树与二叉树、优先队列（二叉堆）各把代价压在不同的运算上。</li><li>评价层：一切取舍最终用复杂度量表，算法五性与 O／Ω／Θ 是同一套判断语言。</li></ul>
 <h2 id="c02-sec-01-数据结构是什么-对象-关系-运算三要素">01 数据结构是什么：对象、关系、运算三要素</h2>
@@ -164,7 +149,7 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>：插入时对要插入的值进行搜索，采用搜索中探索的最后一个结点，并使其右指针或左指针指向新结点。</p><ul class="subs"><li>三步：先按 BST 规则搜索该值 → 找到探索路径上的最后一个结点 → 把它的左或右指针指向新结点。</li><li>代价：插入路径与查找路径相同，因此插入也带查找代价。</li><li>演化：先插入 4、6，再插入 10 时树呈链式；继续插入 8、15、18、21 后才铺开成较平衡的形状。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：BST 中插入的结点过多，最终将得到一棵极高的树，其中不少结点仅有一个子结点。</p><ul class="subs"><li>退化情形：插入结点的键值对总是大于前一个结点的键值对时，最后得到的数据结构将更接近于链表。</li><li>代价：此时查找退化为 O(n)，与线性扫描无异。</li><li>三种形态：极不平衡、较为平衡、完美平衡；越接近完美平衡，高度越小、查找路径越短——平衡性是 BST 保持 O(log n) 的形态条件。</li></ul></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：二叉堆是完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储（课件 P81）。</p><ul class="subs"><li>为什么用完全二叉树：树中间没有空洞，可以直接按层序放进数组，父结点与子结点的下标有固定关系，调整时只需沿树高方向走。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：堆的调整——enqueue 插入最右侧叶结点再向上调整，dequeueMin 用最右叶换根再向下调整；优先队列支持 isEmpty、Size、enqueue、dequeueMin、getMin。</p><ul class="subs"><li>应用：VIP 顾客优先；网络带宽管理中高优先级流量到达即以最小延迟转发。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：二叉堆是完全二叉树，且任一结点键值不大于其子结点（最小堆），可用数组紧凑存储（课件 P81）。</p><ul class="subs"><li>为什么用完全二叉树：树中间没有空洞，可以直接按层序放进数组，父结点与子结点的下标有固定关系，调整时只需沿树高方向走。</li><li><b>判最小堆别只看根最小</b>：必须<b>每个结点都 ≤ 它的子结点</b>；根最小但某个子树不满足（如 5 > 4），就只是完全二叉树而不是最小堆。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：堆的调整——enqueue 插入最右侧叶结点再向上调整，dequeueMin 用最右叶换根再向下调整；优先队列支持 isEmpty、Size、enqueue、dequeueMin、getMin。</p><ul class="subs"><li>应用：VIP 顾客优先；网络带宽管理中高优先级流量到达即以最小延迟转发。</li></ul></li></ul>
 
 <figure><img src="images/02/83-alt.jpg" alt="二叉堆删除最小值的向下调整" loading="lazy"><figcaption>图：dequeueMin——用最右叶换根，再与较小子结点逐层交换（课件 P83）</figcaption></figure>
 <p>动画演示：<a href="https://visualgo.net/en">Visualgo 的二叉查找树与二叉堆演示</a></p>
@@ -255,9 +240,9 @@
 <section class="chapter" id="c05">
 <div class="ch-no">第 05 讲 · 系统与网络</div>
 <h1>图灵机</h1>
-<p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 25 条 · 公式 1 处 · 配图 4 张</p>
+<p class="meta">Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 26 条 · 公式 1 处 · 配图 4 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#c05-sec-00-知识地图">00 知识地图</a></li><li><a href="#c05-sec-01-图灵机概念">01 图灵机概念</a></li><li><a href="#c05-sec-02-基础图灵机">02 基础图灵机</a></li><li><a href="#c05-sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 25 条 · 公式 1 处 · 配图 4 张</blockquote>
+<blockquote>源课件：Slide07-TuringMachine-2026.pdf（59 页） | 重点 9 条 · 细节 26 条 · 公式 1 处 · 配图 4 张</blockquote>
 <h2 id="c05-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：图灵机是统一解释计算过程的抽象模型——设计理念模拟纸笔运算，五部件把「算」拆成改写一格与挪一步。</li><li>判据层：指令只看「当前状态 + 当前格符号」，单步次序固定；一元加法实例展示状态如何兼任程序计数器与进位标志。</li><li>应用层：多符号、多带、单向三类变体都可归约到单带单向 {0,1} 图灵机，能力不变只差步数；可计算范围与模型选择无关。</li></ul>
 <h2 id="c05-sec-01-图灵机概念">01 图灵机概念</h2>
@@ -271,7 +256,7 @@
 <blockquote class="formula"><span class="fl">公式</span>\(\langle q,s\rangle \to \langle q^{*},s^{*},L/R/S\rangle\) —— 指令（控制规则）的格式</blockquote>
 <figure><img src="images/05/17-alt.jpg" alt="指令格式与一次具体改写" loading="lazy"><figcaption>图：指令格式 <code>\langle q,s\rangle \to \langle q^{*},s^{*},L/R/S\rangle</code> 与一次具体改写示例（课件 P17）</figcaption></figure>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：单步执行次序固定为读 → 改写 → 移动 → 换状态。</p><ul class="subs"><li>依据：读写头只能读写「当前所指的格子」，先写后移才不会写错格。</li><li>改写落在移动前所处的那一格；改成「先移动再改写」会写到隔壁格，结果全错。</li><li>后果：给定配置后下一步唯一，结果要么停机、要么进入循环，不会无限不确定。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：指令里的 S 只是原地不动，停机必须靠进入停机态 qh。</p><ul class="subs"><li>反例：写一条 S 指令不能让机器停机，它还会继续查下一条指令。</li><li>正例：<code>&lt;q3,1&gt; → &lt;q4,0,R&gt;</code> 进入 q4 停机；此后没有可用指令，机器定义上停止计算。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：一元加法实例——输入 x、y，输出 x+y 个 1。</p><ul class="subs"><li>一元表示（unary）：基数取 1，数值 n 就写成 n 个 1。x=3 写成 111、y=4 写成 1111，和就是 7 个 1。</li><li>之所以选一元做加法：加法退化成「数 1 的个数」，机器只要改写与移动，不必处理进位与字长。</li><li>初始纸带形如 <code>0 1 1 1 0 1 1 1 1 0</code>：首尾两个 0 是左右边界，中间那个 0 是 x 段与 y 段的分隔符。</li><li>同一个 0 的含义由当前状态决定：q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束、右边界在此」。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：五条指令把每一步定死，状态兼作程序计数器与进位标志。</p><ul class="subs"><li>前三条：<code>&lt;q1,1&gt;→&lt;q1,1,R&gt;</code>（读 1 前移）、<code>&lt;q1,0&gt;→&lt;q2,1,R&gt;</code>（读到分隔 0 则交棒）、<code>&lt;q2,1&gt;→&lt;q2,1,R&gt;</code>（继续扫 y 段）。</li><li>后两条：<code>&lt;q2,0&gt;→&lt;q3,0,L&gt;</code>（y 段结束，右退一位准备擦除）、<code>&lt;q3,1&gt;→&lt;q4,0,R&gt;</code>（擦除完成，停机）。</li><li>分工：q1 扫 x 段、q2 扫 y 段、q3 回退擦除、q4 停机；符号集只有 {0,1}，无法另设进位符，只能把进位编进状态。</li><li>关键一步与终态：q1 读到分隔 0 时把它改写成 1 并右移交 q2——这一改写补出 x+y 中的第一个 1，是「加法」真正发生的地方；q3 再把 y 段最右一位擦成 0、右移、停机，纸带成为 7 个连续的 1。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>：单步执行次序固定为读 → 改写 → 移动 → 换状态。</p><ul class="subs"><li>依据：读写头只能读写「当前所指的格子」，先写后移才不会写错格。</li><li>改写落在移动前所处的那一格；改成「先移动再改写」会写到隔壁格，结果全错。</li><li>后果：给定配置后下一步唯一，结果要么停机、要么进入循环，不会无限不确定。</li><li><b>追踪题的做法</b>：每一步把「当前状态、读写头位置、纸带内容」写成一小行；先读当前格符号，再查指令表得到（新状态、改写符号、移动方向），改写当前格、移动读写头、换状态，遇到停机态即结束。</li></ul></li><li class="point"><p class="pt"><span class="badge">4</span>：指令里的 S 只是原地不动，停机必须靠进入停机态 qh。</p><ul class="subs"><li>反例：写一条 S 指令不能让机器停机，它还会继续查下一条指令。</li><li>正例：<code>&lt;q3,1&gt; → &lt;q4,0,R&gt;</code> 进入 q4 停机；此后没有可用指令，机器定义上停止计算。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：一元加法实例——输入 x、y，输出 x+y 个 1。</p><ul class="subs"><li>一元表示（unary）：基数取 1，数值 n 就写成 n 个 1。x=3 写成 111、y=4 写成 1111，和就是 7 个 1。</li><li>之所以选一元做加法：加法退化成「数 1 的个数」，机器只要改写与移动，不必处理进位与字长。</li><li>初始纸带形如 <code>0 1 1 1 0 1 1 1 1 0</code>：首尾两个 0 是左右边界，中间那个 0 是 x 段与 y 段的分隔符。</li><li>同一个 0 的含义由当前状态决定：q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束、右边界在此」。</li></ul></li><li class="point"><p class="pt"><span class="badge">6</span>：五条指令把每一步定死，状态兼作程序计数器与进位标志。</p><ul class="subs"><li>前三条：<code>&lt;q1,1&gt;→&lt;q1,1,R&gt;</code>（读 1 前移）、<code>&lt;q1,0&gt;→&lt;q2,1,R&gt;</code>（读到分隔 0 则交棒）、<code>&lt;q2,1&gt;→&lt;q2,1,R&gt;</code>（继续扫 y 段）。</li><li>后两条：<code>&lt;q2,0&gt;→&lt;q3,0,L&gt;</code>（y 段结束，右退一位准备擦除）、<code>&lt;q3,1&gt;→&lt;q4,0,R&gt;</code>（擦除完成，停机）。</li><li>分工：q1 扫 x 段、q2 扫 y 段、q3 回退擦除、q4 停机；符号集只有 {0,1}，无法另设进位符，只能把进位编进状态。</li><li>关键一步与终态：q1 读到分隔 0 时把它改写成 1 并右移交 q2——这一改写补出 x+y 中的第一个 1，是「加法」真正发生的地方；q3 再把 y 段最右一位擦成 0、右移、停机，纸带成为 7 个连续的 1。</li></ul></li></ul>
 <figure><img src="images/05/26-alt.jpg" alt="五条指令集与首步配置" loading="lazy"><figcaption>图：五条指令集与初始纸带 0 1 1 1 0 1 1 1 1 0（课件 P26）</figcaption></figure>
 <figure><img src="images/05/34-alt.jpg" alt="终态纸带上的 7 个连续的 1" loading="lazy"><figcaption>图：终态纸带上的 7 个连续的 1（课件 P34）</figcaption></figure>
 <p class="warn">⚠ 注意：同一个 0 的含义由当前状态决定——q1 读到 0 是「x 段结束」，q2 读到 0 是「y 段结束」，机器不能只看符号。</p>
@@ -394,9 +379,9 @@
 <section class="chapter" id="c09">
 <div class="ch-no">第 09 讲 · 系统与网络</div>
 <h1>信息安全</h1>
-<p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 42 条 · 公式 4 处 · 配图 4 张</p>
+<p class="meta">Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 43 条 · 公式 4 处 · 配图 4 张</p>
 <div class="toc"><strong>本讲目录</strong><ol><li><a href="#c09-sec-00-知识地图">00 知识地图</a></li><li><a href="#c09-sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</a></li><li><a href="#c09-sec-02-对称密钥与非对称密钥-第二重点">02 对称密钥与非对称密钥（第二重点）</a></li><li><a href="#c09-sec-03-RSA-算法-第三重点">03 RSA 算法（第三重点）</a></li><li><a href="#c09-sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</a></li><li><a href="#c09-sec-易错速查">易错速查</a></li></ol></div>
-<blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 42 条 · 配图 4 张</blockquote>
+<blockquote>源课件：Slide11-InformationSecurity-2026.pdf（119 页） | 重点 19 条 · 细节 43 条 · 配图 4 张</blockquote>
 <h2 id="c09-sec-00-知识地图">00 知识地图</h2>
 <ul><li>概念层：保密性、完整性、可用性三目标，对应中断、窃听、修改、伪造四类攻击，伪造落在金三角之外。</li><li>机制层：对称快却卡在密钥分发，非对称免分发但慢；RSA 把安全性压在大数分解的困难性上。</li><li>应用层：公钥加密求保密、私钥签名求不可否认，散列补上完整性，恶意代码与社工绕开技术防线。</li></ul>
 <h2 id="c09-sec-01-安全三要素-保密-完整-可用-第一重点">01 安全三要素：保密、完整、可用（第一重点）</h2>
@@ -429,7 +414,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：小实例手算一遍就懂：p=3、q=11 → 模数 N=33、φ=20，取公钥指数 E=7、私钥指数 D=3。</p><ul class="subs"><li>m=4 加密：4^7=16384，mod 33 得 16；解密：16^3=4096，mod 33 回到 4。</li><li>再看一组：p=47、q=71 → N=3337、φ=3220，取公钥 E=79、私钥 D=1019；m=688 加密得 1570，解密回 688。</li><li>公钥 E 与私钥 D 只是互为模 φ(N) 的逆元，谁当公钥都行：P77 取 E=3、D=7，P78 实例取 E=7、D=3，3×7=21≡1 (mod 20)，两页是同一对。</li></ul></li><li class="point"><p class="pt"><span class="badge">5</span>：模数 N 取 2048、3072、4096 位二进制；已知 N 求 p、q 就是破解 RSA，目前无多项式算法。</p></li></ul>
 <figure><img src="images/09/77-alt.jpg" alt="RSA 造钥匙五步与破解难度" loading="lazy"><figcaption>图：p=3、q=11 走一遍造钥匙五步——两质数、相乘得 N=33、欧拉函数 T=20（即 φ(N)）、选公钥 E=3（质数、1&lt;E&lt;T、不是 T 的因子）、算私钥 D=7（D×E mod T=1）；底部标注现代 N 为 2048/3072/4096 位，破解即已知 N 求 p 和 q（课件 P77）</figcaption></figure>
 <h2 id="c09-sec-04-公钥怎么用-散列与数字签名">04 公钥怎么用、散列与数字签名</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：公钥体制的正面用法是用接收者的公钥加密——谁都能加密，只有收件人私钥能解。</p><ul class="subs"><li>常用公钥算法：RSA、椭圆曲线算法（如国密 SM2）；公钥可在公开信道分发，正好解掉对称的密钥分发难题。</li><li>代价是慢：实际方案用公钥协商会话密钥，数据仍交回对称密钥加密。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：散列函数把任意长度消息压成定长摘要，两条性质是单向与抗碰撞。</p><ul class="subs"><li>单向：由摘要难以反推原文，故不能替代加密；抗碰撞：难以找到摘要相同的两条消息。</li><li>王小云以模差分比特分析法破解 MD5、SHA-1 的强碰撞性，两者逐步淘汰。</li><li>散列把任意长消息压成定长摘要，数字签名只需对摘要签名，因此能<b>缩短签名长度</b>并减少计算量。</li><li>确定性：同一个输入每次得到相同摘要，所以「摘要不同 ⇒ 内容一定不同」；但「摘要相同」不能说明内容相同（可能发生碰撞）。</li><li>即使 MD5 已因碰撞不适合安全用途，它作为散列函数仍是确定性的：MD5 不同 ⇒ 内容一定不同；MD5 相同 ⇏ 内容相同（可能碰撞）。</li><li>SHA-256 是 SHA 家族的常用散列算法，输出 256 位摘要；MD5、SHA-1 已因碰撞被淘汰。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：三重方案＝散列 + 私钥签名 + 公钥加密，一次给出完整性、真实性、不可否认与保密性。</p><ul class="subs"><li>发送方三步：① 对明文算散列 H(m) 得定长摘要；② 用自己的私钥加密摘要，得到签名；③ 把「明文 + 签名」用接收者公钥加密，再发出。</li><li>接收方反向三步：① 用自己的私钥解密，拿回明文与签名；② 用发送者公钥解开签名，还原摘要；③ 对收到的明文重算散列，与摘要比对，一致才收。</li><li>谁用哪把钥匙：加密用收件人公钥（只有收件人解得开），签名用发件人私钥（只有发件人签得出），两把钥匙方向相反，不能混。</li><li>各管一项：散列保完整性、私钥签名保真实性与不可否认、公钥加密保保密性；单纯加密给不出不可否认性，因对称密钥双方都有。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>：公钥体制的正面用法是用接收者的公钥加密——谁都能加密，只有收件人私钥能解。</p><ul class="subs"><li>常用公钥算法：RSA、椭圆曲线算法（如国密 SM2）；公钥可在公开信道分发，正好解掉对称的密钥分发难题。</li><li>代价是慢：实际方案用公钥协商会话密钥，数据仍交回对称密钥加密。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>：散列函数把任意长度消息压成定长摘要，两条性质是单向与抗碰撞。</p><ul class="subs"><li>单向：由摘要难以反推原文，故不能替代加密；抗碰撞：难以找到摘要相同的两条消息。</li><li>王小云以模差分比特分析法破解 MD5、SHA-1 的强碰撞性，两者逐步淘汰。</li><li>散列把任意长消息压成定长摘要，数字签名只需对摘要签名，因此能<b>缩短签名长度</b>并减少计算量。</li><li>确定性：同一个输入每次得到相同摘要，所以「摘要不同 ⇒ 内容一定不同」；但「摘要相同」不能说明内容相同（可能发生碰撞）。</li><li>即使 MD5 已因碰撞不适合安全用途，它作为散列函数仍是确定性的：MD5 不同 ⇒ 内容一定不同；MD5 相同 ⇏ 内容相同（可能碰撞）。</li><li>SHA-256 是 SHA 家族的常用散列算法，输出 256 位摘要；MD5、SHA-1 已因碰撞被淘汰。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>：三重方案＝散列 + 私钥签名 + 公钥加密，一次给出完整性、真实性、不可否认与保密性。</p><ul class="subs"><li>发送方三步：① 对明文算散列 H(m) 得定长摘要；② 用自己的私钥加密摘要，得到签名；③ 把「明文 + 签名」用接收者公钥加密，再发出。</li><li>接收方反向三步：① 用自己的私钥解密，拿回明文与签名；② 用发送者公钥解开签名，还原摘要；③ 对收到的明文重算散列，与摘要比对，一致才收。</li><li>谁用哪把钥匙：加密用收件人公钥（只有收件人解得开），签名用发件人私钥（只有发件人签得出），两把钥匙方向相反，不能混。</li><li>各管一项：散列保完整性、私钥签名保真实性与不可否认、公钥加密保保密性；单纯加密给不出不可否认性，因对称密钥双方都有。</li><li><b>签名 ≠ 加密</b>：给消息附数字签名只是用私钥签摘要，消息本身仍是明文；即使不加密也能验证来源与完整性，但<b>不能保证保密性</b>——要保密必须另外加密。</li></ul></li></ul>
 <figure><img src="images/09/90-alt.jpg" alt="数字签名与保密通信方案" loading="lazy"><figcaption>图：三重方案——明文先过散列函数 H[·] 得摘要，摘要用发送者私钥加密成签名，再把「E[明文] + E[签名]」用接收者公钥加密发出；接收方用自己私钥解密、用发送者公钥验签、重算散列比对（课件 P90）——<a href="https://pi.xiaoyunyuan.net/sjtu-cs0502-vibe-coding/projects/signature-lab/index.html">点击打开数字签名实验室</a></figcaption></figure>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>：欺骗攻击分侦听与重放两步，靠时间戳堵死伪造的密文。</p><ul class="subs"><li>攻击者用小赵公钥加密篡改信息替换真密文；真信息带时间戳 T1 并由小李私钥签名，与实际时间 T2 对不上，造不出。</li></ul></li></ul>
 
