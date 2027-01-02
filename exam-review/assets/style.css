@@ -207,69 +207,73 @@ blockquote p {
 /* ---------- 重点卡片（重点 + 其细节） ---------- */
 
 ul.points {
-  margin: 18px 0;
+  margin: 12px 0;
   padding: 0;
   list-style: none;
 }
 
 ul.points > li.point {
-  margin: 0 0 13px;
-  padding: 16px 20px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  box-shadow: 0 1px 2px rgba(16, 22, 28, 0.05);
+  margin: 0;
+  padding: 10px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+ul.points > li.point:last-child {
+  border-bottom: 0;
 }
 
 ul.points > li.point > p.pt {
   margin: 0;
-  font-size: 16px;
+  font-size: 15.5px;
   line-height: 1.75;
 }
 
 ul.points > li.point:not(:has(.subs)) {
-  padding: 12px 20px;
+  padding: 8px 0;
 }
 
 ul.points ul.subs {
-  margin: 9px 0 0;
+  margin: 5px 0 0;
   padding: 0;
   list-style: none;
 }
 
 ul.points ul.subs > li {
   position: relative;
-  margin: 6px 0;
-  padding-left: 15px;
+  margin: 4px 0;
+  padding-left: 14px;
   color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 ul.points ul.subs > li::before {
   content: "";
   position: absolute;
-  top: 10px;
+  top: 0.7em;
   left: 1px;
-  width: 5px;
-  height: 5px;
-  background: #c6cfd9;
+  width: 4px;
+  height: 4px;
+  background: #cfd6dd;
   border-radius: 50%;
 }
 
 .badge {
   display: inline-block;
-  min-width: 1.6em;
-  margin-right: 9px;
-  padding: 1px 6px;
-  background: var(--accent);
-  border-radius: 5px;
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.55;
-  vertical-align: 1px;
+  min-width: 1.35em;
+  margin-right: 5px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--accent);
+  font-size: 0.9em;
+  font-weight: 700;
+  line-height: inherit;
+  vertical-align: baseline;
 }
 
 ul:not(.points):not(.subs) li:has(> .badge) {
@@ -535,7 +539,7 @@ iframe.demo {
   }
 
   ul.points {
-    margin: 5pt 0;
+    margin: 3pt 0;
   }
 
   ul:not(.points):not(.subs) {
@@ -543,28 +547,31 @@ iframe.demo {
   }
 
   ul.points > li.point {
-    margin: 0 0 5pt;
-    padding: 5pt 9pt;
-    border-radius: 6px;
+    margin: 0;
+    padding: 3pt 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
     box-shadow: none;
     break-inside: avoid;
   }
 
   ul.points > li.point:not(:has(.subs)) {
-    padding: 4pt 9pt;
+    padding: 2.5pt 0;
   }
 
   ul.points > li.point > p.pt {
     font-size: 10.5pt;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   ul.points ul.subs {
-    margin: 3pt 0 0;
+    margin: 1.5pt 0 0;
   }
 
   ul.points ul.subs > li {
-    margin: 2pt 0;
+    margin: 1.2pt 0;
     font-size: 9pt;
     line-height: 1.5;
   }
@@ -574,7 +581,8 @@ iframe.demo {
   }
 
   .badge {
-    font-size: 8pt;
+    margin-right: 2pt;
+    font-size: 8.5pt;
   }
 
   figure {
