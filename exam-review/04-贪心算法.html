@@ -34,9 +34,50 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li><li>解题分工：问「最少几条边」用 BFS 层数；问「总用时或总权值最小」用 Dijkstra 逐点锁定并更新距离。</li></ul></li></ul>
 
 <div class="keep-together">
-<blockquote class="formula"><span class="fl">例</span>无向图：s–a(4)、s–b(1)、b–a(2)、b–c(5)、a–c(2)、a–t(6)、c–t(3)、b–t(10)。求 s 到 t 的最小总权值。</blockquote>
-<table><tr><th>轮次</th><th>锁定点</th><th>d(s)</th><th>d(a)</th><th>d(b)</th><th>d(c)</th><th>d(t)</th></tr><tr><td>初始</td><td>—</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>1</td><td>s</td><td>0</td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr><tr><td>2</td><td>b</td><td>0</td><td>3</td><td>1</td><td>6</td><td>11</td></tr><tr><td>3</td><td>a</td><td>0</td><td>3</td><td>1</td><td>5</td><td>9</td></tr><tr><td>4</td><td>c</td><td>0</td><td>3</td><td>1</td><td>5</td><td>8</td></tr><tr><td>5</td><td>t</td><td>0</td><td>3</td><td>1</td><td>5</td><td>8</td></tr></table>
-<p><b>作答顺序：</b>每轮取未锁定点中距离最小者锁定，再只拿它的邻边去松弛（与现有距离取较小值）；已锁定点不再改。本例最短路为 s→b→a→c→t，总用时 1+2+2+3 = <b>8</b>。</p>
+<blockquote class="formula"><span class="fl">例</span>无向带权图如左，求 s 到 t 的最小总权值（边上数字为权值）。</blockquote>
+<div class="demo-split">
+<figure>
+<svg viewBox="0 0 400 280" role="img" aria-label="Dijkstra 示例无向带权图">
+  <g stroke="#475569" stroke-width="2.4" stroke-linecap="round">
+    <line x1="50" y1="130" x2="150" y2="45"/>
+    <line x1="50" y1="130" x2="150" y2="225"/>
+    <line x1="150" y1="45" x2="150" y2="225"/>
+    <line x1="150" y1="45" x2="350" y2="135"/>
+    <line x1="150" y1="225" x2="350" y2="135"/>
+    <line x1="150" y1="45" x2="245" y2="135"/>
+    <line x1="150" y1="225" x2="245" y2="135"/>
+    <line x1="350" y1="135" x2="245" y2="135"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">
+    <text x="84" y="76">4</text>
+    <text x="84" y="192">1</text>
+    <text x="136" y="139">2</text>
+    <text x="246" y="78">2</text>
+    <text x="250" y="202">5</text>
+    <text x="190" y="106">6</text>
+    <text x="188" y="167">10</text>
+    <text x="300" y="124">3</text>
+  </g>
+  <g fill="#e6f4f1" stroke="#0f766e" stroke-width="2.2">
+    <circle cx="50" cy="130" r="16"/>
+    <circle cx="150" cy="45" r="16"/>
+    <circle cx="150" cy="225" r="16"/>
+    <circle cx="350" cy="135" r="16"/>
+    <circle cx="245" cy="135" r="16"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f3f3d" text-anchor="middle">
+    <text x="50" y="135">s</text>
+    <text x="150" y="50">a</text>
+    <text x="150" y="230">b</text>
+    <text x="350" y="140">c</text>
+    <text x="245" y="140">t</text>
+  </g>
+</svg>
+<figcaption>例图：s→t 的最小总用时</figcaption>
+</figure>
+<table><tr><th>轮次</th><th>锁定</th><th>d(s)</th><th>d(a)</th><th>d(b)</th><th>d(c)</th><th>d(t)</th></tr><tr><td>初始</td><td>—</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>∞</td></tr><tr><td>1</td><td>s</td><td>0</td><td>4</td><td>1</td><td>∞</td><td>∞</td></tr><tr><td>2</td><td>b</td><td>0</td><td>3</td><td>1</td><td>6</td><td>11</td></tr><tr><td>3</td><td>a</td><td>0</td><td>3</td><td>1</td><td>5</td><td>9</td></tr><tr><td>4</td><td>c</td><td>0</td><td>3</td><td>1</td><td>5</td><td>8</td></tr><tr><td>5</td><td>t</td><td>0</td><td>3</td><td>1</td><td>5</td><td>8</td></tr></table>
+</div>
+<p><b>作答：</b>每轮锁定距离最小的未定点，只松弛它的邻边；本例 s→b→a→c→t，总用时 1+2+2+3 = <b>8</b>。</p>
 </div>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>最短路径长度是所有路径中边权和的最小值。</p><ul class="subs"><li>课件示例：d(v₁,v₅)=12、d(v₁,v₂)=5、d(v₁,v₃)=6、d(v₁,v₄)=7、d(v₁,v₆)=9；图上另有一条 w(P)=17 的路径，说明它不是最短的。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>穷举所有路径不可行，理由有两条。</p><ul class="subs"><li>顶点出发的路径数量庞大，计算开销过大——共享前缀被反复展开。</li><li>存在无效计算：算出的距离随后又被更短路径取代。</li></ul></li></ul>
