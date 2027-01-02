@@ -41,9 +41,12 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>把选择尽量下推到扫描之后，中间结果会小几个数量级。</p><ul class="subs"><li>三张表 1 万 / 100 / 10 万条、过滤比例 10% / 1% / 20%：直接相乘是 1000 亿条，下推后只剩 0.2 亿条。</li><li>优化只省时间、不改结果；投影也尽量早做，少带无用的列。</li></ul></li></ul>
 <div class="fig-row">
 <figure><img src="images/10/17-alt.jpg" alt="主键、外键与三表结构" loading="lazy"><figcaption>图：Enrolled 加 Eid 作主键，Sid/Cid 分别外键指向 Student 与 Course（课件 P17）</figcaption></figure>
-<figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
+<figure><img src="images/10/20-alt.jpg" alt="关系代数定义与六个基本运算符号" loading="lazy"><figcaption>图：关系代数定义与六个基本运算符号（课件 P20）</figcaption></figure>
 </div>
-<figure class="fig-small"><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
+<div class="fig-row">
+<figure><img src="images/10/35-alt.jpg" alt="优化前的关系代数图：先积后选" loading="lazy"><figcaption>图：优化前——底部三张表先做两次笛卡尔积，再逐层串联 5 个选择 σ（两个等值连接条件 + 三个过滤条件），最后投影 π 取 Sname（课件 P35）</figcaption></figure>
+<figure><img src="images/10/36-alt.jpg" alt="优化后的关系代数图：选择下推" loading="lazy"><figcaption>图：优化后——三个过滤条件分别下推到 Student、Enrolled、Course 之上，先过滤再做积，等值连接条件仍留在积之后（课件 P36）</figcaption></figure>
+</div>
 <footer>上海交通大学 · 计算机科学导论 2026 Fall · 开卷考复习重点</footer>
 </div>
 <script src="assets/app.js"></script>
