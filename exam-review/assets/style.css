@@ -640,3 +640,36 @@ iframe.demo {
     font-size: 8pt;
   }
 }
+
+/* ---------- 图组：两张图并排 ---------- */
+.fig-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  margin: 16px 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.fig-row figure {
+  margin: 0;
+}
+.fig-row figcaption {
+  font-size: 12.5px;
+}
+figure.fig-small {
+  max-width: 62%;
+  margin: 14px auto;
+}
+@media print {
+  .fig-row {
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .fig-row figcaption {
+    font-size: 8.5pt;
+  }
+  figure.fig-small {
+    max-width: 56%;
+  }
+}
