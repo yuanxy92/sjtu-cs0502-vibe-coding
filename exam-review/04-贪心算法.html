@@ -31,7 +31,7 @@
 
 <p class="warn">⚠ 注意：贪心的正确性取决于问题设定，不是来自贪心形式本身。</p>
 <h2 id="sec-03-最短路与-Dijkstra">03 最短路与 Dijkstra</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>最短路的建模与权值口径：构造有向图，权重 w(u,v) ≥ 0，路径长度是边权之和。</p><ul class="subs"><li>权值口径决定「最短」的含义：道路长度、行驶时间、通行成本。</li><li>路径长度 ≠ 边数最少，是两回事。</li><li>解题分工：问「最少几条边」用 BFS 层数；问「总用时或总权值最小」用 Dijkstra 逐点锁定并更新距离。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>最短路径长度是所有路径中边权和的最小值。</p><ul class="subs"><li>课件示例：d(v₁,v₅)=12、d(v₁,v₂)=5、d(v₁,v₃)=6、d(v₁,v₄)=7、d(v₁,v₆)=9；图上另有一条 w(P)=17 的路径，说明它不是最短的。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>穷举所有路径不可行，理由有两条。</p><ul class="subs"><li>顶点出发的路径数量庞大，计算开销过大——共享前缀被反复展开。</li><li>存在无效计算：算出的距离随后又被更短路径取代。</li></ul></li></ul>
 

@@ -33,7 +33,7 @@
 <h2 id="sec-03-性能度量与指令执行">03 性能度量与指令执行</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>CPU 时间由三个因子决定——指令数、CPI、时钟频率。</p><ul class="subs"><li>公式：CPU 时间 = 指令数 × CPI × 时钟周期 = 指令数 × CPI ÷ 时钟频率。</li><li>指令数：执行该程序所需的总指令数量。</li><li>CPI（每条指令的时钟周期数）：执行某个程序时每条指令所需时钟周期的平均数。</li><li>口径：每秒周期数（cycles per second）就是时钟频率；「每秒执行多少条指令」这类口径由指令数与 CPU 时间算出，与上式等价——答题以课件的三因子为准。</li></ul></li><li class="point"><p class="pt"><span class="badge">2</span>执行一条指令包含取指、译码、执行、访存、写回五个步骤。</p><ul class="subs"><li>取指 IF 从指令存储器读指令；译码 ID 同时读寄存器；执行 EXE 执行操作或算地址；访存 MEM 读操作数；写回 WB 把结果写回寄存器。</li></ul></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>实现方式有三档——单周期、多周期、流水线，差别在一条指令要占几个时钟周期。</p><ul class="subs"><li>单周期：一条指令占一个时钟周期，简单但慢——周期由最慢的指令定，一条执行完才取下一条，五步中四步硬件闲置（图中标 waste）。</li><li>多周期：一条指令跨多个周期、周期数可变，周期只需覆盖最慢一步，频率更高、功能单元可复用；代价是要加内部状态寄存器与更复杂的控制。</li><li>流水线：在多周期基础上，利用各阶段电路可并行执行的特点，让五个阶段在时间上重叠；无气泡时速度是原来的 5 倍。</li><li>上限与代价：继续加深流水会抬高分支误判代价与功耗，现代 CPU 不再一味堆长流水。</li><li>多作业流水排程：各阶段可重叠时，最短总时间 = 各阶段时间之和 + (作业数−1) × 最慢阶段时间。例：3 个作业各经过输入 2 ms、计算 3 ms、输出 4 ms，总时间 = (2+3+4)+(3−1)×4 = 17 ms（2024 正考真题）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>实现方式有三档——单周期、多周期、流水线，差别在一条指令要占几个时钟周期。</p><ul class="subs"><li>单周期：一条指令占一个时钟周期，简单但慢——周期由最慢的指令定，一条执行完才取下一条，五步中四步硬件闲置（图中标 waste）。</li><li>多周期：一条指令跨多个周期、周期数可变，周期只需覆盖最慢一步，频率更高、功能单元可复用；代价是要加内部状态寄存器与更复杂的控制。</li><li>流水线：在多周期基础上，利用各阶段电路可并行执行的特点，让五个阶段在时间上重叠；无气泡时速度是原来的 5 倍。</li><li>流水线总周期：k 级流水线、每级 1 个时钟周期、无停顿地执行 n 条指令，从第一条进入到第 n 条完成共 <b>k + (n−1)</b> 个周期（首条填满 k 级，此后每周期完成 1 条）。</li><li>上限与代价：继续加深流水会抬高分支误判代价与功耗，现代 CPU 不再一味堆长流水。</li><li>多作业流水排程：各阶段可重叠时，最短总时间 = 各阶段时间之和 + (作业数−1) × 最慢阶段时间。例：3 个作业各经过输入 2 ms、计算 3 ms、输出 4 ms，总时间 = (2+3+4)+(3−1)×4 = 17 ms（2024 正考真题）。</li></ul></li></ul>
 
 
 
@@ -46,7 +46,7 @@
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>CPU 与 GPU 的分工由结构决定——一个靠控制与缓存，一个靠并行运算单元。</p><ul class="subs"><li>CPU：核心少但单核强，控制单元与 Cache 占比大，擅长分支多、串行性强的通用计算。</li><li>GPU：控制单元很小，绝大部分面积是密集排列的 ALU 阵列，擅长图形与大规模并行计算，单核弱但吞吐高。</li><li>现代芯片把两者集成在同一颗 SoC 上（GPU、NPU、基带、ISP 等模块并存），按任务性质分配给不同单元。</li></ul></li></ul>
 
 <h2 id="sec-05-存储结构">05 存储结构</h2>
-<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>存储层次自寄存器到辅存共四层，逐层更快、更小、更贵。</p><ul class="subs"><li>四层：寄存器、高速缓存（L1/L2/L3）、主存、辅存。</li><li>规律：每层较下一层速度更高、延迟更低、容量更小；存储系统 = 存储设备 + 控制部件 + 调度算法（硬件与软件配合）。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>存储层次自寄存器到辅存共四层，逐层更快、更小、更贵。</p><ul class="subs"><li>四层：寄存器、高速缓存（L1/L2/L3）、主存、辅存。</li><li>规律：每层较下一层速度更高、延迟更低、容量更小；存储系统 = 存储设备 + 控制部件 + 调度算法（硬件与软件配合）。</li><li>访问局部性：时间局部性指刚访问过的数据很可能马上再用；空间局部性指相邻地址的数据很可能马上被访问（如顺序读取连续存放的数组元素），Cache 正是利用局部性工作。</li></ul></li></ul>
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">2</span>SRAM、DRAM、磁盘在速度与成本上差着数量级。</p><ul class="subs"><li>SRAM：通电即可保持数据，0.5–2.5 ns，用作 Cache。</li><li>DRAM：数据需周期性刷新，50–70 ns，用作主存。</li><li>磁盘：非易失，5–20 ms，容量最大成本最低；闪存比磁盘快 100～1000 倍。</li><li><b>L1 Cache 分离 ≠ 主存分离</b>：现代 CPU 常把 L1 Cache 分成指令缓存与数据缓存，但主存仍统一编址，指令和数据放在同一个主存里，并不需要配两个独立主存。</li></ul></li><li class="point"><p class="pt"><span class="badge">3</span>理想存储器只是速度与容量的合成上限，现实中并不存在。</p><ul class="subs"><li>层次结构让速度、容量、成本各占一层，逼近这一理想器件。</li></ul></li></ul>
 <p class="warn">⚠ 注意：Cache ≠ 内存——前者 SRAM、纳秒级、KB～MB；后者 DRAM、几十纳秒、GB 级。</p>
@@ -67,12 +67,16 @@
 
 <p class="warn">⚠ 注意：互斥 ≠ 死锁，互斥时进程仍能推进；死锁四条件 ≠ 死锁成因，还需等待关系真正成环。</p>
 <div class="fig-row">
+<figure><img src="images/06/48-alt.jpg" alt="单周期实现的时序与硬件浪费" loading="lazy"><figcaption>图：单周期实现——一个周期走完五步，其余时间与硬件被闲置（课件 P48）</figcaption></figure>
 <figure><img src="images/06/51-alt.jpg" alt="五级流水线时空图" loading="lazy"><figcaption>图：五级流水线时空图——五条指令交错重叠（课件 P51）</figcaption></figure>
-<figure><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
 </div>
 <div class="fig-row">
+<figure><img src="images/06/61-alt.jpg" alt="存储器层次结构金字塔" loading="lazy"><figcaption>图：存储层次金字塔，从寄存器到远程存储（课件 P61）</figcaption></figure>
 <figure><img src="images/06/84-alt.jpg" alt="进程的三种状态与转换" loading="lazy"><figcaption>图：进程三态——运行、就绪、阻塞三者的相互转换（课件 P84）</figcaption></figure>
+</div>
+<div class="fig-row">
 <figure><img src="images/06/85-alt.jpg" alt="状态转换的触发事件" loading="lazy"><figcaption>图：四类转换的触发事件——I/O 请求、I/O 完成、时间片完、进程调度（课件 P85）</figcaption></figure>
+<figure><img src="images/06/88-alt.jpg" alt="RR 轮转调度的执行例子" loading="lazy"><figcaption>图：RR 调度实例——A–E 的到达/服务时间、0–20 时刻的甘特图与 FIFO 队列逐时刻变化（课件 P88）</figcaption></figure>
 </div>
 <div class="fig-row">
 <figure><img src="images/06/93-alt.jpg" alt="锁变量与加锁/解锁流程" loading="lazy"><figcaption>图：锁的打开/关闭两态与 LOCK/UNLOCK 流程——测 x=0 则置 x=1 进临界段，否则循环等待（课件 P93）</figcaption></figure>

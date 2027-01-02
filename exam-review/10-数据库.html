@@ -29,7 +29,7 @@
 
 <ul class="points"><li class="point"><p class="pt"><span class="badge">3</span>连接必须写清匹配条件，否则就退化成笛卡尔积。</p><ul class="subs"><li><code>SELECT * FROM Student S, Enrolled E</code> 得 25 条两两配对，大多无意义；加 <code>WHERE S.Sid = E.Sid</code> 才只剩合理记录。</li><li>另一种写法是 <code>FROM Student S JOIN Enrolled E ON S.Sid = E.Sid</code>；NATURAL JOIN 按同名列自动匹配，结果不留重复列。</li></ul></li></ul>
 
-<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>并、交、差按集合算，要求两边列数与类型一致，结果自动去重。</p><ul class="subs"><li>并 UNION 合并两边元组；交 INTERSECT 只留公共；差 EXCEPT 取「在左不在右」。</li><li>差有方向：C1−C2 与 C2−C1 结果不同，写的时候先写谁很关键。</li></ul></li></ul>
+<ul class="points"><li class="point"><p class="pt"><span class="badge">4</span>并、交、差按集合算，要求两边列数与类型一致，结果自动去重。</p><ul class="subs"><li>并 UNION 合并两边元组；交 INTERSECT 只留公共；差 EXCEPT 取「在左不在右」。</li><li>差有方向：C1−C2 与 C2−C1 结果不同，写的时候先写谁很关键。</li><li>「没有选修任何课的学生」这类反连接：用 <code>SELECT Sid FROM Student EXCEPT SELECT Sid FROM Score</code>，或用 <code>NOT IN</code> / <code>NOT EXISTS</code> 子查询；若 Score 的 Sid 可能为空，NOT IN 要小心 NULL，NOT EXISTS 更稳。</li></ul></li></ul>
 <h2 id="sec-03-查询优化-调关系代数图的顺序">03 查询优化：调关系代数图的顺序</h2>
 <ul class="points"><li class="point"><p class="pt"><span class="badge">1</span>一条 SQL 可以先画成关系代数图：扫描 → 笛卡尔积 → 选择 → 投影，自下而上逐层算。</p><ul class="subs"><li>图里每一层对应一个算子，越往上结果越小；优化就是调这个图的顺序，不是改写查询的答案。</li></ul></li></ul>
 
